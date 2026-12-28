@@ -1,0 +1,79 @@
+{
+ "walker_woman": {
+  "height": 1.68,
+  "length": 0.306,
+  "jacket_lum": 0.0848,
+  "walk_speed": 1.384,
+  "run_speed": 4.836
+ },
+ "walker_man": {
+  "height": 1.8,
+  "length": 0.367,
+  "jacket_lum": 0.0818,
+  "walk_speed": 1.48,
+  "run_speed": 5.231
+ },
+ "walker_senior": {
+  "height": 1.62,
+  "length": 0.307,
+  "jacket_lum": 0.037,
+  "walk_speed": 1.303,
+  "run_speed": 4.575
+ },
+ "rider_woman": {
+  "height": 1.682,
+  "length": 0.283,
+  "jacket_lum": 0.1353,
+  "walk_speed": 1.43,
+  "run_speed": 5.13
+ },
+ "dog_calm": {
+  "height": 0.62,
+  "length": 1.003,
+  "jacket_lum": 0.0,
+  "walk_speed": 0.847,
+  "gallop_speed": 3.919
+ },
+ "dog_yappy": {
+  "height": 0.36,
+  "length": 0.413,
+  "jacket_lum": 0.0,
+  "walk_speed": 0.365,
+  "gallop_speed": 1.971
+ },
+ "cow": {
+  "height": 1.45,
+  "length": 2.394,
+  "jacket_lum": 0.0,
+  "walk_speed": 1.916,
+  "gallop_speed": 10.961
+ },
+ "sheep": {
+  "height": 0.85,
+  "length": 1.092,
+  "jacket_lum": 0.0,
+  "walk_speed": 1.048,
+  "gallop_speed": 5.791
+ },
+ "horse": {
+  "height": 1.95,
+  "length": 2.426,
+  "jacket_lum": 0.2221,
+  "walk_speed": 2.201,
+  "gallop_speed": 13.328
+ },
+ "deer": {
+  "height": 1.45,
+  "length": 1.671,
+  "jacket_lum": 0.0,
+  "walk_speed": 1.813,
+  "gallop_speed": 10.069
+ },
+ "stag": {
+  "height": 2.0,
+  "length": 1.657,
+  "jacket_lum": 0.0,
+  "walk_speed": 1.922,
+  "gallop_speed": 10.778
+ }
+}

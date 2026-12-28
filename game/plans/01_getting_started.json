@@ -1,0 +1,22 @@
+{
+ "name": {
+  "en": "Getting started",
+  "de": "Einstieg"
+ },
+ "description": {
+  "en": "Two easy weeks to find your rhythm and your FTP.",
+  "de": "Zwei lockere Wochen, um Rhythmus und FTP zu finden."
+ },
+ "weeks": [
+  [
+   "foundation_45",
+   "recovery_spin",
+   "ramp_test"
+  ],
+  [
+   "lakeside_endurance",
+   "tempo_3x12",
+   "foundation_45"
+  ]
+ ]
+}

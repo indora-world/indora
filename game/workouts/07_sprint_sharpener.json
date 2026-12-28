@@ -1,0 +1,1 @@
+{"name": {"en": "Sprint sharpener", "de": "Sprint-Schärfer"}, "description": {"en": "Eight short sprints, ride them flat out. Free-ride steps leave the power to you.", "de": "Acht kurze Sprints, voll durchziehen. Freie Abschnitte überlassen dir die Leistung."}, "steps": [["ramp", 10, 45, 75], {"repeat": 8, "steps": [["free", 0.25, 0], ["steady", 2.75, 50]]}, ["ramp", 6, 60, 45]]}

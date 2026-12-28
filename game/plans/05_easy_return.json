@@ -1,0 +1,27 @@
+{
+ "name": {
+  "en": "Easy return",
+  "de": "Sanfter Wiedereinstieg"
+ },
+ "description": {
+  "en": "Three gentle, seated weeks back into riding after a longer break, from 15-minute spins to steady endurance. If you stopped because of an illness, an injury or an operation, ask your doctor first.",
+  "de": "Drei sanfte Wochen im Sitzen zurück aufs Rad nach einer längeren Pause, von 15 Minuten bis zur ruhigen Ausdauer. War eine Krankheit, Verletzung oder Operation der Grund, frag zuerst deine Ärztin oder deinen Arzt."
+ },
+ "weeks": [
+  [
+   "gentle_saddle_check",
+   "seated_recovery_20",
+   "recovery_spin"
+  ],
+  [
+   "recovery_spin",
+   "seated_endurance_35",
+   "foundation_45"
+  ],
+  [
+   "foundation_45",
+   "lakeside_endurance",
+   "gentle_tempo_45"
+  ]
+ ]
+}

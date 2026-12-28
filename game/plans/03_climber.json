@@ -1,0 +1,27 @@
+{
+ "name": {
+  "en": "Climber",
+  "de": "Bergziege"
+ },
+ "description": {
+  "en": "Three weeks of strength and long efforts for the mountains.",
+  "de": "Drei Wochen Kraft und lange Belastungen für die Berge."
+ },
+ "weeks": [
+  [
+   "climbing_repeats",
+   "tempo_3x12",
+   "foundation_45"
+  ],
+  [
+   "climbing_repeats",
+   "threshold_2x15",
+   "lakeside_endurance"
+  ],
+  [
+   "recovery_spin",
+   "climbing_repeats",
+   "sweet_spot_3x10"
+  ]
+ ]
+}

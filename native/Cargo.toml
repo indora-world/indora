@@ -1,0 +1,40 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[package]
+name = "indora_native"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/indora-world/indora"
+publish = false
+edition = "2024"
+
+[dependencies]
+btleplug = "0.13.5"
+futures = "0.3.34"
+# Threads: the game generates maps on a worker thread behind the loading screen;
+# the TerrainBake functions it calls there only take and return arrays.
+godot = { version = "0.5.6", features = ["experimental-threads"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+uuid = "1.29.3"
+xcap = { version = "0.9.11", optional = true }
+
+# Android: btleplug's Bluetooth backend is started from Java (src/android.rs).
+# Build with --no-default-features; there is no screen capture there.
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"
+
+[features]
+default = ["screen-capture"]
+screen-capture = ["dep:xcap"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dev-dependencies]
+fitparser = "0.12.0"
+
+
+# Terrain bakes run at world load; keep debug builds fast.
+[profile.dev]
+opt-level = 2

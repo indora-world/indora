@@ -1,0 +1,46 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Idea
+description: Something new, or something that could be better
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be possible
+      description: What you would like to do in the game.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: When you miss it, and how you manage today.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How it could look
+      description: An example, a sketch or pictures, if you have any. Please don't copy texts, pictures or names from other games or apps.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Part of the game
+      multiple: true
+      options:
+        - Riding and training
+        - Worlds and graphics
+        - Riding together
+        - Trainer and other devices
+        - Menus and display
+        - Phone
+        - Something else
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to build this myself

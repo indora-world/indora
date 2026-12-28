@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Python packages for the asset and hardware tools in this folder (not needed to
+# build or run the game). Install into tools/.venv:
+#   python -m venv tools\.venv
+#   tools\.venv\Scripts\python.exe -m pip install -r tools\requirements.txt
+pillow==13.0.0      # texture and card bakes (make_cards, make_flowers, make_kit_mask, make_cloud_noise)
+numpy==2.5.5        # noise and image maths
+bleak==3.1.0        # ble_probe.py: Bluetooth LE trainer and sensor probe

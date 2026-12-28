@@ -1,0 +1,122 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: indora
+arch: amd64
+platform: linux
+version: "${VERSION}"
+release: "1"
+section: games
+priority: optional
+maintainer: "Indora <info@indora.world>"
+description: |
+  Indora — indoor training in a living world
+  Open-source indoor cycling and rowing training game with Bluetooth LE FTMS
+  smart-trainer support, structured ERG workouts, and optional multiplayer.
+vendor: "Indora GbR"
+homepage: "https://github.com/indora-world/indora"
+license: "AGPL-3.0-or-later"
+
+contents:
+  - src: build/linux/Indora.x86_64
+    dst: /opt/indora/Indora.x86_64
+    file_info:
+      mode: 0755
+  - src: build/linux/Indora.pck
+    dst: /opt/indora/Indora.pck
+    file_info:
+      mode: 0644
+  - src: build/linux/libindora_native.so
+    dst: /opt/indora/libindora_native.so
+    file_info:
+      mode: 0755
+  - src: packaging/linux/indora.sh
+    dst: /usr/bin/indora
+    file_info:
+      mode: 0755
+  - src: packaging/linux/world.indora.Indora.desktop
+    dst: /usr/share/applications/world.indora.Indora.desktop
+    file_info:
+      mode: 0644
+  - src: packaging/linux/world.indora.Indora.metainfo.xml
+    dst: /usr/share/metainfo/world.indora.Indora.metainfo.xml
+    file_info:
+      mode: 0644
+  - src: game/icon.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/world.indora.Indora.svg
+    file_info:
+      mode: 0644
+  - src: packaging/icons/hicolor/64x64/apps/world.indora.Indora.png
+    dst: /usr/share/icons/hicolor/64x64/apps/world.indora.Indora.png
+    file_info:
+      mode: 0644
+  - src: packaging/icons/hicolor/128x128/apps/world.indora.Indora.png
+    dst: /usr/share/icons/hicolor/128x128/apps/world.indora.Indora.png
+    file_info:
+      mode: 0644
+  - src: packaging/icons/hicolor/256x256/apps/world.indora.Indora.png
+    dst: /usr/share/icons/hicolor/256x256/apps/world.indora.Indora.png
+    file_info:
+      mode: 0644
+  - src: packaging/icons/hicolor/512x512/apps/world.indora.Indora.png
+    dst: /usr/share/icons/hicolor/512x512/apps/world.indora.Indora.png
+    file_info:
+      mode: 0644
+  - src: LICENSE
+    dst: /usr/share/licenses/indora/LICENSE
+    file_info:
+      mode: 0644
+  - src: THIRD_PARTY_NOTICES.md
+    dst: /usr/share/licenses/indora/THIRD_PARTY_NOTICES.md
+    file_info:
+      mode: 0644
+  - src: THIRD_PARTY_LICENSES.md
+    dst: /usr/share/licenses/indora/THIRD_PARTY_LICENSES.md
+    file_info:
+      mode: 0644
+  - src: packaging/linux/99-indora-btusb.rules
+    dst: /usr/share/doc/indora/99-indora-btusb.rules
+    file_info:
+      mode: 0644
+
+overrides:
+  deb:
+    depends:
+      - libdbus-1-3
+      - libgbm1
+      - libxcb1
+      - libwayland-client0
+      - libvulkan1
+      - libfontconfig1
+      - libpipewire-0.3-0
+      - libegl1
+      - libxrandr2
+    recommends:
+      - bluez
+  rpm:
+    # Library names, not package names: Fedora and openSUSE name the packages differently.
+    depends:
+      - libdbus-1.so.3()(64bit)
+      - libgbm.so.1()(64bit)
+      - libxcb.so.1()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libvulkan.so.1()(64bit)
+      - libfontconfig.so.1()(64bit)
+      - libpipewire-0.3.so.0()(64bit)
+      - libEGL.so.1()(64bit)
+      - libXrandr.so.2()(64bit)
+    recommends:
+      - bluez
+  archlinux:
+    depends:
+      - dbus
+      - mesa
+      - libxcb
+      - wayland
+      - vulkan-icd-loader
+      - fontconfig
+      - libpipewire
+      - libglvnd
+      - libxrandr
+    recommends:
+      - bluez

@@ -1,0 +1,913 @@
+{
+  "assets": [
+    {
+      "path": "game/assets/textures/grass_lush",
+      "source": "ambientCG",
+      "asset_id": "Grass001",
+      "url": "https://ambientcg.com/view?id=Grass001",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/textures/grass_dry",
+      "source": "ambientCG",
+      "asset_id": "Grass004",
+      "url": "https://ambientcg.com/view?id=Grass004",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/textures/forest_floor",
+      "source": "ambientCG",
+      "asset_id": "Ground037",
+      "url": "https://ambientcg.com/view?id=Ground037",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/textures/rock_alpine",
+      "source": "ambientCG",
+      "asset_id": "Rock051",
+      "url": "https://ambientcg.com/view?id=Rock051",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/textures/sand_shore",
+      "source": "ambientCG",
+      "asset_id": "Ground079S",
+      "url": "https://ambientcg.com/view?id=Ground079S",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/textures/snow",
+      "source": "ambientCG",
+      "asset_id": "Snow010A",
+      "url": "https://ambientcg.com/view?id=Snow010A",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/textures/asphalt",
+      "source": "ambientCG",
+      "asset_id": "Asphalt031",
+      "url": "https://ambientcg.com/view?id=Asphalt031",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/textures/gravel",
+      "source": "ambientCG",
+      "asset_id": "Gravel043",
+      "url": "https://ambientcg.com/view?id=Gravel043",
+      "license": "CC0-1.0",
+      "resolution": "1K"
+    },
+    {
+      "path": "game/assets/foliage/ (baked by tools/make_cards.py: beech_card (leaves))",
+      "source": "ambientCG",
+      "asset_id": "LeafSet024",
+      "url": "https://ambientcg.com/view?id=LeafSet024",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 1K baked"
+    },
+    {
+      "path": "game/assets/foliage/ (baked by tools/make_cards.py: bark_spruce)",
+      "source": "ambientCG",
+      "asset_id": "Bark014",
+      "url": "https://ambientcg.com/view?id=Bark014",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 1K baked"
+    },
+    {
+      "path": "game/assets/foliage/ (baked by tools/make_cards.py: bark_beech)",
+      "source": "ambientCG",
+      "asset_id": "Bark006",
+      "url": "https://ambientcg.com/view?id=Bark006",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 1K baked"
+    },
+    {
+      "path": "game/assets/foliage/ (bough_card, rendered by tools/blender_boughs.py and packed by tools/make_cards.py)",
+      "source": "Poly Haven",
+      "asset_id": "fir_sapling_medium",
+      "url": "https://polyhaven.com/a/fir_sapling_medium",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 2K atlas baked"
+    },
+    {
+      "path": "game/assets/foliage/ (bough_card, rendered by tools/blender_boughs.py and packed by tools/make_cards.py)",
+      "source": "Poly Haven",
+      "asset_id": "pine_sapling_small",
+      "url": "https://polyhaven.com/a/pine_sapling_small",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 2K atlas baked"
+    },
+    {
+      "path": "game/assets/foliage/ (leaf_atlas, rendered by tools/blender_boughs.py and packed by tools/make_cards.py)",
+      "source": "Poly Haven",
+      "asset_id": "tree_small_02",
+      "url": "https://polyhaven.com/a/tree_small_02",
+      "license": "CC0-1.0",
+      "resolution": "1K source, 2K atlas baked"
+    },
+    {
+      "path": "game/assets/foliage/ (leaf_atlas, rendered by tools/blender_boughs.py and packed by tools/make_cards.py)",
+      "source": "ambientCG",
+      "asset_id": "LeafSet024",
+      "url": "https://ambientcg.com/view?id=LeafSet024",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 2K atlas baked"
+    },
+    {
+      "path": "game/assets/buildings/chapel.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Small alpine summit chapel, whitewashed rough stone walls, steep roof of dark wooden shingles, small square bell tower with a pointed copper-green spire, arched wooden door, two small arched windows, low stone plinth, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a25fb9-fe5e-73fb-910d-1e767501fe5f",
+      "refine_task": "01a25fc1-49b9-77e5-8841-74d09840a305",
+      "texture_prompt": "Whitewashed lime plaster over rough stone, slightly weathered, dark brown wooden shingle roof, oxidized green copper spire, aged oak door, grey granite plinth"
+    },
+    {
+      "path": "game/assets/buildings/farmhouse.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Traditional alpine farmhouse, whitewashed stone ground floor, dark weathered larch timber upper floor, wide low-pitched gable roof with deep overhangs and stone-weighted shingles, carved wooden balcony along the front with flower boxes, small square windows with green shutters, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a25fba-09a5-77f8-9761-c569ad8992a9",
+      "refine_task": "01a25fc1-53df-7622-934e-7e40cbe73151",
+      "texture_prompt": "Whitewashed stone ground floor, sun-darkened brown larch timber upper floor, grey stone-weighted wooden shingle roof, green window shutters, red geraniums in flower boxes"
+    },
+    {
+      "path": "game/assets/buildings/barn.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Alpine wooden hay barn, dark weathered vertical timber planks with gaps, rough stone foundation, wide gable roof with grey wooden shingles, large double barn door, small hay loft door under the gable, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a25fba-131f-76a1-b8a3-41af16063dd9",
+      "refine_task": "01a25fc1-5eca-7085-8324-666c4987ad1d",
+      "texture_prompt": "Sun-darkened brown and grey weathered timber planks, rough grey stone foundation, grey wooden shingle roof, worn wooden doors"
+    },
+    {
+      "path": "game/assets/rider/rider.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Adult road cyclist, full body, slim athletic build, plain fitted short-sleeve cycling jersey, bib shorts, short socks, cycling shoes, aerodynamic road helmet, sport sunglasses, neutral face, standing straight, arms away from body, stylized realistic game character, no bicycle",
+      "preview_task": "01a25fb9-f3dc-7780-9259-5dec48c64b01",
+      "refine_task": "01a25fc1-3d13-762e-9da1-15935f77d0d7",
+      "texture_prompt": "Road cyclist in a plain charcoal grey cycling jersey with a thin orange stripe, black bib shorts, white socks, black cycling shoes, white helmet, dark sunglasses, natural skin",
+      "rig_task": "01a26026-0ee0-77e0-a922-704144339b6f",
+      "rig_note": "Mixamo skeleton with include_fingers (3 bones per digit); earlier rig without fingers: 01a25fc2-8a28-7191-96d2-23a3e12fd7a5"
+    },
+    {
+      "path": "game/assets/rider/rider_cloth.png",
+      "source": "Indora (tools/bake_jersey.py)",
+      "license": "Own work",
+      "note": "With rider_lift.png and actors/rider_woman_cloth.png, rider_woman_lift.png; simulated with NeDO (https://github.com/zhojyu/nedo, Apache-2.0), which is not shipped"
+    },
+    {
+      "path": "game/assets/sky",
+      "source": "Indora (tools/make_cloud_noise.py)",
+      "license": "CC0-1.0 (own work)"
+    },
+    {
+      "path": "game/assets/rocks/boulder_01*.glb",
+      "source": "Poly Haven",
+      "asset_id": "boulder_01",
+      "url": "https://polyhaven.com/a/boulder_01",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~1800 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/rocks/rock_07*.glb",
+      "source": "Poly Haven",
+      "asset_id": "rock_07",
+      "url": "https://polyhaven.com/a/rock_07",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~1800 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/rocks/rock_09*.glb",
+      "source": "Poly Haven",
+      "asset_id": "rock_09",
+      "url": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~1800 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/rocks/rock_face_02*.glb",
+      "source": "Poly Haven",
+      "asset_id": "rock_face_02",
+      "url": "https://polyhaven.com/a/rock_face_02",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~1800 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/rocks/rock_moss_set_01*.glb",
+      "source": "Poly Haven",
+      "asset_id": "rock_moss_set_01",
+      "url": "https://polyhaven.com/a/rock_moss_set_01",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~1800 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/audio/veh_engine_hatch.ogg",
+      "source": "Freesound",
+      "asset_id": "481726",
+      "title": "R20-37-Constant Fast Car Engine.wav",
+      "author": "craigsmith",
+      "url": "https://freesound.org/people/craigsmith/sounds/481726/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, filtered, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/veh_engine_suv.ogg",
+      "source": "Freesound",
+      "asset_id": "481662",
+      "title": "R03-11-Large Auto Constant Engine Noise.wav",
+      "author": "craigsmith",
+      "url": "https://freesound.org/people/craigsmith/sounds/481662/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, filtered, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/veh_engine_sports.ogg",
+      "source": "Freesound",
+      "asset_id": "481688",
+      "title": "R03-47-Fast Auto Engine, Constant.wav",
+      "author": "craigsmith",
+      "url": "https://freesound.org/people/craigsmith/sounds/481688/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, filtered, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/veh_engine_dirtbike.ogg",
+      "source": "Freesound",
+      "asset_id": "450030",
+      "title": "motorcycle dirt bike motocross onboard riding medium speed mono.wav",
+      "author": "kyles",
+      "url": "https://freesound.org/people/kyles/sounds/450030/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, filtered, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/veh_engine_sportbike.ogg",
+      "source": "Freesound",
+      "asset_id": "450030",
+      "title": "motorcycle dirt bike motocross onboard riding medium speed mono.wav",
+      "author": "kyles",
+      "url": "https://freesound.org/people/kyles/sounds/450030/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, filtered, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/veh_road.ogg",
+      "source": "Freesound",
+      "asset_id": "817389",
+      "title": "Tire noise on the highway / Bruit des pneus sur l'autoroute",
+      "author": "ViveleVent",
+      "url": "https://freesound.org/people/ViveleVent/sounds/817389/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, filtered, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_birds_morning.ogg",
+      "source": "Freesound",
+      "asset_id": "614404",
+      "title": "Bird song early morning.wav",
+      "author": "Rimmer",
+      "url": "https://freesound.org/people/Rimmer/sounds/614404/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_meadow_village.ogg",
+      "source": "Freesound",
+      "asset_id": "692048",
+      "title": "summer meadow near village in the morning",
+      "author": "Garuda1982",
+      "url": "https://freesound.org/people/Garuda1982/sounds/692048/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_insects.ogg",
+      "source": "Freesound",
+      "asset_id": "529573",
+      "title": "Meadow with many insects chirps atmo field recording",
+      "author": "Garuda1982",
+      "url": "https://freesound.org/people/Garuda1982/sounds/529573/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_lake.ogg",
+      "source": "Freesound",
+      "asset_id": "568819",
+      "title": "200906 Water waves lapping, lake, gentle, close, PEC 9am.flac",
+      "author": "TRP",
+      "url": "https://freesound.org/people/TRP/sounds/568819/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_stream.ogg",
+      "source": "Freesound",
+      "asset_id": "588179",
+      "title": "Mountain River 001.wav",
+      "author": "Auxide_Audio",
+      "url": "https://freesound.org/people/Auxide_Audio/sounds/588179/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_cowbells_far.ogg",
+      "source": "Freesound",
+      "asset_id": "457570",
+      "title": "Cowbells in the distance in a peaceful atmosphere in the alps",
+      "author": "florianreichelt",
+      "url": "https://freesound.org/people/florianreichelt/sounds/457570/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_cowbells_near.ogg",
+      "source": "Freesound",
+      "asset_id": "646637",
+      "title": "Mucche al pascolo_Cowbells and lowing",
+      "author": "lascia",
+      "url": "https://freesound.org/people/lascia/sounds/646637/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/sfx_church_bell.ogg",
+      "source": "Freesound",
+      "asset_id": "846302",
+      "title": "Altenthann – Isolated Bavarian Church Bell at Distance (300 m, Open Window, Post‑Rain Ambience) - 260224_002",
+      "author": "TSP-Talk",
+      "url": "https://freesound.org/people/TSP-Talk/sounds/846302/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_leaves.ogg",
+      "source": "Freesound",
+      "asset_id": "378725",
+      "title": "Leaves Rustling in Wind - Zoom H6.wav",
+      "author": "lunchmoney",
+      "url": "https://freesound.org/people/lunchmoney/sounds/378725/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/audio/amb_skylark.ogg",
+      "source": "Freesound",
+      "asset_id": "387426",
+      "title": "Single Skylark",
+      "author": "Kinoton",
+      "url": "https://freesound.org/people/Kinoton/sounds/387426/",
+      "license": "CC0-1.0",
+      "note": "HQ preview, trimmed, loudness-normalised and loop-crossfaded by tools/make_audio.py"
+    },
+    {
+      "path": "game/assets/fantasy/dragon.glb",
+      "source": "Sketchfab",
+      "asset_id": "ae0831702eac462a9969ff4f8bd57710",
+      "title": "Dragon Flying Cycle",
+      "author": "RedCoreTimber",
+      "url": "https://sketchfab.com/3d-models/dragon-flying-cycle-ae0831702eac462a9969ff4f8bd57710",
+      "license": "CC-BY-4.0",
+      "attribution": "\"Dragon Flying Cycle\" by RedCoreTimber, CC BY 4.0, via Sketchfab",
+      "changes": "Scaled to about 30 m of wingspan; the game plays its flight animation in a loop.",
+      "resolution": "13k faces, rigged, 1 flight animation"
+    },
+    {
+      "path": "game/assets/fantasy/mushroom_tree.glb",
+      "source": "Sketchfab",
+      "asset_id": "2a6a292cad734915bc6d48eb09efa430",
+      "title": "Mushroom_ Tree",
+      "author": "Mahdi_",
+      "url": "https://sketchfab.com/3d-models/mushroom--tree-2a6a292cad734915bc6d48eb09efa430",
+      "license": "CC-BY-4.0",
+      "attribution": "\"Mushroom_ Tree\" by Mahdi_, CC BY 4.0, via Sketchfab",
+      "changes": "Scaled to a common height; the game draws it as many copies.",
+      "resolution": "6.7k faces, PBR + emissive"
+    },
+    {
+      "path": "game/assets/buildings/fantasy_castle.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Fairy-tale hilltop castle, pale cream limestone walls, several slender round towers of different heights with tall pointed conical roofs of dark slate and small golden finials, one tall central keep, arched gate, small arched windows, compact footprint, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a26263-db57-77a4-98c1-2e832fda04e9",
+      "refine_task": "01a26265-519d-73e5-b97e-2fda53b1e0e1",
+      "texture_prompt": "Pale cream limestone walls with subtle weathering, dark blue-grey slate conical roofs, small polished gold finials, warm wooden gate, softly glowing warm windows"
+    },
+    {
+      "path": "game/assets/buildings/fantasy_cottage.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Storybook fantasy cottage, rounded walls of rough cream stone and timber framing, thick curved mossy thatched roof sweeping low, crooked stone chimney, round arched wooden door, small leaded windows with flower boxes, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a26263-e5e1-7104-b78c-eba8f9ffa5a1",
+      "refine_task": "01a26265-5ca8-7399-8920-07b881e0e4e0",
+      "texture_prompt": "Cream lime-washed stone walls with dark oak timber frames, thick golden-brown thatch with patches of green moss, grey stone chimney, oak door, red and yellow flowers in window boxes"
+    },
+    {
+      "path": "game/assets/buildings/fantasy_tower.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Small wizard tower house, round tapering tower of mossy grey stone, three floors, tall crooked conical roof of dark wooden shingles, small wooden balcony, arched wooden door at the base, little round windows, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a26263-eef8-7705-856a-9ae471b73e92",
+      "refine_task": "01a26265-66cc-75a3-84c1-a2be54d0f1f9",
+      "texture_prompt": "Mossy grey fieldstone walls, dark weathered wooden shingle roof, oak door and balcony, warm glowing round windows"
+    },
+    {
+      "path": "game/assets/buildings/fantasy_shrine.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Elegant elven shrine, open circular pavilion of white marble with eight slender carved columns, graceful domed roof with a golden spire, three round steps at the base, a glowing crystal on a pedestal in the middle, stylized realistic game asset, standalone on flat ground",
+      "preview_task": "01a26263-f945-72ed-a829-581bc5cd2c36",
+      "refine_task": "01a26265-7129-7064-bd7e-fa5ebc87b2fd",
+      "texture_prompt": "Polished white marble with faint gold veins, gilded dome ribs and golden spire, glowing pale cyan crystal on a marble pedestal"
+    },
+    {
+      "path": "game/assets/buildings/fantasy_arch.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Ancient elven stone archway, a single wide freestanding arch of pale weathered stone with carved flowing leaf ornaments and runes, two tall pillars and a high pointed arch, ivy on the pillars, wide opening, stylized realistic game asset, standalone on flat ground",
+      "preview_task": "01a26264-029e-7714-b0d0-813f1578ca81",
+      "refine_task": "01a26265-7c94-70d0-ad17-a18eb7f2575c",
+      "texture_prompt": "Pale weathered limestone with carved leaf ornaments, faintly glowing cyan runes, green ivy with small white flowers on the pillars"
+    },
+    {
+      "path": "game/assets/buildings/volcano_church.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Small rural Nordic village church, white painted wooden plank walls, steep bright red corrugated metal roof, small square bell tower with a pointed red spire above the entrance, tall narrow arched windows, low grey stone base, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a263e7-c372-7450-8781-db2541ba7a8b",
+      "refine_task": "01a263f4-1ca6-7338-96e8-c0afe7d8f98d",
+      "texture_prompt": "White painted wooden plank walls, bright red corrugated metal roof and red spire, white window frames, dark wooden door, grey stone base, clean rural Nordic church"
+    },
+    {
+      "path": "game/assets/buildings/volcano_turf.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Traditional Nordic turf farmstead, three small gabled timber fronts side by side painted dark red and black with white window frames and doors, thick grass-covered sod roofs, walls of stacked turf and stones, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a263e7-cc6a-731b-b0bb-294e27eec0b4",
+      "refine_task": "01a263f4-27d0-74fb-b699-029b2fe2c49e",
+      "texture_prompt": "Gable fronts of dark red and black painted timber with white window frames, thick lush green grass growing on the sod roofs and walls, stacked turf and grey stones, wooden doors"
+    },
+    {
+      "path": "game/assets/buildings/volcano_farmhouse.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Nordic countryside farmhouse, two storeys, white painted rendered walls, red corrugated metal gable roof, white window frames, small entrance porch, chimney, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a263e7-d61b-7050-81af-1f83d0ebe8fc",
+      "refine_task": "01a263f4-32ea-706a-829f-b6be76f05ae8",
+      "texture_prompt": "White painted rendered walls, bright red corrugated metal roof, white window frames, red porch roof, grey concrete base, light grey chimney"
+    },
+    {
+      "path": "game/assets/buildings/volcano_barn.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Nordic farm barn, long low shed with dark red corrugated metal walls and a grey corrugated gable roof, large sliding wooden door, small windows, stylized realistic game asset, standalone building on flat ground",
+      "preview_task": "01a263e7-e1bd-7441-b7fd-324632866dec",
+      "refine_task": "01a263f4-3df6-7504-b61f-dc46e08e51cb",
+      "texture_prompt": "Dark red painted corrugated metal walls, grey corrugated metal roof, weathered wooden sliding door, small white window frames, concrete base"
+    },
+    {
+      "path": "game/assets/buildings/volcano_lighthouse.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Small coastal lighthouse, slim square concrete tower painted bright orange, white lantern room with glass windows and a red domed cap, narrow railing balcony, small door at the base, stylized realistic game asset, standalone on flat ground",
+      "preview_task": "01a263e7-f0c6-77b6-aaca-69eba1f79061",
+      "refine_task": "01a263f4-4886-7142-b2d4-b083c2f38147",
+      "texture_prompt": "Bright orange painted concrete tower, white lantern room with glass windows, red domed cap, white railing, dark red door, grey concrete base"
+    },
+    {
+      "path": "game/assets/textures/cliff_valley",
+      "source": "Poly Haven",
+      "asset_id": "marble_cliff_06",
+      "url": "https://polyhaven.com/a/marble_cliff_06",
+      "license": "CC0-1.0",
+      "resolution": "2K, baked by tools/make_rock_textures.py"
+    },
+    {
+      "path": "game/assets/textures/cliff_fantasy",
+      "source": "Poly Haven",
+      "asset_id": "marble_cliff_03",
+      "url": "https://polyhaven.com/a/marble_cliff_03",
+      "license": "CC0-1.0",
+      "resolution": "2K, baked by tools/make_rock_textures.py"
+    },
+    {
+      "path": "game/assets/textures/cliff_volcano",
+      "source": "Poly Haven",
+      "asset_id": "marble_cliff_02",
+      "url": "https://polyhaven.com/a/marble_cliff_02",
+      "license": "CC0-1.0",
+      "resolution": "2K, baked by tools/make_rock_textures.py"
+    },
+    {
+      "path": "game/assets/textures/scree",
+      "source": "Poly Haven",
+      "asset_id": "rocks_ground_01",
+      "url": "https://polyhaven.com/a/rocks_ground_01",
+      "license": "CC0-1.0",
+      "resolution": "1K, baked by tools/make_rock_textures.py"
+    },
+    {
+      "path": "game/assets/rocks/rock_moss_set_02*.glb",
+      "source": "Poly Haven",
+      "asset_id": "rock_moss_set_02",
+      "url": "https://polyhaven.com/a/rock_moss_set_02",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~2600 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/rocks/namaqualand_boulder_02*.glb",
+      "source": "Poly Haven",
+      "asset_id": "namaqualand_boulder_02",
+      "url": "https://polyhaven.com/a/namaqualand_boulder_02",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~2600 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/rocks/namaqualand_boulder_03*.glb",
+      "source": "Poly Haven",
+      "asset_id": "namaqualand_boulder_03",
+      "url": "https://polyhaven.com/a/namaqualand_boulder_03",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~2600 tris by tools/blender_rocks.py"
+    },
+    {
+      "path": "game/assets/rocks/namaqualand_boulder_04*.glb",
+      "source": "Poly Haven",
+      "asset_id": "namaqualand_boulder_04",
+      "url": "https://polyhaven.com/a/namaqualand_boulder_04",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~2600 tris by tools/blender_rocks.py"
+    },
+    {
+      "source": "Indora (tools/make_grass.py)",
+      "license": "CC0-1.0 (own work)",
+      "path": "game/assets/foliage/ (grass_card, meadow_card, flowers_*)"
+    },
+    {
+      "path": "game/assets/textures/trail_dirt",
+      "source": "Poly Haven",
+      "asset_id": "forest_ground_04",
+      "url": "https://polyhaven.com/a/forest_ground_04",
+      "license": "CC0-1.0",
+      "resolution": "2K, by tools/make_trail_textures.py"
+    },
+    {
+      "path": "game/assets/textures/trail_rock",
+      "source": "Poly Haven",
+      "asset_id": "rocky_trail",
+      "url": "https://polyhaven.com/a/rocky_trail",
+      "license": "CC0-1.0",
+      "resolution": "2K, by tools/make_trail_textures.py"
+    },
+    {
+      "path": "game/assets/forest/fern_02*.glb, game/assets/foliage/fern_*.png",
+      "source": "Poly Haven",
+      "asset_id": "fern_02",
+      "url": "https://polyhaven.com/a/fern_02",
+      "license": "CC0-1.0",
+      "resolution": "1K, up to 900 tris by tools/blender_forest.py"
+    },
+    {
+      "path": "game/assets/forest/tree_stump_01*.glb",
+      "source": "Poly Haven",
+      "asset_id": "tree_stump_01",
+      "url": "https://polyhaven.com/a/tree_stump_01",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~1800 tris by tools/blender_forest.py"
+    },
+    {
+      "path": "game/assets/forest/tree_stump_02*.glb",
+      "source": "Poly Haven",
+      "asset_id": "tree_stump_02",
+      "url": "https://polyhaven.com/a/tree_stump_02",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~1800 tris by tools/blender_forest.py"
+    },
+    {
+      "path": "game/assets/forest/dead_tree_trunk_02*.glb",
+      "source": "Poly Haven",
+      "asset_id": "dead_tree_trunk_02",
+      "url": "https://polyhaven.com/a/dead_tree_trunk_02",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~2600 tris by tools/blender_forest.py"
+    },
+    {
+      "path": "game/assets/forest/dry_branches_medium_01*.glb",
+      "source": "Poly Haven",
+      "asset_id": "dry_branches_medium_01",
+      "url": "https://polyhaven.com/a/dry_branches_medium_01",
+      "license": "CC0-1.0",
+      "resolution": "1K, decimated to ~420 tris each by tools/blender_forest.py"
+    },
+    {
+      "path": "game/assets/vehicles/car_city.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Product render of an original fictional tiny five-door city hatchback, three-quarter front view from slightly above, whole car visible. Very short, tall rounded cabin, wheels pushed to the corners, short sloping bonnet, large friendly swept-back headlights with daytime running light, glossy black lower front mask with simple horizontal mesh grille, black roof and black windscreen pillars, plain vivid green body paint, dark tinted windows, simple multi-spoke alloy wheels. Realistic proportions, realistic clean car model for a video game, even soft studio light. No logo, no badge, no emblem, no lettering, blank number plate, no real brand.",
+      "image_task": "01a26a34-562b-70cc-b7a7-3b5076590f8b",
+      "model_task": "01a26a34-dca3-77ea-b89d-634d278e0c8e",
+      "note": "Own design, not modelled on a product. With car_city_*.webp; made ready by tools/blender_vehicles.py"
+    },
+    {
+      "path": "game/assets/vehicles/car_hatch.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Product render of an original fictional compact five-door family hatchback, three-quarter front view from slightly above. Vivid green body paint, dark tinted windows, realistic everyday proportions, realistic clean car model for a video game, blank number plate. Whole subject visible. Even soft studio light, plain background. Invented design that does not resemble any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand. Rounded friendly shape, one oval lamp with a single bright ring on each side, smooth closed nose without grille, a low wide mouth with four vertical black slots, black roof spoiler, silver turbine-style wheels, gently curved shoulder line.",
+      "image_task": "01a26a38-32d3-73bf-9b72-33ced4c3fac1",
+      "model_task": "01a26a38-d1bd-7111-8e37-675f6e607577",
+      "note": "Own design, not modelled on a product. With car_hatch_*.webp; made ready by tools/blender_vehicles.py"
+    },
+    {
+      "path": "game/assets/vehicles/car_suv.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Product render of an original fictional large premium executive SUV, three-quarter front view from slightly above. Vivid green body paint on the whole body including bumpers and roof, solid black opaque windows, realistic proportions, realistic clean car model for a video game, blank number plate. Long flat bonnet with two soft creases, short front overhang, wide muscular shoulders, strong line along the door handles, fairly upright nose with one single very wide low undivided hexagonal grille with fine black horizontal slats reaching from headlight to headlight, no split grille, no twin grille, slim wide LED headlights with two round lamps each, black lower air intake, silver skid plate, silver roof rails, large ten-spoke silver wheels with low-profile tyres. Whole subject visible. Even soft studio light, plain background. Invented design that does not copy any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand.",
+      "image_task": "01a26a87-5e9b-74d5-b1e4-099db32e6b2b",
+      "model_task": "01a26a8f-a1a6-7198-ab6e-9e342d24b64a",
+      "note": "Own design in the style of its class, a large executive SUV; no badge and no product copied. With car_suv_*.webp; made ready by tools/blender_vehicles.py"
+    },
+    {
+      "path": "game/assets/vehicles/car_sports.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Product render of an original fictional compact two-seat sports coupe, three-quarter front view from slightly above. Short smooth pebble-like body, short rounded nose without any grille, a slim black glass band across the whole nose with two small round lamps inside, big curved windscreen flowing into a black glass roof, strong round rear haunches, short cut-off tail with a thin lip, plain five-spoke dark wheels. Vivid green body paint, dark tinted windows, realistic everyday proportions, realistic clean car model for a video game, blank number plate. Whole subject visible. Even soft studio light, plain background. Invented design that does not resemble any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand.",
+      "image_task": "01a26a38-cf54-7087-b2a0-530ee655308d",
+      "model_task": "01a26a3b-c15c-750b-8a4f-cbabb70423b4",
+      "note": "Own design, not modelled on a product. With car_sports_*.webp; made ready by tools/blender_vehicles.py"
+    },
+    {
+      "path": "game/assets/vehicles/moto_sport.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Product render of an original fictional sport touring motorcycle with its rider in riding position, both hands on the handlebars and feet on the pegs, leaning slightly forward. Smooth rounded vivid magenta pink full fairing with a single round headlight, small clear windscreen, magenta pink tank and tail, black engine and frame, dark ten-spoke wheels, short exhaust, no number plate. Rider wears a plain black and grey leather suit, black gloves, black boots and a plain white full-face helmet with dark visor. Exactly one rider. Side-on three-quarter front view. Whole subject visible. Even soft studio light, plain background. Invented design that does not resemble any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand. Realistic proportions, realistic clean video game model.",
+      "image_task": "01a26a38-3af4-72b8-9c2f-03d0b20d30b6",
+      "model_task": "01a26a38-dad4-77fb-8308-c1e83a552cb2",
+      "note": "Own design, not modelled on a product. With moto_sport_*.webp; made ready by tools/blender_vehicles.py"
+    },
+    {
+      "path": "game/assets/vehicles/moto_enduro.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Product render of an original fictional lightweight off-road enduro dirt bike with its rider in riding position, sitting, both hands on the wide handlebars with black hand guards and feet on the pegs. Tall slim competition enduro motorcycle: very high slim vivid magenta pink front mudguard, vivid magenta pink headlight mask with one small headlight, angular vivid magenta pink tank shrouds and side panels, long flat narrow black seat, slim upswept magenta pink tail, long-travel gold front fork, high silver exhaust, single-cylinder black engine with skid plate, large 21 inch spoked front wheel, black rims, aggressive knobbly off-road tyres, lots of ground clearance, no number plate. Rider wears a plain dark grey and black off-road jersey and riding trousers, black motocross boots, black gloves and a plain white enduro helmet with peak and dark goggles. Exactly one rider. Side-on three-quarter front view. Whole subject visible. Even soft studio light, plain background. Invented design that does not copy any existing production vehicle. No logo, no badge, no emblem, no lettering, no graphics, no real brand.",
+      "image_task": "01a26a85-ed6e-752a-8eab-25d277673e4d",
+      "model_task": "01a26a87-562d-7011-b8e2-c99583b10617",
+      "note": "Own design in the style of its class, a light enduro bike; no badge and no product copied. With moto_enduro_*.webp; made ready by tools/blender_vehicles.py"
+    },
+    {
+      "path": "game/assets/actors/walker_woman.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Realistic video game character, full body, woman around 35 on a relaxed countryside walk, plain teal outdoor jacket, dark grey hiking trousers, brown leather walking boots, brown hair in a ponytail, friendly neutral face, natural proportions, hands open and empty, no bag, no logos, no lettering, even soft light",
+      "image_task": "01a26a34-58a9-7350-9b7f-a9111aa8c2ed",
+      "model_task": "01a26a34-e086-7006-8a17-9f7b099dd4f9",
+      "rig_task": "01a26a39-d988-7417-98ff-5b459766a3c5",
+      "note": "With walker_woman_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/walker_man.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Man around 45 on a relaxed countryside walk, short dark hair and short beard, plain rust-orange quilted vest over a light grey long-sleeve shirt, blue jeans, brown suede walking shoes. Realistic video game character, full body, natural proportions, hands open and empty, no bag, no logos, no lettering, even soft light.",
+      "image_task": "01a26a36-d85a-72fc-9a85-63e96a3da23a",
+      "model_task": "01a26a38-e3e8-744f-9631-29d5172ac2a0",
+      "rig_task": "01a26a39-e116-773a-8d92-011c519e48f6",
+      "note": "With walker_man_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/walker_senior.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Cheerful woman around 68 on a countryside walk, short white hair, glasses, plain burgundy rain jacket, beige trousers, grey walking shoes. Realistic video game character, full body, natural proportions, hands open and empty, no bag, no logos, no lettering, even soft light.",
+      "image_task": "01a26a36-dd79-76b1-8d64-3b1f19e810b5",
+      "model_task": "01a26a38-e80d-713c-9279-24533c4c71cf",
+      "rig_task": "01a26a39-e4bb-73b4-8260-4da157d9282d",
+      "note": "With walker_senior_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/rider_woman.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Attractive adult woman in her late twenties, road racing cyclist, full body, standing. Lean athletic build: toned shoulders and arms, narrow waist, strong defined thighs and calves. Beautiful friendly face with smooth skin, defined cheekbones and a slight confident smile. Blonde hair tied back in a low ponytail that hangs behind her back, no hair over the shoulders or chest. Plain glossy white road helmet with simple vents, completely blank: no emblem, no symbol, no badge on its front. Dark wraparound sport sunglasses. Skin-tight plain medium grey short-sleeve race jersey with a thin white stripe across the chest, black bib shorts to mid thigh, tall white socks, plain white cycling shoes, black fingerless gloves, hands open with fingers apart, no bicycle. Realistic high-end video game character, natural proportions, no logos anywhere, no lettering, even soft light.",
+      "image_task": "01a26ae2-bedd-7401-8de3-84dc2df072a0",
+      "model_task": "01a26ae3-4634-74f8-b0b6-2465d11bd96e",
+      "note": "With rider_woman_*.webp; made ready by tools/blender_actors.py, then tools/fit_riders.py; source folder rider_woman_b"
+    },
+    {
+      "path": "game/assets/actors/dog_calm.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Realistic video game animal, full body, adult golden retriever dog standing still on all four legs, side view turned slightly to the front, legs clearly separated, tail hanging relaxed, mouth closed, plain blue fabric collar without tag, medium length golden fur, natural proportions, even soft light",
+      "image_task": "01a26a34-5ea6-749f-a3ed-a1c0e51cedaa",
+      "model_task": "01a26a34-e43d-71ac-8260-0b8336f337df",
+      "rig_task": "01a26a39-dd19-765d-b40e-6f069233ca11",
+      "note": "With dog_calm_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/dog_yappy.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Small scruffy terrier dog, white with tan patches, alert pricked ears, short upright tail, plain red fabric collar without tag, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+      "image_task": "01a26a36-e837-7306-8604-e8bad8bde62d",
+      "model_task": "01a26a38-ec17-7366-871e-f8a07fad099a",
+      "rig_task": "01a26a3a-c68a-708c-9b8f-a4df59ec255f",
+      "note": "With dog_yappy_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/cow.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Adult brown alpine dairy cow with white face and white belly, two short curved horns, plain brown leather collar with a round brass bell, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+      "image_task": "01a26a36-eabf-739c-ba93-e428dda96c58",
+      "model_task": "01a26a38-efff-7145-a611-541208f4fc5a",
+      "rig_task": "01a26a39-e8c4-7450-b71e-876b876fdd1f",
+      "note": "With cow_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/sheep.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Adult sheep with thick cream coloured curly wool and a black face and black legs, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+      "image_task": "01a26a37-75a8-74af-9236-1d0b66627c97",
+      "model_task": "01a26a38-f3d2-71a0-9679-878ee440e0b8",
+      "rig_task": "01a26a39-edaf-739d-a239-c5b8028bd08a",
+      "note": "With sheep_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/horse.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Adult white horse with a light grey mane and tail, sturdy build, mane lying on the neck, no saddle, no bridle, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+      "image_task": "01a26a37-7831-75f4-b379-29a4f10c7d41",
+      "model_task": "01a26a39-ca2b-76d3-8c17-d1ae26183f96",
+      "rig_task": "01a26a3a-cabb-75cb-b097-a5d35b89039b",
+      "note": "With horse_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/deer.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Adult female red deer, reddish brown coat, pale rump and belly, large ears, no antlers, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+      "image_task": "01a26a37-7a6e-7329-b0c5-f5d19205fc32",
+      "model_task": "01a26a39-cdbc-77bd-9c12-2d2e65f1a7af",
+      "rig_task": "01a26a3a-ce9e-7204-9dfd-bbf8d6484999",
+      "note": "With deer_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/actors/stag.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Adult male red deer stag with large branching antlers, reddish brown coat, darker shaggy neck, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+      "image_task": "01a26a37-7cce-74a9-a1b5-590b4c8e4200",
+      "model_task": "01a26a39-d17b-766c-b484-70d7addaf42f",
+      "rig_task": "01a26a3a-d22e-768c-a186-14a324268313",
+      "note": "With stag_*.webp; made ready by tools/blender_actors.py"
+    },
+    {
+      "path": "game/assets/boats/kayak.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "An empty modern sit-inside sport kayak, long sleek hull with pointed bow and stern, one large open oval cockpit with a raised black rim and a moulded seat inside, glossy bright tangerine orange hull fading to golden yellow at the tips, black bungee deck lines and two small round hatch covers, no paddle, no person. Seen from above and to the side in a three-quarter view, the whole boat visible, plain light grey studio background, photorealistic product photo, soft even light, no text, no logos, no lettering",
+      "image_task": "01a27615-698f-758d-a7d8-a91649815a43",
+      "model_task": "01a27615-de1a-71fe-8abc-f8a85a3abefe",
+      "note": "converted by tools/blender_boats.py"
+    },
+    {
+      "path": "game/assets/boats/scull.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "Racing single scull, sport rowing shell. Very long and narrow glossy white fibreglass hull, length about 25 times its width, pointed bow and stern with closed decks, thin red accent stripe along the gunwale, small white ball on the bow tip, small keel fin underneath. Open cockpit between the decks with a black foot stretcher plate and two black rowing shoes. Hull and cockpit only: no rower, no oars, no outriggers, no seat, no water, no stand. Realistic, clean PBR textures, game-ready, horizontal, symmetrical.",
+      "note": "made in the Meshy web app by the project owner (concept image, then image to 3D, Meshy 7.5, PBR); converted by tools/blender_scull.py, which cuts away the moulded-in shoes and seat and adds the rails, stretcher and riggers"
+    },
+    {
+      "path": "game/assets/boats/canoe.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "An empty classic open canoe, deep hollow hull with high curved bow and stern, glossy forest green outer hull, varnished honey-brown wooden gunwales, two woven cane seats and wooden thwarts, warm wooden ribs visible inside, no paddles, no person. Seen from above and to the side in a three-quarter view, the whole boat visible and the inside clearly open, plain light grey studio background, photorealistic product photo, soft even light, no text, no logos, no lettering",
+      "image_task": "01a27615-6fa6-7729-b4eb-03f3ba58ca7e",
+      "model_task": "01a27615-e631-7008-87a5-b87745f73bad",
+      "note": "converted by tools/blender_boats.py"
+    },
+    {
+      "path": "game/assets/boats/raft.glb",
+      "source": "Meshy (generated)",
+      "license": "Owned output, Meshy Pro plan (commercial use permitted)",
+      "prompt": "An empty inflatable whitewater river raft for six people, thick round bright red air tubes with black rubbing strips, strongly upturned rounded bow and stern, three inflated cross tubes as seats, open laced floor, yellow grab rope running all around the outer tubes, black D-rings and handles, no paddles, no people. Seen from above and to the side in a three-quarter view, the whole raft visible, plain light grey studio background, photorealistic product photo, soft even light, no text, no logos, no lettering",
+      "image_task": "01a27615-6d0d-7722-adfc-9fc2d773d1cb",
+      "model_task": "01a27615-e1fb-72d2-8b23-f98cbbfc8878",
+      "note": "converted by tools/blender_boats.py"
+    },
+    {
+      "path": "game/assets/water/mallard.glb",
+      "source": "Sketchfab",
+      "asset_id": "415584bc3224484fba20a482592e2157",
+      "title": "Duck_Walk (Free)",
+      "author": "Nyilonelycompany",
+      "url": "https://sketchfab.com/3d-models/duck-walk-free-415584bc3224484fba20a482592e2157",
+      "license": "CC-BY-4.0",
+      "attribution": "\"Duck_Walk (Free)\" by Nyilonelycompany, CC BY 4.0, via Sketchfab",
+      "changes": "Posed still, rotated and scaled to its size in the game, mesh reduced to at most 6000 faces, textures reduced to 512 px (tools/blender_boats.py).",
+      "resolution": "still pose, scaled, 512 px textures (tools/blender_boats.py)"
+    },
+    {
+      "path": "game/assets/water/duckling.glb",
+      "source": "Sketchfab",
+      "asset_id": "6cf47eab249c4ed7a476341a9f4a6758",
+      "title": "Low poly duckling",
+      "author": "pangolinbc",
+      "url": "https://sketchfab.com/3d-models/low-poly-duckling-6cf47eab249c4ed7a476341a9f4a6758",
+      "license": "CC-BY-4.0",
+      "attribution": "\"Low poly duckling\" by pangolinbc, CC BY 4.0, via Sketchfab",
+      "changes": "Posed still, rotated and scaled to its size in the game, textures reduced to 512 px (tools/blender_boats.py).",
+      "resolution": "still pose, scaled, 512 px textures (tools/blender_boats.py)"
+    },
+    {
+      "path": "game/assets/water/rubber_duck.glb",
+      "source": "Sketchfab",
+      "asset_id": "c5739cd7a94547dcb091bdd527536977",
+      "title": "Free Rubber Duck 3d Model",
+      "author": "ryankingart",
+      "url": "https://sketchfab.com/3d-models/free-rubber-duck-3d-model-c5739cd7a94547dcb091bdd527536977",
+      "license": "CC-BY-4.0",
+      "attribution": "\"Free Rubber Duck 3d Model\" by ryankingart, CC BY 4.0, via Sketchfab",
+      "changes": "Posed still, rotated and scaled to its size in the game, mesh reduced to at most 10000 faces, textures reduced to 512 px (tools/blender_boats.py).",
+      "resolution": "still pose, scaled, 512 px textures (tools/blender_boats.py)"
+    },
+    {
+      "path": "game/assets/water/duck_float.glb",
+      "source": "Sketchfab",
+      "asset_id": "c8f58c34099d4da49d0b491be5039025",
+      "title": "Duck Floatie",
+      "author": "stealth86",
+      "url": "https://sketchfab.com/3d-models/duck-floatie-c8f58c34099d4da49d0b491be5039025",
+      "license": "CC-BY-4.0",
+      "attribution": "\"Duck Floatie\" by stealth86, CC BY 4.0, via Sketchfab",
+      "changes": "Posed still, rotated and scaled to its size in the game, textures reduced to 512 px (tools/blender_boats.py).",
+      "resolution": "still pose, scaled, 512 px textures (tools/blender_boats.py)"
+    },
+    {
+      "path": "game/assets/forest/herb_nettle_*.glb, game/assets/foliage/herb_nettle_*.png",
+      "source": "Poly Haven",
+      "asset_id": "nettle_plant",
+      "url": "https://polyhaven.com/a/nettle_plant",
+      "license": "CC0-1.0",
+      "resolution": "1K source, up to 350 tris by tools/blender_forest.py, 512 px texture by tools/make_trail_textures.py"
+    },
+    {
+      "path": "game/assets/forest/herb_periwinkle_*.glb, game/assets/foliage/herb_periwinkle_*.png",
+      "source": "Poly Haven",
+      "asset_id": "periwinkle_plant",
+      "url": "https://polyhaven.com/a/periwinkle_plant",
+      "license": "CC0-1.0",
+      "resolution": "1K source, up to 350 tris by tools/blender_forest.py, 512 px texture by tools/make_trail_textures.py"
+    },
+    {
+      "path": "game/assets/forest/herb_dandelion_*.glb, game/assets/foliage/herb_dandelion_*.png",
+      "source": "Poly Haven",
+      "asset_id": "dandelion_01",
+      "url": "https://polyhaven.com/a/dandelion_01",
+      "license": "CC0-1.0",
+      "resolution": "1K source, up to 350 tris by tools/blender_forest.py, 512 px texture by tools/make_trail_textures.py"
+    },
+    {
+      "path": "game/assets/forest/herb_weed_*.glb, game/assets/foliage/herb_weed_*.png",
+      "source": "Poly Haven",
+      "asset_id": "weed_plant_02",
+      "url": "https://polyhaven.com/a/weed_plant_02",
+      "license": "CC0-1.0",
+      "resolution": "1K source, up to 350 tris by tools/blender_forest.py, 512 px texture by tools/make_trail_textures.py"
+    },
+    {
+      "path": "game/assets/foliage/ (leaf_atlas, rendered by tools/blender_boughs.py and packed by tools/make_cards.py)",
+      "source": "Poly Haven",
+      "asset_id": "shrub_04",
+      "url": "https://polyhaven.com/a/shrub_04",
+      "license": "CC0-1.0",
+      "resolution": "1K source, 2K atlas baked"
+    },
+    {
+      "path": "game/assets/textures/forest_litter (composed by tools/make_trail_textures.py)",
+      "source": "ambientCG",
+      "asset_id": "LeafSet024",
+      "url": "https://ambientcg.com/view?id=LeafSet024",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 1K baked"
+    },
+    {
+      "path": "game/assets/textures/forest_litter (composed by tools/make_trail_textures.py)",
+      "source": "Poly Haven",
+      "asset_id": "forest_ground_04",
+      "url": "https://polyhaven.com/a/forest_ground_04",
+      "license": "CC0-1.0",
+      "resolution": "2K source, 1K baked"
+    }
+  ]
+}

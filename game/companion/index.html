@@ -1,0 +1,195 @@
+<!-- Copyright (c) 2026 Indora GbR and the Indora contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Indora Companion</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="conn-dot"></span>
+      <span class="brand-title">Indora</span>
+      <span class="conn-label" id="conn-label" data-i18n="disconnected">Disconnected</span>
+    </div>
+    <div class="topbar-right">
+      <span class="ride-badge" id="ride-badge"></span>
+      <button class="icon-btn" id="btn-unpair" type="button" title="Disconnect">✕</button>
+    </div>
+  </header>
+
+  <div class="wakelock-banner hidden" id="wakelock-banner" data-i18n="wakelock_http"></div>
+
+  <main class="pager" id="pager" aria-live="polite">
+    <!-- Page 1: Metrics -->
+    <section class="page" id="page-metrics" data-page="0">
+      <div class="metrics-grid">
+        <div class="card hero-card" id="power-card">
+          <div class="card-label" data-i18n="power">Power</div>
+          <div class="hero-row">
+            <span class="hero-val" id="m-power">0</span>
+            <span class="hero-unit">W</span>
+          </div>
+          <div class="zone-bar"><span id="m-zone">Z1</span></div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-label" data-i18n="cadence">Cadence</div>
+          <div class="metric-val"><span id="m-cadence">0</span><span class="unit">rpm</span></div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-label" data-i18n="hr">Heart rate</div>
+          <div class="metric-val"><span id="m-hr">--</span><span class="unit">bpm</span></div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-label" data-i18n="speed">Speed</div>
+          <div class="metric-val"><span id="m-speed">0.0</span><span class="unit" id="u-speed">km/h</span></div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-label" data-i18n="grade">Grade</div>
+          <div class="metric-val"><span id="m-grade">0.0</span><span class="unit">%</span></div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-label" data-i18n="time">Time</div>
+          <div class="metric-val"><span id="m-time">0:00</span></div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-label" data-i18n="distance">Distance</div>
+          <div class="metric-val"><span id="m-dist">0.00</span><span class="unit" id="u-dist">km</span></div>
+        </div>
+
+        <div class="card metric-card" id="gear-card">
+          <div class="card-label" data-i18n="gear">Gear</div>
+          <div class="metric-val"><span id="m-gear">--</span></div>
+          <div class="sub-val" id="m-gear-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Map + Elevation -->
+    <section class="page" id="page-map" data-page="1">
+      <div class="card map-card">
+        <div class="map-head">
+          <span class="route-title" id="map-route-name">--</span>
+          <span class="route-meta" id="map-route-meta"></span>
+        </div>
+        <div class="canvas-wrap map-wrap">
+          <canvas id="route-canvas"></canvas>
+        </div>
+        <div class="map-legend">
+          <span><i class="swatch swatch-rider"></i><em data-i18n="you">You</em></span>
+          <span><i class="swatch swatch-climb"></i><em data-i18n="climb">Climb</em></span>
+          <span><i class="swatch swatch-sprint"></i><em data-i18n="sprint">Sprint</em></span>
+          <span><i class="swatch swatch-partner"></i><em data-i18n="partner">Partner</em></span>
+        </div>
+        <div class="canvas-wrap elev-wrap">
+          <canvas id="elev-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Controls / Workout -->
+    <section class="page" id="page-controls" data-page="2">
+      <div class="controls-stack">
+        <div class="card" id="workout-card">
+          <div class="card-label" data-i18n="workout">Workout</div>
+          <div class="wo-summary" id="wo-summary">
+            <span id="wo-name" data-i18n="free_ride">Free ride</span>
+            <span class="wo-nums" id="wo-nums"></span>
+          </div>
+          <div class="btn-row hidden" id="workout-btns">
+            <button class="ctrl-btn" data-cmd="workout_bias_down" type="button">−5%</button>
+            <button class="ctrl-btn" data-cmd="workout_bias_up" type="button">+5%</button>
+            <button class="ctrl-btn" data-cmd="workout_skip" type="button" data-i18n="skip">Skip</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label" data-i18n="ride_controls">Ride controls</div>
+          <div class="btn-row">
+            <button class="ctrl-btn big" data-cmd="shift_down" type="button" data-i18n="gear_down">Gear −</button>
+            <button class="ctrl-btn big" data-cmd="shift_up" type="button" data-i18n="gear_up">Gear +</button>
+          </div>
+          <div class="btn-row">
+            <button class="ctrl-btn primary" id="btn-pause" data-cmd="toggle_pause" type="button" data-i18n="pause_resume">Pause / Resume</button>
+            <button class="ctrl-btn" data-cmd="camera_cycle" type="button" data-i18n="camera">Camera</button>
+          </div>
+        </div>
+
+        <div class="card" id="media-card">
+          <div class="card-label" data-i18n="music">Music</div>
+          <div class="media-track" id="media-track">--</div>
+          <div class="btn-row">
+            <button class="ctrl-btn" data-cmd="media_prev" type="button">⏮</button>
+            <button class="ctrl-btn primary" id="btn-media-play" data-cmd="media_toggle" type="button">⏯</button>
+            <button class="ctrl-btn" data-cmd="media_next" type="button">⏭</button>
+          </div>
+          <div class="btn-row vol-row" id="media-vol-row">
+            <button class="ctrl-btn" id="btn-vol-down" type="button" aria-label="Volume down">🔉 −</button>
+            <span class="vol-val" id="media-vol">50%</span>
+            <button class="ctrl-btn" id="btn-vol-up" type="button" aria-label="Volume up">🔊 +</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="ha-card">
+          <div class="card-label" data-i18n="smart_home">Smart home</div>
+          <div class="ha-list" id="ha-list"></div>
+        </div>
+
+        <div class="card hidden" id="meet-card">
+          <div class="card-label" data-i18n="meeting">Meeting</div>
+          <div class="btn-row">
+            <button class="ctrl-btn" id="btn-meet-mute" data-cmd="meet_toggle_mute" type="button" data-i18n="mute_mic">Mute mic</button>
+            <button class="ctrl-btn" id="btn-ss-toggle" data-cmd="screenshare_toggle" type="button" data-i18n="screenshare">Screenshare</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="chat-card">
+          <div class="card-label" data-i18n="online_chat">Online chat</div>
+          <div class="chip-row" id="chat-presets"></div>
+          <form class="chat-form" id="chat-form">
+            <input type="text" id="chat-input" maxlength="200" autocomplete="off" placeholder="Message...">
+            <button class="ctrl-btn primary" type="submit" data-i18n="send">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Pages">
+    <button class="tab-btn active" data-goto="0" type="button" data-i18n="tab_metrics">Metrics</button>
+    <button class="tab-btn" data-goto="1" type="button" data-i18n="tab_map">Map</button>
+    <button class="tab-btn" data-goto="2" type="button" data-i18n="tab_controls">Controls</button>
+  </nav>
+
+  <!-- Pairing overlay -->
+  <div class="overlay" id="pair-overlay">
+    <div class="pair-card">
+      <h1 data-i18n="pair_title">Pair Companion</h1>
+      <p class="pair-hint" data-i18n="pair_hint">Enter the 6-digit PIN shown in Indora Settings or the Pause menu.</p>
+      <form id="pair-form">
+        <input id="pin-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+        <button class="ctrl-btn primary full" id="btn-pair" type="submit" data-i18n="pair_connect">Connect</button>
+      </form>
+      <div class="pair-error" id="pair-error"></div>
+      <a class="source-link" href="https://github.com/indora-world/indora" target="_blank" rel="noopener noreferrer" data-i18n="source">Free software (AGPL-3.0): source code</a>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

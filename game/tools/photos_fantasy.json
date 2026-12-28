@@ -1,0 +1,13 @@
+[
+{"name": "route_realm", "route": "realm", "d": 0.2094, "hour": 19.25, "settle": 40, "at": [-3.0, -3.4, 1.5], "look": [12, 8, 2.0], "fov": 58},
+{"name": "route_mirror", "route": "mirror", "d": 0.4594, "hour": 7.4, "settle": 40, "at": [-3.0, -3.4, 1.5], "look": [12, 8, 2.0], "fov": 58},
+{"name": "route_castle_loop", "route": "castle_loop", "d": 0.0219, "hour": 19.25, "settle": 40, "at": [-4.2, 2.4, 1.0], "look": [14, -2.0, 1.9], "fov": 50},
+{"name": "route_star_loop", "route": "star_loop", "d": 0.2094, "hour": 19.25, "settle": 40, "at": [-3.0, -3.4, 1.5], "look": [12, 8, 2.0], "fov": 58},
+{"name": "route_grand_loop", "route": "grand_loop", "d": 0.4594, "hour": 7.4, "settle": 40, "at": [-3.0, -3.4, 1.5], "look": [12, 8, 2.0], "fov": 58},
+{"name": "route_silver_loop", "route": "silver_loop", "d": 0.7317, "hour": 7.4, "settle": 40, "at": [-4.2, 2.4, 1.0], "look": [14, -2.0, 1.9], "fov": 50},
+{"name": "route_whisper_loop", "route": "whisper_loop", "d": 0.2094, "hour": 19.25, "settle": 40, "at": [-3.6, -1.3, 1.7], "look": [14, 1.5, 1.2], "fov": 58},
+{"name": "route_crag_loop", "route": "crag_loop", "d": 0.7094, "hour": 19.25, "settle": 40, "at": [-3.6, -1.3, 1.7], "look": [14, 1.5, 1.2], "fov": 58},
+{"name": "route_mirror_rapids", "route": "mirror_rapids", "d": 0.205, "hour": 19.25, "boat": "kayak", "settle": 90, "at": [-4.6, -3.0, 2.1], "look": [8, 1.0, 0.4], "fov": 58},
+{"name": "route_mirror_buoys", "route": "mirror_buoys", "d": 0.04, "hour": 18.6, "boat": "canoe", "settle": 90, "at": [-4.5, 3.0, 2.0], "look": [9, -1.5, 0.5], "fov": 58},
+{"name": "route_mirror_open", "route": "mirror_open", "d": 0.4, "hour": 19.4, "boat": "kayak", "settle": 90, "at": [3.8, 3.4, 1.5], "look": [-1, -0.5, 0.6], "fov": 58}
+]

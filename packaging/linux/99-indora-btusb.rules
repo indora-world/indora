@@ -1,0 +1,8 @@
+# Optional udev rule to disable USB autosuspend on btusb Bluetooth adapters
+# for improved BLE smart-trainer stability on Linux.
+#
+# To enable, copy this file to /etc/udev/rules.d/ and reload udev:
+#   sudo cp /usr/share/doc/indora/99-indora-btusb.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+ACTION=="add", SUBSYSTEM=="usb", DRIVER=="btusb", ATTR{power/control}="on"

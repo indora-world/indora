@@ -1,0 +1,48 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Basic checks for pushes to main and for pull requests, in one Linux job:
+# source headers, and the server's format, lints and tests. The rest (native
+# Windows build, Godot suites, cargo deny, Docker image) runs locally:
+# test.ps1 and docs/DEVELOPMENT.md.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  basic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.14"
+      - name: source headers
+        run: python -I tools/normalize_sources.py . --check
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: server
+      - name: server fmt, clippy, tests
+        working-directory: server
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked

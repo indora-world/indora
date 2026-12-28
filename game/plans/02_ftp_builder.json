@@ -1,0 +1,32 @@
+{
+ "name": {
+  "en": "FTP builder",
+  "de": "FTP-Aufbau"
+ },
+ "description": {
+  "en": "Four weeks of sweet spot and threshold work, finishing with a retest.",
+  "de": "Vier Wochen Sweet-Spot- und Schwellentraining, am Ende ein neuer Test."
+ },
+ "weeks": [
+  [
+   "ramp_test",
+   "sweet_spot_3x10",
+   "foundation_45"
+  ],
+  [
+   "tempo_3x12",
+   "over_unders",
+   "lakeside_endurance"
+  ],
+  [
+   "threshold_2x15",
+   "pyramid",
+   "lakeside_endurance"
+  ],
+  [
+   "recovery_spin",
+   "openers",
+   "ramp_test"
+  ]
+ ]
+}

@@ -1,0 +1,1424 @@
+keys,en,de
+HUD_CADENCE,Cadence,Kadenz
+HUD_HR,Heart rate,Puls
+HUD_HR_ZONE,HR · Z%d,Puls · Z%d
+HUD_SPEED,Speed,Tempo
+HUD_GRADE,Grade,Steigung
+HUD_DISTANCE,Distance,Distanz
+HUD_TIME,Time,Zeit
+HUD_ELEVATION,Climbed,Höhenmeter
+TRAINER_SEARCHING,Searching for trainer…,Suche Gerät…
+TRAINER_CONNECTING,Connecting to %s…,Verbinde mit %s…
+TRAINER_CONNECTED,%s connected (%s),%s verbunden (%s)
+TRAINER_SIM,Simulator,Simulator
+TRAINER_SIM_NOSAVE,Simulator · rides are not saved,Simulator · Fahrten werden nicht gespeichert
+TRAINER_SIM_KEYS,"↑/↓ power, Shift ±50 W · Space coast","↑/↓ Leistung, Umschalt ±50 W · Leertaste rollen"
+TRAINER_LOST,Trainer disconnected,Gerät getrennt
+MODE_SIM,Slope mode · difficulty %d%%,Steigungsmodus · Schwierigkeit %d%%
+MODE_WATER,Water mode,Wassermodus
+MODE_ERG,ERG mode · %d W,ERG-Modus · %d W
+MODE_ERG_NAME,ERG mode,ERG-Modus
+MODE_SIM_NAME,Slope mode,Steigungsmodus
+HUD_TARGET,Target %d W,Ziel %d W
+HUD_CLIMBED,Climbed,Anstieg
+HUD_POWER_RUNS,Enough for: %s,Reicht für: %s
+ZONE_1,Easy,Locker
+ZONE_2,Endurance,Grundlage
+ZONE_3,Tempo,Zügig
+ZONE_4,Threshold,Schwelle
+ZONE_5,VO2max,VO2max
+ZONE_6,Anaerobic,Anaerob
+ZONE_7,Sprint,Sprint
+HELP_KEYS,W workouts · N skip step · PgUp/PgDn intensity · ↑/↓ sim power (Shift ±50 W) · Space coast · E ERG · P phone · R rescan · [ ] time of day · C camera · Esc end ride · F1 help,W Trainings · N Abschnitt überspringen · Bild↑/↓ Intensität · ↑/↓ Sim-Leistung (Umschalt ±50 W) · Leertaste rollen · E ERG · P Handy · R Neu suchen · [ ] Tageszeit · C Kamera · Esc Fahrt beenden · F1 Hilfe
+END_TITLE,End ride?,Fahrt beenden?
+END_SUMMARY,%s km · %s · %d W avg · %d m climbed,%s km · %s · Ø %d W · %d Hm
+END_SAVE,Save ride,Fahrt speichern
+END_CONTINUE,Keep riding,Weiterfahren
+END_DISCARD,Quit without saving,Ohne Speichern beenden
+END_SAVED,Saved: %s,Gespeichert: %s
+END_SAVE_FAILED,Could not save: %s,Speichern fehlgeschlagen: %s
+END_NOTHING,Nothing recorded yet.,Noch nichts aufgezeichnet.
+END_OPEN_FOLDER,Open folder,Ordner öffnen
+END_QUIT,Quit,Beenden
+ROUTE_LAKE_LOOP,Lake loop,Seerunde
+WO_NEXT,Next,Danach
+WO_DONE,Done,Geschafft
+WO_STEP,Step %d / %d,Abschnitt %d / %d
+WO_FREE,Free,Frei
+WO_COOLDOWN_END,Finish,Ziel
+WO_CADENCE,Cadence target %d rpm (now %d),Trittfrequenz-Ziel %d (jetzt %d)
+WO_BIAS,Intensity %d %%,Intensität %d %%
+WO_RELEASED,ERG eased off – keep pedalling to resume,ERG entlastet – weitertreten zum Fortsetzen
+WO_RAMP_HINT,Ride until you cannot hold it – N ends the test,Fahre bis zum Limit – N beendet den Test
+WO_OPEN_END,open end,offenes Ende
+WO_STARTED,%s – ERG on,%s – ERG an
+WO_FINISHED,Workout complete! %d %% on target,Training geschafft! %d %% im Zielbereich
+WO_NEW_FTP,New FTP: %d W (was %d W),Neue FTP: %d W (vorher %d W)
+SUM_TIME,Moving time,Fahrzeit
+SUM_AVG,Avg power,Ø Leistung
+SUM_WP,Weighted power,Gewichtete Leistung
+SUM_INT,Intensity,Intensität
+SUM_LOAD,Training load,Trainingslast
+SUM_LOAD_TOUCH,Load,Last
+SUM_KJ,Work,Arbeit
+SUM_MAX,Max power,Max. Leistung
+SUM_BEST,Best %s,Beste %s
+SUM_HR,Avg / max HR,Ø / max. Puls
+SUM_WORKOUT,%s: %d %% on target,%s: %d %% im Zielbereich
+SUM_RAMP,Ramp test: best minute %d W → FTP %d W,Stufentest: beste Minute %d W → FTP %d W
+HOME_RIDE,Routes,Strecken
+HOME_WORKOUTS,Workouts,Workouts
+HOME_PROGRESS,Progress,Fortschritt
+HOME_PROFILE,Profile,Profil
+HOME_SETTINGS,Settings,Einstellungen
+HOME_QUIT,Quit,Beenden
+HOME_RIDER,Welcome,Willkommen
+HOME_LEVEL,Level %d,Level %d
+HOME_FTP,FTP %d W · %.1f W/kg,FTP %d W · %.1f W/kg
+HOME_WEEK,This week,Diese Woche
+HOME_WEEK_MIN,%d of %d min,%d von %d min
+HOME_RIDES,%d rides,%d Fahrten
+HOME_STREAK,%d weeks in a row on goal,%d Wochen in Folge im Ziel
+HOME_NEXT,Up next,Als Nächstes
+HOME_START_NEXT,Ride it,Losfahren
+HOME_TRY_RAMP,Ride the ramp test once to find your FTP – every workout is scaled to it.,"Fahre einmal den Stufentest, um deine FTP zu finden – alle Trainings richten sich danach."
+HOME_OPEN_WORKOUTS,Open workouts,Workouts öffnen
+HOME_PICK_PLAN,Pick a training plan and the game suggests your next workout.,"Wähle einen Trainingsplan, dann schlägt das Spiel dein nächstes Training vor."
+HOME_OPEN_PLANS,Training plans,Trainingspläne
+HOME_TRAINER,Trainer,Trainingsgerät
+HOME_SEARCH,Search,Suchen
+UI_BACK,Back,Zurück
+RIDE_LAP_COUNT,Laps,Runden
+RIDE_ENDLESS,Endless,Endlos
+RIDE_LAPS,Laps: %d,Runden: %d
+RIDE_TOD,Time of day,Tageszeit
+TOD_GOLDEN,Golden hour,Goldene Stunde
+TOD_MORNING,Morning,Morgen
+TOD_MIDDAY,Midday,Mittag
+TOD_AFTERNOON,Afternoon,Nachmittag
+TOD_NIGHT,Night,Nacht
+TOD_CLOCK,Real time,Echtzeit
+TOD_TIMELAPSE,Time-lapse (whole day),Zeitraffer (ganzer Tag)
+RIDE_PARTNER,Pace partner,Tempo-Partner
+RIDE_PARTNER_OFF,Off,Aus
+RIDE_PARTNER_WKG,%.1f W/kg,%.1f W/kg
+RIDE_GHOST,Ghost of your best lap,Geist deiner besten Runde
+RIDE_DIFFICULTY,Trainer difficulty,Rollen-Schwierigkeit
+RIDE_DIFFICULTY_NOTE,How much of each climb you feel in slope mode. 100 % is the real gradient; descents are always eased off.,Wie viel jeder Steigung du im Steigungsmodus spürst. 100 % ist die echte Steigung; Abfahrten werden immer abgeschwächt.
+RIDE_START,Start ride,Fahrt starten
+RIDE_BEST_LAP,Your best lap: %s,Deine beste Runde: %s
+ROUTE_LAKE_DESC,"Around the lake past meadows, farms and the chapel, with the hill on the east shore.","Rund um den See an Wiesen, Höfen und der Kapelle vorbei, mit dem Hügel am Ostufer."
+ROUTE_LAKE_REV,Lake loop reverse,Seerunde rückwärts
+ROUTE_LAKE_REV_DESC,The same loop the other way round – the hill is climbed from its other side.,Dieselbe Runde andersherum – der Hügel wird von der anderen Seite erklommen.
+SEG_CLIMB,Hill climb,Bergwertung
+SEG_SPRINT,Lakeside sprint,Sprint am See
+SEG_CLIMB_INFO,%s: %s %s at %.1f %%,%s: %s %s mit %.1f %%
+SEG_SPRINT_INFO,%s: %s %s,%s: %s %s
+SEG_GO,Segment started – go!,Segment gestartet – los!
+SEG_DONE,%s done,%s geschafft
+SEG_RECORD,New record: %s!,Neuer Rekord: %s!
+LAP_DONE,Lap %d,Runde %d
+LAP_RECORD,Fastest lap ever!,Schnellste Runde aller Zeiten!
+LAP_TIME_VS,%s (best was %s),%s (bisher %s)
+ROUTE_DONE,Route complete!,Strecke geschafft!
+ROUTE_DONE_SUB,Keep riding or end the ride from the menu (Esc).,Weiterfahren oder die Fahrt im Menü beenden (Esc).
+LIVE_POWER_RECORD,New best %s power!,Neue Bestleistung über %s!
+HUD_HINT,Esc menu · C camera · F1 controls,Esc Menü · C Kamera · F1 Steuerung
+HUD_LAP,Lap %d,Runde %d
+HUD_RUN,Run %d,Lauf %d
+HUD_LAP_OF,Lap %d / %d,Runde %d / %d
+HUD_BEST_LAP,Best %s,Beste %s
+HUD_IN,in %s %s,in %s %s
+HUD_SEG_BEST,Your best,Deine Bestzeit
+HUD_PARTNER,Partner,Partner
+HUD_DRAFTING,slipstream −%d %%,Windschatten −%d %%
+HUD_SLIPSTREAM,Slipstream,Windschatten
+HUD_DRAFT_BOOST,−%d %% · boost,−%d %% · Boost
+HUD_DRAFT_RIDER,Rider,Fahrer
+HUD_DRAFT_CAR,Car,Auto
+HUD_DRAFT_SUV,SUV,SUV
+HUD_DRAFT_MOTO,Motorbike,Motorrad
+HUD_PARTNER_AHEAD,%d m ahead,%d m vor dir
+HUD_PARTNER_BEHIND,%d m behind,%d m hinter dir
+HUD_GHOST,Ghost,Geist
+PAUSE_TITLE,Paused,Pause
+PAUSE_RESUME,Resume,Weiterfahren
+PAUSE_STOP_WORKOUT,Stop workout,Training abbrechen
+PAUSE_END,End ride,Fahrt beenden
+END_DISCARD_SURE,Really discard?,Wirklich verwerfen?
+HELP_TITLE,Controls,Steuerung
+HELP_KEYBOARD,Keyboard,Tastatur
+HELP_GAMEPAD,Gamepad,Gamepad
+HELP_PAUSE,Menu / pause,Menü / Pause
+HELP_CAMERA,Change camera,Kamera wechseln
+HELP_WORKOUTS,Workouts,Workouts
+HELP_ERG,ERG mode on / off,ERG-Modus an / aus
+HELP_SKIP,Skip workout step,Trainingsabschnitt überspringen
+HELP_INTENSITY,Workout intensity ±5 %,Trainingsintensität ±5 %
+HELP_DIFFICULTY,Trainer difficulty ±10 %,Rollen-Schwierigkeit ±10 %
+HELP_SIM_POWER,Simulator power / ERG target ±10 W,Simulator-Leistung / ERG-Ziel ±10 W
+HELP_TIME,Time of day · automatic time,Tageszeit · automatische Zeit
+HELP_HUD,Show / hide HUD,HUD ein / aus
+HELP_RESCAN,Search for trainer,Gerät suchen
+HELP_MENU_NAV,Menus: move · select · back,Menüs: bewegen · wählen · zurück
+PLAN_ACTIVE,active,aktiv
+PLAN_START,Start plan,Plan starten
+PLAN_STOP,Stop plan,Plan beenden
+PLAN_WEEK,Week %d,Woche %d
+PLAN_COMPLETE,%s complete!,%s abgeschlossen!
+PLAN_PICK_NEW,Pick your next plan.,Wähle deinen nächsten Plan.
+WO_TAB_LIBRARY,Library,Bibliothek
+WO_TAB_PLANS,Plans,Pläne
+WO_DURATION,Duration,Dauer
+WO_PEAK,Peak,Spitze
+WO_DONE_COUNT,Ridden,Gefahren
+WO_YOUR_FTP,Your FTP,Deine FTP
+WO_START,Start workout,Training starten
+WO_OPEN_FOLDER,Open workout folder,Trainingsordner öffnen
+WO_IMPORT_HINT,"Your own workouts: put .zwo, .erg or .mrc files into %s","Eigene Trainings: .zwo-, .erg- oder .mrc-Dateien in %s legen"
+PR_TAB_OVERVIEW,Overview,Übersicht
+PR_TAB_POWER,Power & records,Leistung & Rekorde
+PR_TAB_HISTORY,History,Verlauf
+PR_TAB_ACHIEVEMENTS,Achievements,Erfolge
+PR_LEVEL,Level,Level
+PR_XP,%d XP · next level at %d,%d EP · nächstes Level bei %d
+PR_XP_HOW,"1 XP per kJ of work, +150 per workout, +100 per achievement","1 EP pro kJ Arbeit, +150 pro Training, +100 pro Erfolg"
+PR_TOTALS,All time,Insgesamt
+PR_RIDES,Rides,Fahrten
+PR_LAPS,Laps,Runden
+PR_WEEKS,Minutes per week (goal %d),Minuten pro Woche (Ziel %d)
+PR_NOW,now,jetzt
+PR_TREND,"Fitness, fatigue and form (90 days)","Fitness, Ermüdung und Form (90 Tage)"
+PR_DAYS_AGO,-%d d,-%d T
+PR_TODAY,today,heute
+PR_FITNESS,Fitness,Fitness
+PR_FATIGUE,Fatigue,Ermüdung
+PR_FORM,Form,Form
+PR_TREND_HOW,Fitness: 6-week average of training load. Fatigue: 1-week average. Form = fitness − fatigue; above zero means fresh.,Fitness: Trainingslast im 6-Wochen-Schnitt. Ermüdung: 1-Wochen-Schnitt. Form = Fitness − Ermüdung; über null heißt frisch.
+PR_CURVE,Power curve,Leistungskurve
+PR_ALL_TIME,All time,Bestwerte
+PR_LAST_6W,Last 6 weeks,Letzte 6 Wochen
+PR_RECORDS,Records,Rekorde
+PR_LAP_OF,Lap: %s,Runde: %s
+PR_LONGEST,Longest ride,Längste Fahrt
+PR_NO_RIDES,No rides yet – your first one is waiting.,Noch keine Fahrten – die erste wartet.
+PR_DATE,Date,Datum
+PR_WHAT,Ride,Fahrt
+RES_TITLE,Ride saved,Fahrt gespeichert
+RES_XP,experience,Erfahrung
+RES_LEVEL_UP,Level up! You are now level %d.,Level-Aufstieg! Du bist jetzt Level %d.
+RES_RECORDS,New records,Neue Rekorde
+RES_ACHIEVEMENTS,Achievements unlocked,Neue Erfolge
+RES_NOTHING_NEW,Every ride counts. Your records are waiting.,Jede Fahrt zählt. Deine Rekorde warten.
+RES_HOME,Back to menu,Zurück zum Menü
+RES_POWER_RECORD,Best %s power: %d W (was %d W),Beste %s-Leistung: %d W (bisher %d W)
+RES_LAP_RECORD,%s lap: %s (was %s),Runde %s: %s (bisher %s)
+RES_SEG_RECORD,%s: %s (was %s),%s: %s (bisher %s)
+SET_TAB_AUDIO,Audio,Audio
+SET_TAB_GRAPHICS,Graphics,Grafik
+SET_TAB_RIDE,Ride,Fahren
+SET_TAB_CONTROLS,Controls,Steuerung
+SET_VOL_MASTER,Master volume,Gesamtlautstärke
+SET_VOL_RIDE,Bike and wind,Rad und Wind
+SET_VOL_AMBIENCE,Nature,Natur
+SET_VOL_CUES,Training cues,Trainingssignale
+SET_VOL_UI,Menu sounds,Menütöne
+SET_AUDIO_NOTE,Nature sounds are CC0 field recordings from Freesound. Bike and wind sounds are synthesised live from speed and cadence.,Naturgeräusche sind CC0-Feldaufnahmen von Freesound. Rad- und Windgeräusche entstehen live aus Tempo und Trittfrequenz.
+SET_QUALITY,Quality,Qualität
+QUALITY_LOW,Low,Niedrig
+QUALITY_MEDIUM,Medium,Mittel
+QUALITY_HIGH,High,Hoch
+QUALITY_ULTRA,Ultra,Ultra
+SET_RENDER_SCALE,3D resolution,3D-Auflösung
+SET_FULLSCREEN,Full screen,Vollbild
+SET_VSYNC,VSync,VSync
+SET_FPS_CAP,Frame rate limit,Bildratenbegrenzung
+SET_FPS_UNLIMITED,Unlimited,Unbegrenzt
+SET_FPS,Show frame rate,Bildrate anzeigen
+SET_WEATHER,Weather,Wetter
+SET_WEATHER_HINT,"Dry: always dry, as before. Changeable: haze, rain and wet roads come and go during a ride. Nothing about the physics or your training changes.","Trocken: immer trocken, wie bisher. Wechselhaft: Dunst, Regen und nasse Straßen kommen und gehen während der Fahrt. An der Physik und an deinem Training ändert sich nichts."
+WEATHER_DRY,Dry,Trocken
+WEATHER_CHANGEABLE,Changeable,Wechselhaft
+SET_QUALITY_INFO_0,"Low: simpler light on plants and ground, short shadows, less grass, 67 % resolution that drops further when the graphics chip can't keep up. For integrated graphics and older cards.","Niedrig: einfacheres Licht auf Pflanzen und Boden, kurze Schatten, weniger Gras, 67 % Auflösung, die weiter sinkt, wenn der Grafikchip nicht nachkommt. Für integrierte Grafik und ältere Karten."
+SET_QUALITY_INFO_1,"Medium: volumetric fog, finer shadows, longer grass and tree range, 77 % resolution with FSR 2 upscaling. Aimed at GTX 1660 class cards at 60 fps.","Mittel: Volumennebel, feinere Schatten, größere Gras- und Baumweite, 77 % Auflösung mit FSR-2-Hochskalierung. Für Karten der GTX-1660-Klasse bei 60 fps."
+SET_QUALITY_INFO_2,"High: full resolution, soft 8K shadows, ambient occlusion, indirect light and reflections. RTX 3060 class and up.","Hoch: volle Auflösung, weiche 8K-Schatten, Umgebungsverdeckung, indirektes Licht und Spiegelungen. Ab RTX-3060-Klasse."
+SET_QUALITY_INFO_3,"Ultra: longer shadows and tree range, denser grass and more cloud detail.","Ultra: längere Schatten- und Baumweite, dichteres Gras und mehr Wolkendetails."
+SET_GPU,Graphics card: %s,Grafikkarte: %s
+SET_UNITS,Units,Einheiten
+SET_METRIC,"Metric (km, kg)","Metrisch (km, kg)"
+SET_IMPERIAL,"Imperial (mi, lb)","Imperial (mi, lb)"
+SET_LANGUAGE,Language,Sprache
+SET_LANG_SYSTEM,System,System
+SET_CAMERA,Camera,Kamera
+CAM_CHASE,Chase camera,Verfolgerkamera
+CAM_CLOSE,Close behind,Dicht dahinter
+CAM_HEAD,First person,Ego-Perspektive
+CAM_CINEMATIC,Cinematic,Kino
+SET_WEEKLY_GOAL,Weekly goal,Wochenziel
+PROF_NAME,Name,Name
+PROF_NAME_HINT,Your name (optional),Dein Name (optional)
+PROF_WEIGHT,Weight,Gewicht
+PROF_FTP,FTP,FTP
+PROF_FTP_HINT,Not sure? Keep 200 W and ride the ramp test.,Unsicher? Lass 200 W stehen und fahre den Stufentest.
+PROF_MAX_HR,Max heart rate,Maximaler Puls
+PROF_UNKNOWN,unknown,unbekannt
+PROF_HR_ZONES,Heart-rate zones,Pulszonen
+PROF_HR_BY_MAX,From the maximum,Vom Maximalpuls
+PROF_HR_BY_THRESHOLD,From the threshold,Vom Schwellenpuls
+PROF_HR_BY_HAND,By hand,Von Hand
+PROF_THRESHOLD_HR,Threshold heart rate,Schwellenpuls
+PROF_THRESHOLD_HR_HINT,What you can hold for about an hour.,"Was du etwa eine Stunde halten kannst."
+PROF_HR_FROM,Zone %d from,Zone %d ab
+PROF_HR_NEED_MAX,Set your max heart rate above to get zones.,"Stell oben deinen maximalen Puls ein, um Zonen zu erhalten."
+PROF_HR_NEED_THRESHOLD,Set your threshold heart rate to get zones.,"Stell deinen Schwellenpuls ein, um Zonen zu erhalten."
+PROF_FIGURE,Rider,Figur
+FIGURE_MALE,Male,Männlich
+FIGURE_FEMALE,Female,Weiblich
+PROF_KIT,Jersey,Trikot
+KIT_GRAPHITE,Graphite,Graphit
+KIT_AMBER,Amber,Bernstein
+KIT_BLUE,Lake blue,Seeblau
+KIT_RED,Red,Rot
+KIT_GREEN,Forest green,Waldgrün
+KIT_WHITE,White,Weiß
+SETUP_WELCOME,Welcome to Indora,Willkommen bei Indora
+SETUP_INTRO,"A few details so speed, climbs and workouts feel right: your weight sets how fast you climb, your FTP scales every workout. You can change everything later under Profile.","Ein paar Angaben, damit Tempo, Anstiege und Trainings stimmen: Dein Gewicht bestimmt, wie schnell du kletterst, deine FTP skaliert jedes Training. Alles lässt sich später unter Profil ändern."
+SETUP_GO,Let's ride,Los geht's
+ACH_FIRST_RIDE,First pedal strokes,Erste Kurbelumdrehungen
+ACH_FIRST_RIDE_D,Ride for 5 minutes.,Fahre 5 Minuten.
+ACH_FIRST_WORKOUT,On the plan,Nach Plan
+ACH_FIRST_WORKOUT_D,Finish a workout with at least 50 % on target.,Beende ein Training mit mindestens 50 % im Zielbereich.
+ACH_RAMP_TEST,Know your number,Kenne deine Zahl
+ACH_RAMP_TEST_D,Complete the ramp test.,Schließe den Stufentest ab.
+ACH_RIDE_1H,The hour,Die Stunde
+ACH_RIDE_1H_D,Ride for an hour.,Fahre eine Stunde.
+ACH_RIDE_2H,Long haul,Langstrecke
+ACH_RIDE_2H_D,Ride for two hours.,Fahre zwei Stunden.
+ACH_KJ_1000,Kilojoule club,Kilojoule-Club
+ACH_KJ_1000_D,Do 1000 kJ of work in one ride.,Leiste 1000 kJ Arbeit in einer Fahrt.
+ACH_DIST_100,Century,Hunderter
+ACH_DIST_100_D,Ride 100 km in total.,Fahre insgesamt 100 km.
+ACH_DIST_500,Five hundred,Fünfhundert
+ACH_DIST_500_D,Ride 500 km in total.,Fahre insgesamt 500 km.
+ACH_DIST_1000,Thousand,Tausender
+ACH_DIST_1000_D,Ride 1000 km in total.,Fahre insgesamt 1000 km.
+ACH_CLIMB_1000,Vertical kilometre,Vertikaler Kilometer
+ACH_CLIMB_1000_D,Climb 1000 m in total.,Klettere insgesamt 1000 Höhenmeter.
+ACH_CLIMB_8849,Everest,Everest
+ACH_CLIMB_8849_D,Climb 8849 m in total – the height of Everest.,Klettere insgesamt 8849 Höhenmeter – so hoch wie der Everest.
+ACH_FIRST_LAP,Round we go,Einmal rum
+ACH_FIRST_LAP_D,Complete a full lap.,Fahre eine ganze Runde.
+ACH_LAPS_10,Lap counter,Rundenzähler
+ACH_LAPS_10_D,Complete 10 laps in total.,Fahre insgesamt 10 Runden.
+ACH_SEGMENT_PR,Faster than before,Schneller als zuvor
+ACH_SEGMENT_PR_D,Beat your own time on a segment.,Schlage deine eigene Zeit auf einem Segment.
+ACH_PARTNER,Good company,Gute Gesellschaft
+ACH_PARTNER_D,Ride 10 minutes with a pace partner.,Fahre 10 Minuten mit einem Tempo-Partner.
+ACH_GHOST,Ghostbuster,Geisterjäger
+ACH_GHOST_D,Beat the ghost of your best lap.,Schlage den Geist deiner besten Runde.
+ACH_WEEK_GOAL,Weekly goal,Wochenziel
+ACH_WEEK_GOAL_D,Reach your weekly goal.,Erreiche dein Wochenziel.
+ACH_STREAK_3,On a roll,Am Laufen
+ACH_STREAK_3_D,Reach your weekly goal three weeks in a row.,Erreiche dein Wochenziel drei Wochen in Folge.
+ACH_LEVEL_5,Level 5,Level 5
+ACH_LEVEL_5_D,Reach level 5.,Erreiche Level 5.
+ACH_LEVEL_10,Level 10,Level 10
+ACH_LEVEL_10_D,Reach level 10.,Erreiche Level 10.
+ROUTE_SHORE,Shore road,Uferstraße
+ROUTE_SHORE_DESC,"Flat and fast: the lake loop without the hill, back along the water's edge.","Flach und schnell: die Seerunde ohne den Hügel, zurück direkt am Wasser entlang."
+ROUTE_SHORE_REV,Shore road reverse,Uferstraße rückwärts
+ROUTE_SHORE_REV_DESC,The flat loop the other way round.,Die flache Runde andersherum.
+ROUTE_SUMMIT,Summit chapel,Gipfelkapelle
+ROUTE_SUMMIT_DESC,"Up the winding road through the south valley to the chapel at the top, round it, down again and home around the lake.","Auf kurviger Straße das Südtal hinauf zur Kapelle am Gipfel, einmal herum, wieder hinab und um den See nach Hause."
+ROUTE_SUMMIT_REV,Summit chapel reverse,Gipfelkapelle rückwärts
+ROUTE_SUMMIT_REV_DESC,"Up to the chapel first, round its loop the other way, then home around the lake in reverse.","Erst hinauf zur Kapelle, andersherum um die Schleife, dann rückwärts um den See nach Hause."
+SEG_SUMMIT,Summit climb,Gipfelanstieg
+ROUTE_KIND_FLAT,flat,flach
+ROUTE_KIND_ROLLING,rolling,wellig
+ROUTE_KIND_CLIMB,climb,Anstieg
+ROUTE_PANORAMA,Panorama road,Panoramastraße
+ROUTE_PANORAMA_DESC,"Out along the foot of the mountains with the whole lake below you, back over the hill.","Am Fuß der Berge entlang mit dem ganzen See unter dir, zurück über den Hügel."
+ROUTE_PANORAMA_REV,Panorama road reverse,Panoramastraße rückwärts
+ROUTE_PANORAMA_REV_DESC,"The panorama road the other way round, over the hill first.","Die Panoramastraße andersherum, zuerst über den Hügel."
+ROUTE_COL,North col,Nordjoch
+ROUTE_COL_DESC,"Along the panorama road, then six hairpins up the mountainside to the hut, and back down.","Über die Panoramastraße, dann in sechs Kehren den Berg hinauf zur Hütte und wieder hinab."
+ROUTE_COL_REV,North col reverse,Nordjoch rückwärts
+ROUTE_COL_REV_DESC,"Over the hill to the hairpins first, home along the panorama road.","Erst über den Hügel zu den Kehren, heim über die Panoramastraße."
+ROUTE_PEAKS,Two peaks,Zwei Gipfel
+ROUTE_PEAKS_DESC,"Both climbs in one ride: up to the summit chapel, along the panorama road, up the hairpins to the hut and home along the shore.","Beide Anstiege in einer Fahrt: hinauf zur Gipfelkapelle, über die Panoramastraße, die Kehren hinauf zur Hütte und am Ufer heim."
+ROUTE_PEAKS_REV,Two peaks reverse,Zwei Gipfel rückwärts
+ROUTE_PEAKS_REV_DESC,"Along the shore and up the hairpins first, the summit chapel last.","Erst am Ufer entlang und die Kehren hinauf, die Gipfelkapelle zum Schluss."
+ROUTE_FONDO,Gran Fondo,Gran Fondo
+ROUTE_FONDO_DESC,"A lap of the lake to warm up, then both peaks: the long ride through the whole valley.","Eine Seerunde zum Einrollen, dann beide Gipfel: die große Fahrt durch das ganze Tal."
+ROUTE_FONDO_REV,Gran Fondo reverse,Gran Fondo rückwärts
+ROUTE_FONDO_REV_DESC,The Gran Fondo the other way round.,Der Gran Fondo andersherum.
+ROUTE_MARATHON,Marathon,Marathon
+ROUTE_MARATHON_DESC,"Two laps of the lake, then both peaks – about 30 km for the long endurance days.","Zwei Seerunden, dann beide Gipfel – rund 30 km für die langen Ausdauertage."
+ROUTE_MARATHON_REV,Marathon reverse,Marathon rückwärts
+ROUTE_MARATHON_REV_DESC,The marathon the other way round.,Der Marathon andersherum.
+SEG_RIM,Panorama climb,Panorama-Anstieg
+SEG_PASS,Hairpins to the col,Kehren zum Joch
+RIDE_DIRECTION,Direction,Richtung
+RIDE_DIR_FWD,Normal,Normal
+RIDE_DIR_REV,Reverse,Rückwärts
+HUD_PEDAL_TO_START,Start pedalling to roll out,Zum Losfahren in die Pedale treten
+SECRET_FOUND,Secret found: %s,Geheimnis entdeckt: %s
+SECRET_COUNT,%d of %d secrets,%d von %d Geheimnissen
+SECRET_LAKE_MONSTER,The lake monster,Das Seeungeheuer
+SECRET_UFO,Visitors from above,Besuch von oben
+SECRET_YETI,The yeti of the north col,Der Yeti vom Nordjoch
+SECRET_GNOMES,The gnome army,Die Zwergenarmee
+SECRET_SOFA,Best seat in the Alps,Logenplatz mit Aussicht
+SECRET_GRAFFITI,Fan mail,Fanpost
+SECRET_RADAR,Caught speeding,Geblitzt
+ACH_SECRET_FIRST,Keen eye,Scharfes Auge
+ACH_SECRET_FIRST_D,Find one of the secrets hidden in the worlds.,Finde eines der Geheimnisse in den Welten.
+ACH_SECRET_ALL,Nothing escapes you,Dir entgeht nichts
+ACH_SECRET_ALL_D,Find all 17 secrets in the three worlds.,Finde alle 17 Geheimnisse der drei Welten.
+SIGN_SHORE,Lakeshore,Seeufer
+SIGN_SUMMIT,Summit chapel,Gipfelkapelle
+SIGN_RIM,Panorama road,Panoramastraße
+SIGN_COL,North col,Nordjoch
+SIGN_LAKE,Lake loop,Seerunde
+GRAF_HOPP,HOPP HOPP HOPP,HOPP HOPP HOPP
+GRAF_HAIRPINS,ONLY 3 MORE|HAIRPINS,NUR NOCH|3 KEHREN
+GRAF_WATT,MORE|WATTS!,MEHR|WATT!
+GRAF_ALMOST,ALMOST|THERE :),FAST|GESCHAFFT :)
+RADAR_TITLE,YOUR SPEED,IHR TEMPO
+RADAR_SLOW,SLOW DOWN!,LANGSAM!
+RADAR_THANKS,THANK YOU :),DANKE :)
+WORLD_VALLEY,Alpine valley,Alpental
+WORLD_FANTASY,Enchanted realm,Zauberreich
+WORLD_LOADING,Loading the world …,Die Welt wird geladen …
+HELP_CREDITS,Credits,Danksagung
+HELP_CREDITS_TEXT,"Textures: ambientCG and Poly Haven (CC0). Sounds: Freesound (CC0). Enchanted realm: “Dragon Flying Cycle” by RedCoreTimber and “Mushroom_ Tree” by Mahdi_ (both CC BY 4.0, Sketchfab). Ducks: “Duck_Walk (Free)” by Nyilonelycompany, “Low poly duckling” by pangolinbc, “Free Rubber Duck 3d Model” by ryankingart and “Duck Floatie” by stealth86 (all CC BY 4.0, Sketchfab). Boats, buildings, vehicles, people and animals generated with Meshy. The CC BY models were changed for the game (scaled, posed still, reduced); licence: https://creativecommons.org/licenses/by/4.0/. The game is made with the Godot Engine (MIT) and free software libraries: their licences are under Open-source licences.","Texturen: ambientCG und Poly Haven (CC0). Klänge: Freesound (CC0). Zauberreich: „Dragon Flying Cycle“ von RedCoreTimber und „Mushroom_ Tree“ von Mahdi_ (beide CC BY 4.0, Sketchfab). Enten: „Duck_Walk (Free)“ von Nyilonelycompany, „Low poly duckling“ von pangolinbc, „Free Rubber Duck 3d Model“ von ryankingart und „Duck Floatie“ von stealth86 (alle CC BY 4.0, Sketchfab). Boote, Gebäude, Fahrzeuge, Menschen und Tiere mit Meshy erzeugt. Die CC-BY-Modelle wurden für das Spiel verändert (skaliert, in eine Pose gebracht, reduziert); Lizenz: https://creativecommons.org/licenses/by/4.0/deed.de. Das Spiel entsteht mit der Godot Engine (MIT) und freien Software-Bibliotheken: ihre Lizenzen stehen unter Open-Source-Lizenzen."
+HELP_LICENSE,Licence and trademarks,Lizenz und Marken
+HELP_LICENSE_TEXT,"Indora is free software under the GNU Affero General Public License, version 3 or later. Source code: https://github.com/indora-world/indora. The Indora name and logo identify the project; forks should use their own name and branding. Indora is an independent project and is not affiliated with, endorsed by or sponsored by Wahoo, Microsoft or other brands mentioned in the game.","Indora ist freie Software unter der GNU Affero General Public License, Version 3 oder später. Quellcode: https://github.com/indora-world/indora. Name und Logo von Indora kennzeichnen das Projekt; Forks sollten einen eigenen Namen und ein eigenes Branding verwenden. Indora ist ein unabhängiges Projekt und steht in keiner Verbindung zu Wahoo, Microsoft oder anderen im Spiel genannten Marken und wird von diesen weder unterstützt noch gefördert."
+ABOUT_VERSION,Version %s,Version %s
+ABOUT_DEV_BUILD,Development build,Entwicklungsversion
+LICENSES_OPEN,Open-source licences,Open-Source-Lizenzen
+LICENSES_TITLE,Open-source licences,Open-Source-Lizenzen
+LICENSES_INTRO,Indora is made with the Godot Engine and free software libraries. Their licence texts and copyright lines follow.,Indora entsteht mit der Godot Engine und freien Software-Bibliotheken. Ihre Lizenztexte und Urheberrechtsvermerke folgen.
+LICENSES_PAGE,Page %d of %d,Seite %d von %d
+LICENSES_PREV,Previous,Vorherige
+LICENSES_NEXT,Next,Nächste
+WORLD_VOLCANO,Fire & ice,Feuer & Eis
+ROUTE_RING,Ring road,Ringstraße
+ROUTE_RING_DESC,"Round the heart of the island: under the cliffs and waterfalls, up past the farms, across the plateau by the geysers and down the long western slope.","Einmal ums Herz der Insel: unter Klippen und Wasserfällen entlang, an den Höfen vorbei hinauf, über die Hochebene an den Geysiren vorbei und den langen Westhang hinab."
+ROUTE_RING_REV,Ring road reverse,Ringstraße rückwärts
+ROUTE_RING_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_COAST,Black beach,Schwarzer Strand
+ROUTE_COAST_DESC,"Flat and fast: along the foot of the cliffs, then back between the lagoon and the sea on the black sand road.","Flach und schnell: am Fuß der Klippen entlang, dann zwischen Lagune und Meer auf der Straße am schwarzen Strand zurück."
+ROUTE_COAST_REV,Black beach reverse,Schwarzer Strand rückwärts
+ROUTE_COAST_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_CRATER,Crater climb,Kraterauffahrt
+ROUTE_CRATER_DESC,The ring road with the big one: round the volcano’s foot below the glowing lava and up its flank to the crater rim.,Die Ringstraße mit dem großen Berg: um den Fuß des Vulkans unter der glühenden Lava hindurch und die Flanke hinauf bis zum Kraterrand.
+ROUTE_CRATER_REV,Crater climb reverse,Kraterauffahrt rückwärts
+ROUTE_CRATER_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_HIGHLAND,Rainbow mountains,Regenbogenberge
+ROUTE_HIGHLAND_DESC,"The ring road with a climb through the steaming geyser field into the coloured mountains, up to a hut.","Die Ringstraße mit einem Anstieg durch das dampfende Geysirfeld in die bunten Berge, hinauf zu einer Hütte."
+ROUTE_HIGHLAND_REV,Rainbow mountains reverse,Regenbogenberge rückwärts
+ROUTE_HIGHLAND_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_FISSURE,Lava walls,Lavawälle
+ROUTE_FISSURE_DESC,"Past the steaming spa lagoon and over the new lava, through the gap in the lava walls into the fishing town under the eruption, along the harbour and home by the black beach.","An der dampfenden Lagune vorbei und über die neue Lava, durch die Lücke in den Lavawällen in die Fischerstadt unter dem Ausbruch, am Hafen entlang und über den schwarzen Strand zurück."
+ROUTE_FISSURE_REV,Lava walls reverse,Lavawälle rückwärts
+ROUTE_FISSURE_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_SAGA,Saga,Saga
+ROUTE_SAGA_DESC,"The long one, about 26 km: a lap of the ring road, then the crater, the rainbow mountains, the black beach and the fishing town behind the lava walls.","Die lange Runde, etwa 26 km: eine Runde auf der Ringstraße, dann der Krater, die Regenbogenberge, der schwarze Strand und die Fischerstadt hinter den Lavawällen."
+ROUTE_SAGA_REV,Saga reverse,Saga rückwärts
+ROUTE_SAGA_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_REALM,Realm road,Reichsrunde
+ROUTE_REALM_DESC,"Once round the whole realm: along the mirror lake, past the castle crag and under the jagged mountains.","Einmal ums ganze Reich: am Spiegelsee entlang, am Burgfelsen vorbei und unter den zackigen Bergen hindurch."
+ROUTE_REALM_REV,Realm road reverse,Reichsrunde rückwärts
+ROUTE_REALM_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_MIRROR,Mirror lake,Spiegelsee
+ROUTE_MIRROR_DESC,"Flat and gentle: the southern half of the realm road, back through the glade between the lake and the crag.","Flach und sanft: die südliche Hälfte der Reichsrunde, zurück durch die Lichtung zwischen See und Felsen."
+ROUTE_MIRROR_REV,Mirror lake reverse,Spiegelsee rückwärts
+ROUTE_MIRROR_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_CASTLE,Castle climb,Burgauffahrt
+ROUTE_CASTLE_DESC,"Along the mirror lake into the glade, then the spiral road up the crag to the castle gate.","Am Spiegelsee entlang in die Lichtung, dann auf der Spiralstraße den Felsen hinauf bis zum Burgtor."
+ROUTE_CASTLE_REV,Castle climb reverse,Burgauffahrt rückwärts
+ROUTE_CASTLE_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_STAR,Star road,Sternenstraße
+ROUTE_STAR_DESC,The realm road with the balcony road along the mountainside up to the star shrine.,Die Reichsrunde mit der Balkonstraße am Berghang hinauf zum Sternenschrein.
+ROUTE_STAR_REV,Star road reverse,Sternenstraße rückwärts
+ROUTE_STAR_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+ROUTE_GRAND,Grand tour,Große Rundfahrt
+ROUTE_GRAND_DESC,"About 30 km: a lap of the realm, the star road and the castle climb.","Etwa 30 km: eine Reichsrunde, die Sternenstraße und die Burgauffahrt."
+ROUTE_GRAND_REV,Grand tour reverse,Große Rundfahrt rückwärts
+ROUTE_GRAND_REV_DESC,The same ride the other way round.,Dieselbe Runde andersherum.
+SEG_CASTLE,Castle spiral,Burgspirale
+SEG_STAR,Star road climb,Anstieg zum Sternenschrein
+SEG_CRATER,Crater climb,Kraterauffahrt
+SEG_HIGHLAND,Rainbow climb,Regenbogenanstieg
+SEG_SPRINT_FANTASY,Meadow sprint,Wiesensprint
+SEG_SPRINT_VOLCANO,Black sand sprint,Sprint am schwarzen Strand
+SIGN_RING,Ring road,Ringstraße
+SIGN_COAST,Black beach,Schwarzer Strand
+SIGN_CRATER,Crater,Krater
+SIGN_HIGHLAND,Rainbow mountains,Regenbogenberge
+SIGN_HARBOUR,Harbour,Hafen
+SIGN_REALM,Realm road,Reichsrunde
+SIGN_GLADE,Glade road,Lichtungsweg
+SIGN_CASTLE,Castle,Burg
+SIGN_STAR,Star shrine,Sternenschrein
+SECRET_TROLL,The troll who missed the sunrise,"Der Troll, der den Sonnenaufgang verpasst hat"
+SECRET_HOT_TUB,Spa day,Wellnesstag
+SECRET_ELF_DOORS,The hidden folk,Das verborgene Volk
+SECRET_LAVA_BBQ,"Barbecue, extra hot","Grillen, extra heiß"
+SECRET_PLANE,Still waiting for take-off,Wartet immer noch auf die Starterlaubnis
+SECRET_HOT_DOG,One with everything,Eine mit allem
+SECRET_FROG_KING,His Royal Ribbitness,Seine Königliche Quakheit
+SECRET_SWORD_STONE,Still stuck,Steckt immer noch fest
+SECRET_GINGERBREAD,"Nibble, nibble, little mouse","Knusper, knusper, Knäuschen"
+SECRET_DRAGON_EGG,Something is hatching,Da schlüpft etwas
+HELP_CHAT,Chat (online rides),Chat (Online-Fahrten)
+RIDE_ONLINE,With others,Mit anderen
+RIDE_ONLINE_OFF,Alone,Allein
+RIDE_ONLINE_PUBLIC,Public ride,Offene Ausfahrt
+RIDE_ONLINE_NEW,Start a group ride,Gruppenausfahrt starten
+RIDE_ONLINE_JOIN,Join a group ride,Gruppenausfahrt beitreten
+RIDE_ONLINE_NO_SERVER,"To ride with others, enter a server address in Settings → Online.","Um mit anderen zu fahren, trage unter Einstellungen → Online eine Serveradresse ein."
+SET_TAB_ONLINE,Online,Online
+SET_ONLINE_SERVER,Server address,Serveradresse
+SET_ONLINE_NOTE,"Riding online shares your name, kit colour and figure with the riders in your ride, and while you ride your position, speed, power and cadence. Your weight goes to the server for the ride, for plausibility checks, and is not stored. Heart rate is never sent. The online account belongs to this computer: no e-mail address, no password.","Beim Online-Fahren sehen die anderen Fahrer deiner Ausfahrt deinen Namen, deine Trikotfarbe und deine Figur und während der Fahrt deine Position, dein Tempo, deine Leistung und Trittfrequenz. Dein Gewicht geht für die Fahrt zur Plausibilitätsprüfung an den Server und wird nicht gespeichert. Die Herzfrequenz wird nie gesendet. Das Online-Konto gehört zu diesem Rechner: keine E-Mail-Adresse, kein Passwort."
+SET_ONLINE_DELETE,Delete online account,Online-Konto löschen
+SET_ONLINE_DELETE_CONFIRM,Press again to delete it for good,Zum endgültigen Löschen erneut drücken
+SET_ONLINE_DELETED,The online account is deleted.,Das Online-Konto ist gelöscht.
+SET_ONLINE_DELETE_FAILED,The server could not be reached. Try again later.,Der Server war nicht erreichbar. Bitte später erneut versuchen.
+ONLINE_ERR_NO_SERVER,No server address set.,Keine Serveradresse eingetragen.
+ONLINE_ERR_HTTPS,Servers on other computers are only reached over https://.,Server auf anderen Rechnern sind nur über https:// erreichbar.
+ONLINE_ERR_URL,The address must start with https://.,Die Adresse muss mit https:// beginnen.
+ONLINE_ERR_NETWORK,No connection to the server.,Keine Verbindung zum Server.
+ONLINE_ERR_LOST,Connection lost.,Verbindung verloren.
+ONLINE_ERR_UPDATE,The server runs another game version. Please update the game.,Der Server nutzt eine andere Spielversion. Bitte das Spiel aktualisieren.
+ONLINE_ERR_GROUP,There is no group ride with this code.,Es gibt keine Gruppenausfahrt mit diesem Code.
+ONLINE_ERR_GROUP_MAP,This group rides on another map.,Diese Gruppe fährt auf einer anderen Karte.
+ONLINE_ERR_GROUP_FULL,This group ride is full.,Diese Gruppenausfahrt ist voll.
+ONLINE_ERR_SERVER,The server could not take you in right now.,Der Server konnte dich gerade nicht aufnehmen.
+ONLINE_CARD_CONNECTING,Connecting …,Verbinde …
+ONLINE_CARD_RETRYING,Connection lost. Reconnecting …,Verbindung verloren. Verbinde erneut …
+ONLINE_CARD_PUBLIC,Public ride,Öffentliche Fahrt
+ONLINE_CARD_GROUP,Group ride,Gruppenfahrt
+ONLINE_CARD_CODE,Code,Code
+ONLINE_CHAT_HINT,"Message to everyone in this ride (Enter sends, Esc closes)","Nachricht an alle in dieser Fahrt (Enter sendet, Esc schließt)"
+ONLINE_UNVERIFIED,The server could not match your speed to your power. Others see you marked.,Der Server konnte dein Tempo nicht mit deiner Leistung in Einklang bringen. Andere sehen dich markiert.
+ONLINE_SLOW_DOWN,Too many messages. Wait a moment.,Zu viele Nachrichten. Bitte kurz warten.
+ONLINE_SERVER_RESTART,The server is restarting. Reconnecting …,Der Server startet neu. Verbinde erneut …
+ONLINE_REPLACED,You are now riding online somewhere else.,Du fährst jetzt an anderer Stelle online.
+ONLINE_STATE_CHECKING,Checking the online server …,Prüfe den Online-Server …
+ONLINE_STATE_OK,Online server reachable,Online-Server erreichbar
+ONLINE_STATE_RIDERS,riders online: %d,Fahrer online: %d
+ONLINE_STATE_HERE,(%d in this world),(%d in dieser Welt)
+ONLINE_STATE_UNREACHABLE,Online server not reachable: check the address and the internet connection.,Online-Server nicht erreichbar: prüfe die Adresse und die Internetverbindung.
+ONLINE_STATE_WRONG,No game server answers at this address.,Unter dieser Adresse antwortet kein Spielserver.
+ONLINE_STATE_NO_SERVER,No online server set: you ride alone.,Kein Online-Server eingetragen: du fährst allein.
+ONLINE_CARD_ALONE,Nobody else is here yet.,Noch ist niemand sonst hier.
+ONLINE_CARD_SHARE,Nobody else is here yet. Pass the code on.,Noch ist niemand sonst hier. Gib den Code weiter.
+HUD_GEAR,Gear,Gang
+SHIFTER_CONNECTED,Shifter: %s,Schalthebel: %s
+SET_VIRTUAL_SHIFT,Virtual shifting,Virtuelles Schalten
+SET_SWAP_SHIFTERS,Swap shift buttons,Schalttasten tauschen
+HELP_VSHIFT_TOGGLE,Virtual shifting on / off,Virtuelles Schalten an / aus
+HELP_VIRTUAL_SHIFT,Virtual gear down / up,Virtueller Gang − / +
+VSHIFT_ON,Virtual shifting on · Gear %d / %d,Virtuelles Schalten an · Gang %d / %d
+VSHIFT_OFF,Virtual shifting off,Virtuelles Schalten aus
+RIDE_BIKE,Bike,Fahrrad
+BIKE_ROAD,Road bike,Rennrad
+BIKE_HARDTAIL,Hardtail MTB,Hardtail-MTB
+ROUTE_TAG_MTB,MTB,MTB
+BIKE_NOTE_ROAD_ON_ROAD,"Endurance road bike (2×11, 9 kg) – fastest on paved roads.","Endurance-Rennrad (2×11, 9 kg) – am schnellsten auf Asphalt."
+BIKE_NOTE_MTB_ON_ROAD,"Hardtail on paved road: heavier frame, upright posture & knobby tyres (~12–14 % speed penalty on flats).","Hardtail auf Asphalt: schwerer Rahmen, aufrechte Haltung & Stollenreifen (~12–14 % langsamer im Flachen)."
+BIKE_NOTE_MTB_ON_TRAIL,"29er hardtail (1×12, 12 kg, front suspension) – built for dirt singletrack.","29er-Hardtail (1×12, 12 kg, Federgabel) – gemacht für Schotter- und Waldtrails."
+BIKE_NOTE_ROAD_ON_TRAIL,Road bike on dirt trails: narrow slick tyres suffer heavy off-road rolling resistance.,Rennrad auf Trails: schmale Reifen leiden unter hohem Rollwiderstand im Gelände.
+ROUTE_FOREST_XC,Forest singletrack,Wald-Singletrack
+ROUTE_FOREST_XC_DESC,"Winding dirt singletrack through the south-west spruce and beech woods, with a short lakeside link.",Kurviger Wald-Singletrack durch die südwestlichen Fichten- und Buchenwälder mit kurzer See-Verbindung.
+ROUTE_FOREST_XC_REV,Forest singletrack reverse,Wald-Singletrack rückwärts
+ROUTE_FOREST_XC_REV_DESC,The forest trail ridden the other way round.,Der Waldtrail andersherum gefahren.
+ROUTE_RIDGE_MTB,Alpine ridge trail,Alpenkamm-Trail
+ROUTE_RIDGE_MTB_DESC,"Punchy mountain-bike climb up steep forest singletrack on the east ridge, returning along the shore.","Knackiger MTB-Anstieg über steilen Wald-Singletrack am Osthang, zurück entlang des Seeufers."
+ROUTE_RIDGE_MTB_REV,Alpine ridge trail reverse,Alpenkamm-Trail rückwärts
+ROUTE_RIDGE_MTB_REV_DESC,The same ridge trail the other way round.,Derselbe Kammtrail andersherum.
+ROUTE_VALLEY_DIRT,Backcountry trail epic,Tal-Trail-Runde
+ROUTE_VALLEY_DIRT_DESC,Mixed-surface mountain bike tour linking both alpine valley singletracks via the lake road.,"Abwechslungsreiche MTB-Tour, die beide Singletracks im Alpental über die Seestraße verbindet."
+ROUTE_VALLEY_DIRT_REV,Backcountry trail epic reverse,Tal-Trail-Runde rückwärts
+ROUTE_VALLEY_DIRT_REV_DESC,The same backcountry tour the other way round.,Dieselbe Trail-Runde andersherum.
+ROUTE_WHISPER_MTB,Whispering woods trail,Flüsterwald-Trail
+ROUTE_WHISPER_MTB_DESC,Flowing woodland singletrack winding through glowing blossom groves and mossy forest earth.,Flüssiger Wald-Singletrack durch blühende Haine und moosigen Waldboden.
+ROUTE_WHISPER_MTB_REV,Whispering woods trail reverse,Flüsterwald-Trail rückwärts
+ROUTE_WHISPER_MTB_REV_DESC,The whispering woods trail the other way round.,Der Flüsterwald-Trail andersherum.
+ROUTE_CRAG_MTB,Crag singletrack,Felsgrat-Singletrack
+ROUTE_CRAG_MTB_DESC,"Steep highland singletrack climbing into the jagged north-east peaks, returning through the glade.","Steiler Hochland-Singletrack hinauf in die zerklüfteten Nordostgipfel, zurück über die Lichtung."
+ROUTE_CRAG_MTB_REV,Crag singletrack reverse,Felsgrat-Singletrack rückwärts
+ROUTE_CRAG_MTB_REV_DESC,The same highland trail the other way round.,Derselbe Hochland-Trail andersherum.
+ROUTE_LAVA_MTB,Lava field track,Lavafeld-Track
+ROUTE_LAVA_MTB_DESC,Rugged black-gravel singletrack looping across the western basalt bluffs and ancient lava fields.,Rauer Schotter-Singletrack über die westlichen Basaltklippen und alten Lavafelder.
+ROUTE_LAVA_MTB_REV,Lava field track reverse,Lavafeld-Track rückwärts
+ROUTE_LAVA_MTB_REV_DESC,The same lava track the other way round.,Derselbe Lava-Track andersherum.
+ROUTE_CINDER_MTB,Cinder ridge trail,Aschegrat-Trail
+ROUTE_CINDER_MTB_DESC,Steep volcanic cinder and rhyolite singletrack climbing into the northern mountains off the ring road.,Steiler Vulkanasche- und Rhyolith-Singletrack von der Ringstraße hinauf in die nördlichen Berge.
+ROUTE_CINDER_MTB_REV,Cinder ridge trail reverse,Aschegrat-Trail rückwärts
+ROUTE_CINDER_MTB_REV_DESC,The same volcanic climb the other way round.,Derselbe Vulkan-Trail andersherum.
+SEG_FOREST_TRAIL,Woodland climb,Waldanstieg
+SEG_RIDGE_TRAIL,East ridge climb,Ostkamm-Anstieg
+SEG_WHISPER_TRAIL,Whispering woods climb,Flüsterwald-Anstieg
+SEG_CRAG_TRAIL,Eastern crags climb,Ostklippen-Anstieg
+SEG_LAVA_TRAIL,Plateau climb,Hochebenen-Anstieg
+SEG_CINDER_TRAIL,Coloured ridge climb,Buntgrat-Anstieg
+SIGN_FOREST_TRAIL,South woods,Südwald
+SIGN_RIDGE_TRAIL,East ridge,Ostkamm
+SIGN_WHISPER_TRAIL,Whispering woods,Flüsterwald
+SIGN_CRAG_TRAIL,Eastern crags,Ostklippen
+SIGN_LAVA_TRAIL,Plateau trail,Hochebene
+SIGN_CINDER_TRAIL,Coloured ridge,Buntgrat
+RIDE_VEHICLES,Motor traffic,Straßenverkehr
+TRAFFIC_OFF,Off,Aus
+TRAFFIC_LIGHT,Light,Wenig
+TRAFFIC_MEDIUM,Medium,Mittel
+TRAFFIC_BUSY,Busy,Viel
+TRAFFIC_FANTASY_OFF,Off (vehicle-free world),Aus (autofreie Welt)
+ROUTE_SUMMIT_LOOP,Chapel round,Kapellenrunde
+ROUTE_SUMMIT_LOOP_DESC,"Round the west of the lake, up the winding road to the chapel at the top, down the eastern slopes and home over the hill.","Westlich um den See, auf kurviger Straße hinauf zur Kapelle am Gipfel, den Osthang hinab und über den Hügel nach Hause."
+ROUTE_SUMMIT_LOOP_REV,Chapel round reverse,Kapellenrunde rückwärts
+ROUTE_SUMMIT_LOOP_REV_DESC,"Over the hill first, up the eastern slopes to the chapel and down the winding road.","Zuerst über den Hügel, den Osthang hinauf zur Kapelle und die kurvige Straße hinab."
+ROUTE_COL_LOOP,North col round,Nordjoch-Runde
+ROUTE_COL_LOOP_DESC,"Over the hill, six hairpins up the mountainside to the hut, then down the long road on the western flank.","Über den Hügel, in sechs Kehren den Berg hinauf zur Hütte, dann die lange Straße an der Westflanke hinab."
+ROUTE_COL_LOOP_REV,North col round reverse,Nordjoch-Runde rückwärts
+ROUTE_COL_LOOP_REV_DESC,"Up the long western flank to the hut, then down the six hairpins.","Die lange Westflanke hinauf zur Hütte, dann die sechs Kehren hinab."
+ROUTE_PEAKS_LOOP,Two peaks round,Zwei-Gipfel-Runde
+ROUTE_PEAKS_LOOP_DESC,"Both mountains in one big round: up to the summit chapel, down its far side, up the hairpins to the hut and home by the western flank.","Beide Berge in einer großen Runde: hinauf zur Gipfelkapelle, auf der anderen Seite hinab, die Kehren hinauf zur Hütte und über die Westflanke heim."
+ROUTE_PEAKS_LOOP_REV,Two peaks round reverse,Zwei-Gipfel-Runde rückwärts
+ROUTE_PEAKS_LOOP_REV_DESC,"The hut first, from the west, then the chapel from the east.","Erst die Hütte von Westen, dann die Kapelle von Osten."
+ROUTE_FONDO_LOOP,Gran Fondo,Gran Fondo
+ROUTE_FONDO_LOOP_DESC,"The long one, about 22 km: along the shore, over the chapel, the hut and the balcony road in one round, no road ridden twice.","Die lange Runde, etwa 22 km: am Ufer entlang, über die Kapelle, die Hütte und die Balkonstraße, keine Straße doppelt."
+ROUTE_FONDO_LOOP_REV,Gran Fondo reverse,Gran Fondo rückwärts
+ROUTE_FONDO_LOOP_REV_DESC,The Gran Fondo the other way round.,Der Gran Fondo andersherum.
+ROUTE_FOREST_LOOP,South woods trail,Südwald-Trail
+ROUTE_FOREST_LOOP_DESC,"Winding singletrack through the woods in the southern basin, over roots and little dips – a round of its own.","Kurviger Singletrack durch die Wälder im südlichen Talkessel, über Wurzeln und kleine Mulden – eine eigene Runde."
+ROUTE_FOREST_LOOP_REV,South woods trail reverse,Südwald-Trail rückwärts
+ROUTE_FOREST_LOOP_REV_DESC,The woodland trail the other way round.,Der Waldtrail andersherum.
+ROUTE_RIDGE_LOOP,East ridge trail,Ostkamm-Trail
+ROUTE_RIDGE_LOOP_DESC,"Switchbacks up the eastern mountainside to the high meadow above the lake, then one long descent.","In Serpentinen den Osthang hinauf zur Hochwiese über dem See, dann eine lange Abfahrt."
+ROUTE_RIDGE_LOOP_REV,East ridge trail reverse,Ostkamm-Trail rückwärts
+ROUTE_RIDGE_LOOP_REV_DESC,"Up the long traverse, down the switchbacks.","Die lange Querung hinauf, die Serpentinen hinab."
+ROUTE_VALLEY_DIRT_LOOP,Valley trail tour,Tal-Trailtour
+ROUTE_VALLEY_DIRT_LOOP_DESC,One lap of the lake with both trails: the southern woods and the east ridge.,Eine Seerunde mit beiden Trails: dem Südwald und dem Ostkamm.
+ROUTE_VALLEY_DIRT_LOOP_REV,Valley trail tour reverse,Tal-Trailtour rückwärts
+ROUTE_VALLEY_DIRT_LOOP_REV_DESC,The trail tour the other way round.,Die Trailtour andersherum.
+ROUTE_CASTLE_LOOP,Castle round,Burgrunde
+ROUTE_CASTLE_LOOP_DESC,"Along the mirror lake into the glade, up the spiral road to the castle gate, down the other spiral and home round the west shore.","Am Spiegelsee entlang in die Lichtung, die Spiralstraße hinauf zum Burgtor, die andere Spirale hinab und um das Westufer heim."
+ROUTE_CASTLE_LOOP_REV,Castle round reverse,Burgrunde rückwärts
+ROUTE_CASTLE_LOOP_REV_DESC,"Up the northern spiral to the castle, down into the glade.","Die nördliche Spirale hinauf zur Burg, hinab in die Lichtung."
+ROUTE_STAR_LOOP,Star round,Sternenrunde
+ROUTE_STAR_LOOP_DESC,"West round the lake, the balcony road up to the star shrine, down the eastern mountainside and home under the crag.","Westlich um den See, die Balkonstraße hinauf zum Sternenschrein, am Osthang hinab und unter dem Burgfelsen heim."
+ROUTE_STAR_LOOP_REV,Star round reverse,Sternenrunde rückwärts
+ROUTE_STAR_LOOP_REV_DESC,"Up the eastern mountainside to the shrine, down the balcony road.","Den Osthang hinauf zum Schrein, die Balkonstraße hinab."
+ROUTE_GRAND_LOOP,Grand tour,Große Rundfahrt
+ROUTE_GRAND_LOOP_DESC,"About 24 km in one round: the star shrine, the castle and the moon road through the southern mountains.","Etwa 24 km in einer Runde: der Sternenschrein, die Burg und die Mondstraße durch die südlichen Berge."
+ROUTE_GRAND_LOOP_REV,Grand tour reverse,Große Rundfahrt rückwärts
+ROUTE_GRAND_LOOP_REV_DESC,"The grand tour the other way round: moon road, castle, star shrine.","Die große Rundfahrt andersherum: Mondstraße, Burg, Sternenschrein."
+ROUTE_WHISPER_LOOP,Whispering woods trail,Flüsterwald-Trail
+ROUTE_WHISPER_LOOP_DESC,"Singletrack through the blossom groves and mossy woods south of the mirror lake, all the way round.","Singletrack durch Blütenhaine und moosige Wälder südlich des Spiegelsees, einmal ganz herum."
+ROUTE_WHISPER_LOOP_REV,Whispering woods trail reverse,Flüsterwald-Trail rückwärts
+ROUTE_WHISPER_LOOP_REV_DESC,The whispering woods the other way round.,Der Flüsterwald andersherum.
+ROUTE_CRAG_LOOP,Eastern crags trail,Ostklippen-Trail
+ROUTE_CRAG_LOOP_DESC,"Up the rocky eastern mountainside to a ledge high over the realm, and down through the meadows.",Den felsigen Osthang hinauf zu einem Absatz hoch über dem Reich und durch die Wiesen hinab.
+ROUTE_CRAG_LOOP_REV,Eastern crags trail reverse,Ostklippen-Trail rückwärts
+ROUTE_CRAG_LOOP_REV_DESC,The eastern crags the other way round.,Die Ostklippen andersherum.
+ROUTE_CRATER_LOOP,Crater round,Kraterrunde
+ROUTE_CRATER_LOOP_DESC,"Round the volcano’s foot below the glowing lava, up its flank to the crater rim and down the long north side.","Um den Fuß des Vulkans unter der glühenden Lava hindurch, die Flanke hinauf bis zum Kraterrand und die lange Nordseite hinab."
+ROUTE_CRATER_LOOP_REV,Crater round reverse,Kraterrunde rückwärts
+ROUTE_CRATER_LOOP_REV_DESC,"Up the long north side to the crater rim, down past the lava.","Die lange Nordseite hinauf zum Kraterrand, an der Lava vorbei hinab."
+ROUTE_HIGHLAND_LOOP,Rainbow mountain round,Regenbogenrunde
+ROUTE_HIGHLAND_LOOP_DESC,"Up the long western slope and through the steaming geyser field into the coloured mountains, down their eastern side.","Den langen Westhang hinauf und durch das dampfende Geysirfeld in die bunten Berge, auf ihrer Ostseite hinab."
+ROUTE_HIGHLAND_LOOP_REV,Rainbow mountain round reverse,Regenbogenrunde rückwärts
+ROUTE_HIGHLAND_LOOP_REV_DESC,"Up the eastern side of the coloured mountains, down to the geysers.","Die Ostseite der bunten Berge hinauf, hinab zu den Geysiren."
+ROUTE_SAGA_LOOP,Saga,Saga
+ROUTE_SAGA_LOOP_DESC,"The long one, about 21 km in one round: the crater, the rainbow mountains, the black beach and the fishing town behind the lava walls.","Die lange Runde, etwa 21 km am Stück: der Krater, die Regenbogenberge, der schwarze Strand und die Fischerstadt hinter den Lavawällen."
+ROUTE_SAGA_LOOP_REV,Saga reverse,Saga rückwärts
+ROUTE_SAGA_LOOP_REV_DESC,The saga the other way round.,Die Saga andersherum.
+ROUTE_LAVA_LOOP,Plateau trail,Hochebenen-Trail
+ROUTE_LAVA_LOOP_DESC,"Singletrack across the mossy plateau, past the steaming field and along the edge above the waterfalls.","Singletrack über die moosige Hochebene, am Dampffeld vorbei und an der Kante über den Wasserfällen entlang."
+ROUTE_LAVA_LOOP_REV,Plateau trail reverse,Hochebenen-Trail rückwärts
+ROUTE_LAVA_LOOP_REV_DESC,The plateau trail the other way round.,Der Hochebenen-Trail andersherum.
+ROUTE_CINDER_LOOP,Coloured ridge trail,Buntgrat-Trail
+ROUTE_CINDER_LOOP_DESC,Loose stones and wide views: up the rust-red western ridge and down its far side.,Loses Geröll und weite Blicke: den rostroten Westgrat hinauf und auf der anderen Seite hinab.
+ROUTE_CINDER_LOOP_REV,Coloured ridge trail reverse,Buntgrat-Trail rückwärts
+ROUTE_CINDER_LOOP_REV_DESC,The coloured ridge the other way round.,Der Buntgrat andersherum.
+SEG_SUMMIT_EAST,East slope to the chapel,Osthang zur Kapelle
+SEG_PASS_WEST,West flank to the col,Westflanke zum Joch
+SEG_BALCONY,Balcony road climb,Anstieg zur Balkonstraße
+SEG_CASTLE_EAST,Northern castle spiral,Nördliche Burgspirale
+SEG_STAR_EAST,East side to the star shrine,Osthang zum Sternenschrein
+SEG_MOON,Moon road climb,Anstieg zur Mondstraße
+SEG_CRATER_WEST,North side of the crater,Nordseite des Kraters
+SEG_HIGHLAND_EAST,East side of the rainbow mountains,Ostseite der Regenbogenberge
+SIGN_BALCONY,Balcony road,Balkonstraße
+SIGN_MOON,Moon road,Mondstraße
+NAV_HOME,Home,Start
+NAV_TRAINER_ON,Trainer connected,Gerät verbunden
+NAV_TRAINER_SIM,Simulated trainer,Simuliertes Gerät
+NAV_TRAINER_SEARCH,Searching for trainer,Suche Gerät
+QUIT_TITLE,Quit Indora?,Indora beenden?
+QUIT_STAY,Keep riding,Weiterfahren
+UI_DONE,Done,Fertig
+FILTER_ALL,All,Alle
+FILTER_FLAT,Flat,Flach
+FILTER_ROLLING,Rolling,Wellig
+FILTER_CLIMB,Climbs,Anstiege
+FILTER_TRAIL,Trails,Trails
+FILTER_NONE,No route of this kind on this map.,Auf dieser Karte gibt es keine solche Strecke.
+HOME_CHANGE_ROUTE,Change route,Strecke wechseln
+HOME_LEVEL_SHORT,Level,Level
+HOME_NO_RIDES_YET,No ride yet this week.,Diese Woche noch keine Fahrt.
+ROUTE_BEST_LAP,Best lap,Beste Runde
+ROUTE_STEEPEST,Steepest,Am steilsten
+ROUTE_MAX,max %.0f %%,max. %.0f %%
+ROUTE_TRAIL,trail,Trail
+SETUP_TITLE_WORKOUT,Choose a route for %s,Wähle eine Strecke für %s
+SETUP_ROUTES,%d routes,%d Strecken
+SETUP_MORE,More options,Weitere Optionen
+SETUP_MORE_NONE,riding alone,allein unterwegs
+SETUP_RIDE_SETTINGS,Ride settings,Fahrt-Einstellungen
+SETUP_RIDE,Ride,Fahrt
+SETUP_COMPANY,On the road,Unterwegs
+SETUP_GHOST,Ghost,Geist
+SETUP_TRAFFIC,Traffic: %s,Verkehr: %s
+SETUP_ONLINE_MODE,Ride,Ausfahrt
+SETUP_ONLINE_HINT,A group with a code: under Together.,Eine Gruppe mit Code: unter Gemeinsam.
+RIDE_PARTNER_HINT,A rider who holds this pace the whole way.,Fährt die ganze Strecke in diesem Tempo mit.
+WO_CHOOSE_ROUTE,Choose a route,Strecke wählen
+WO_FTP_HINT,Only for this ride – your profile stays as it is.,Nur für diese Fahrt – dein Profil bleibt unverändert.
+PR_ACH_COUNT,%d of %d achieved,%d von %d erreicht
+PR_CURVE_EMPTY,Your best power over every duration appears here after the first ride.,Nach der ersten Fahrt siehst du hier deine beste Leistung über jede Dauer.
+PR_RECORDS_EMPTY,No records yet – the first ride sets some.,Noch keine Rekorde – die erste Fahrt bringt welche.
+PR_TREND_EMPTY,"Fitness, fatigue and form appear here after the first rides.","Nach den ersten Fahrten siehst du hier Fitness, Ermüdung und Form."
+PROF_WEIGHT_HINT,Sets how fast you climb.,"Bestimmt, wie schnell du bergauf fährst."
+PROF_WKG_HINT,Power to weight at FTP,Leistung pro Kilogramm bei FTP
+SET_GROUP_GENERAL,General,Allgemein
+SET_ONLINE_PRIVACY,Privacy,Datenschutz
+SET_ONLINE_ACCOUNT,Online account,Online-Konto
+SET_RENDER_SCALE_HINT,"Lower is smoother, higher is sharper.","Niedriger läuft flüssiger, höher ist schärfer."
+LOAD_LAND,Shaping mountains and valleys,Berge und Täler entstehen
+LOAD_BUILDINGS,Building villages,Dörfer werden gebaut
+LOAD_ROCKS,Scattering rocks,Felsen werden verteilt
+LOAD_MOUNTAINS,Raising the mountains,Das Gebirge wächst
+LOAD_ROADS,Paving the roads,Straßen werden asphaltiert
+LOAD_WATER,Filling the lakes,Seen werden gefüllt
+LOAD_TRAILS,Digging the trails,Trails werden angelegt
+LOAD_GRASS,Sowing the meadows,Wiesen werden gesät
+LOAD_TREES,Planting the forests,Wälder werden gepflanzt
+LOAD_WATER_WORLD,Letting the water in,Wasser wird eingelassen
+LOAD_REALM,Waking up the magic,Die Magie erwacht
+LOAD_VOLCANO,Lighting the volcano,Der Vulkan erwacht
+LOAD_ANIMALS,Calling the animals,Tiere kommen dazu
+LOAD_LANDMARKS,Hiding a few secrets,Ein paar Geheimnisse werden versteckt
+LOAD_CLIFFS,Carving the cliffs,Felswände werden gemeißelt
+LOAD_SOUNDS,Listening to the birds,Die Vögel stimmen sich ein
+LOAD_GRAPHICS,Preparing the graphics,Die Grafik wird vorbereitet
+LOAD_GRAPHICS_FIRST,Only the first time. The picture can stand still for up to a minute.,Nur beim ersten Mal. Das Bild kann dabei bis zu einer Minute stillstehen.
+LOAD_READY,Ready – clip in!,Fertig – einklicken!
+TIP_DRAFT,Ride close behind others: in their slipstream you save energy.,Fahre dicht hinter anderen: Im Windschatten sparst du Kraft.
+TIP_CAMERA,C (gamepad: Y) changes the camera during the ride.,C (Gamepad: Y) wechselt während der Fahrt die Kamera.
+TIP_GHOST,The ghost rides your best lap. Beat it for a new record.,Der Geist fährt deine beste Runde. Schlag ihn für einen neuen Rekord.
+TIP_SECRETS,Look around: every map hides a few secrets.,Schau dich um: Jede Karte verbirgt ein paar Geheimnisse.
+TIP_DIFFICULTY,Climbs feel too hard? Lower the trainer difficulty in the options.,Anstiege zu hart? Senke die Rollen-Schwierigkeit in den Optionen.
+TIP_WORKOUT,W starts a workout at any time during the ride.,W startet jederzeit während der Fahrt ein Training.
+TIP_SHIFT,Legs spinning? Virtual shifting gives you more gears.,Die Beine drehen leer? Virtuelles Schalten gibt dir mehr Gänge.
+TIP_WEEK,Three short rides a week beat one long one.,Drei kurze Fahrten pro Woche bringen mehr als eine lange.
+HELP_PHONE,Phone (Music & Home),Handy (Musik & Home)
+SET_TAB_MUSIC,Music,Musik
+SET_MUSIC_SYS_CAP,Music player on this computer,Musik-Player auf diesem Computer
+SET_MUSIC_SYS_ABOUT,"Play, pause and skip on the phone in the ride (key P), whatever app the music comes from.","Auf dem Handy in der Fahrt (Taste P) abspielen, anhalten und weiterspringen, egal aus welcher App die Musik kommt."
+SET_MUSIC_SYS_ENABLE,Control the music in the game,Musik im Spiel steuern
+SET_MUSIC_SYS_ACTIVE,Active via %s · %s,Aktiv über %s · %s
+SET_MUSIC_SYS_READY,Ready (%s). Start music in any app.,Bereit (%s). Starte Musik in einer beliebigen App.
+SET_MUSIC_SYS_OFF,Switched off,Ausgeschaltet
+MUSIC_APP_TITLE,Music,Musik
+MUSIC_SOURCE_SYSTEM,System · %s,System · %s
+MUSIC_SYSTEM_HINT,"Play music in any app (music player, browser, VLC …) to control it here.","Starte Musik in einer App (Musik-Player, Browser, VLC …), um sie hier zu steuern."
+MUSIC_PLAYERS_CAP,Players,Player
+MUSIC_SYSTEM_OFF,Media controls off,Mediensteuerung aus
+PHONE_DEMO_BADGE,Demo preview,Demo-Vorschau
+PHONE_PILL_KEY,P · Phone,P · Handy
+PHONE_CLOSE_TIP,Put phone away (P / Esc),Handy wegstecken (P / Esc)
+MUSIC_TAB_NOW,Now,Jetzt
+MUSIC_TAB_DEVICES,Devices,Geräte
+MUSIC_OPEN_SETTINGS,Open Music Settings,Musik-Einstellungen öffnen
+PHONE_TRY_DEMO,Preview Phone UI (Demo),Handy-Vorschau (Demo)
+MUSIC_NOTHING_PLAYING,Nothing playing,Keine Wiedergabe
+MUSIC_NO_PLAYER,No player active,Kein Player aktiv
+PHONE_APP_MUSIC,Music,Musik
+PHONE_APP_HOME,Home,Home
+SET_TAB_HA,Home Assistant,Home Assistant
+SET_HA_API_CAP,Automations in the ride,Automationen in der Fahrt
+SET_HA_API_ABOUT,Switch lights or a fan while you ride: your Home Assistant automations appear on the phone in the ride (key P).,Licht oder Ventilator während der Fahrt schalten: Deine Automationen aus Home Assistant erscheinen auf dem Handy in der Fahrt (Taste P).
+SET_HA_URL,Address,Adresse
+SET_HA_TEST,Test connection,Verbindung testen
+SET_HA_CLEAR,Remove token,Token entfernen
+SET_HA_TOKEN,Access token,Zugriffstoken
+SET_HA_TOKEN_HINT,In Home Assistant: your profile → Security → Long-lived access tokens,In Home Assistant: dein Profil → Sicherheit → Langlebige Zugriffstoken
+SET_HA_STATUS_CONNECTED,Connected · %d automations,Verbunden · %d Automationen
+SET_HA_STATUS_READY,Address and token are set. Test the connection.,Adresse und Token sind eingetragen. Teste die Verbindung.
+SET_HA_STATUS_OFF,Not set up yet,Noch nicht eingerichtet
+SET_HA_TESTING,Connecting to Home Assistant …,Verbinde mit Home Assistant …
+SET_HA_MQTT_CAP,Ride data for Home Assistant,Fahrdaten für Home Assistant
+SET_HA_MQTT_ABOUT,"Home Assistant sees your power, heart rate and speed while you ride and can react to them. It needs an MQTT broker in your home network.","Home Assistant sieht während der Fahrt Leistung, Puls und Tempo und kann darauf reagieren. Dafür braucht es einen MQTT-Broker in deinem Heimnetz."
+SET_HA_MQTT_ENABLE,Send ride data,Fahrdaten senden
+SET_HA_MQTT_BROKER,MQTT broker,MQTT-Broker
+SET_HA_MQTT_PORT,Port,Port
+SET_HA_MQTT_APPLY,Apply and connect,Anwenden und verbinden
+SET_HA_MQTT_AUTH,Login,Anmeldung
+SET_HA_MQTT_USER_HINT,Username (optional),Benutzername (optional)
+SET_HA_MQTT_PASS_HINT,Password (optional),Passwort (optional)
+SET_HA_MQTT_TOPICS,Topic & discovery prefix,Topic- & Discovery-Präfix
+SET_HA_NOTE,"Home Assistant finds the device “Indora” by itself, with 20 values from power and heart rate to route and workout. The login stays on this device.","Home Assistant findet das Gerät „Indora“ von selbst, mit 20 Werten von Leistung und Puls bis Strecke und Workout. Die Anmeldung bleibt auf diesem Gerät."
+HA_APP_TITLE,Home Assistant,Home Assistant
+HA_DEMO_BADGE,Demo preview,Demo-Vorschau
+HA_COUNT_SHORT,%d automations,%d Automationen
+HA_STATUS_CONFIGURED,Ready,Bereit
+HA_STATUS_OFF,Not connected,Nicht verbunden
+HA_OPEN_SETTINGS,Open Home Assistant Settings,Home-Assistant-Einstellungen öffnen
+HA_FILTER_HINT,Filter automations …,Automationen filtern …
+HA_AUTOMATIONS_CAP,Automations,Automationen
+HA_MQTT_OFF,Switched off,Ausgeschaltet
+HA_MQTT_NO_HOST,Enter the address of the MQTT broker.,Trage die Adresse des MQTT-Brokers ein.
+HA_MQTT_CONNECTED,Streaming → %s (1 Hz),Stream aktiv → %s (1 Hz)
+HA_MQTT_CONNECTING,Connecting to %s:%d …,Verbinde mit %s:%d …
+HA_MQTT_DEMO_BADGE,Streaming → indora/state (1 Hz),Stream aktiv → indora/state (1 Hz)
+HA_MQTT_STREAMING,%s (1 Hz),%s (1 Hz)
+HA_PHONE_SETUP_TITLE,Connect Home Assistant,Home Assistant verbinden
+HA_PHONE_SETUP_DESC,"Add your Home Assistant URL and Long-Lived Access Token in Settings → Home Assistant to view, toggle, and run automations mid-ride.","Trage URL und Zugriffstoken unter Einstellungen → Home Assistant ein, um Automationen während der Fahrt zu steuern."
+HA_NO_AUTOMATIONS,No automations found in Home Assistant.,Keine Automationen in Home Assistant gefunden.
+HA_NO_MATCH,No automations match that filter.,Keine Automationen passen zum Filter.
+HA_STATE_ON,Enabled,Aktiv
+HA_STATE_OFF,Disabled,Aus
+HA_BTN_ON,ON,AN
+HA_BTN_OFF,OFF,AUS
+HA_RUN_TIP,Trigger automation now,Automation jetzt auslösen
+HA_FREE_RIDE,Free ride,Freie Fahrt
+HA_ERR_NO_URL,Enter your Home Assistant URL first.,Bitte zuerst die Home-Assistant-URL eingeben.
+HA_ERR_BAD_URL,URL must start with http:// or https://.,URL muss mit http:// oder https:// beginnen.
+HA_ERR_NO_TOKEN,Enter a Home Assistant Long-Lived Access Token.,Bitte ein Home-Assistant-Zugriffstoken eingeben.
+HA_ERR_NETWORK,Could not reach Home Assistant. Check URL and LAN connection.,Home Assistant nicht erreichbar. Prüfe URL und Netzwerk.
+HA_ERR_AUTH,Home Assistant rejected the access token (401/403).,Home Assistant hat das Zugriffstoken abgelehnt (401/403).
+PHONE_APP_MEET,Meet,Meet
+HELP_MEET_MUTE,Toggle meeting microphone,Meeting-Mikrofon stummschalten
+HELP_SCREENSHARE,Screenshare PiP / cycle size,Bildschirmteilung PiP / Größe
+SET_TAB_MEET,Meetings,Meetings
+SET_MEET_CAP,Microsoft Teams,Microsoft Teams
+SET_MEET_ABOUT,"Join your next meeting without leaving the ride, on the phone in the ride (key P). M mutes and unmutes you.","Tritt deinem nächsten Meeting bei, ohne die Fahrt zu verlassen, auf dem Handy in der Fahrt (Taste P). M schaltet dich stumm und wieder laut."
+SET_MEET_CLIENT,Teams app,Teams-App
+SET_MEET_MODE_AUTO,Automatic,Automatisch
+SET_MEET_MODE_LOCAL,Teams for Windows or macOS,Teams für Windows oder macOS
+SET_MEET_MODE_DBUS,teams-for-linux,teams-for-linux
+SET_MEET_MODE_BROWSER,In the browser,Im Browser
+SET_MEET_REFRESH,Refresh,Aktualisieren
+SET_MEET_CAL_SOURCE,Calendar with your meetings,Kalender mit deinen Meetings
+SET_MEET_CAL_NONE,"None, I paste the link","Keiner, ich füge den Link ein"
+SET_MEET_CAL_HA,Home Assistant calendar,Home-Assistant-Kalender
+SET_MEET_CAL_ICS,Calendar link (Outlook),Kalenderlink (Outlook)
+SET_MEET_HA_CAL,Calendar in Home Assistant,Kalender in Home Assistant
+SET_MEET_ICS_URL,Published calendar link (ICS),Veröffentlichter Kalenderlink (ICS)
+SET_MEET_CAL_SYNC,Sync now,Jetzt laden
+SET_MEET_REMIND,Remind me before it starts,Vor Beginn erinnern
+SET_MEET_DUCK,Lower the game's sound in meetings,Spielton im Meeting absenken
+SET_SS_CAP,A window in the ride,Ein Fenster in der Fahrt
+SET_SS_ABOUT,"Shows a window of this computer small in the ride, such as the slides of a meeting. S shows and hides it, X changes its size.","Zeigt ein Fenster dieses Computers klein in der Fahrt, zum Beispiel die Folien eines Meetings. S blendet es ein und aus, X ändert die Größe."
+SET_SS_SOURCE,Window or screen,Fenster oder Bildschirm
+SET_SS_AUTO_TEAMS,Find the Teams window by itself,Teams-Fenster selbst finden
+SET_SS_AUTO,Open it when you join a meeting,Beim Beitritt zu einem Meeting öffnen
+SET_SS_CORNER,Corner,Ecke
+SET_SS_CORNER_TL,Top left,Oben links
+SET_SS_CORNER_TR,Top right,Oben rechts
+SET_SS_CORNER_BL,Bottom left,Unten links
+SET_SS_CORNER_BR,Bottom right,Unten rechts
+SET_SS_FPS,Frame rate,Bildrate
+SET_SS_MAX_W,Largest width,Größte Breite
+SET_SS_OPACITY,Opacity,Deckkraft
+SET_SS_TABLET,Also on a tablet at the handlebar,Auch auf einem Tablet am Lenker
+SET_SS_PRIVACY_NOTE,The pictures are only shown: they are never saved or sent.,"Die Bilder werden nur angezeigt, nie gespeichert oder gesendet."
+MEET_APP_TITLE,Meetings,Meetings
+MEET_TEAMS_TAG,Teams,Teams
+MEET_DEMO_BADGE,Demo preview,Demo-Vorschau
+MEET_OPEN_SETTINGS,Open Meetings Settings,Meeting-Einstellungen öffnen
+MEET_STATUS_OFF,Not connected,Nicht verbunden
+MEET_STATUS_BROWSER,Browser join mode,Browser-Modus
+MEET_STATUS_IN_CALL,In meeting,Im Meeting
+MEET_STATUS_CONNECTED_LOCAL,Teams desktop connected,Teams Desktop verbunden
+MEET_STATUS_WAITING_LOCAL,Waiting for Teams desktop (port 8124),Warte auf Teams Desktop (Port 8124)
+MEET_STATUS_CONNECTED_DBUS,teams-for-linux connected,teams-for-linux verbunden
+MEET_STATUS_WAITING_DBUS,Waiting for teams-for-linux D-Bus,Warte auf teams-for-linux D-Bus
+MEET_BADGE_LIVE,Live call,Aktiver Anruf
+MEET_BADGE_SHARING,Sharing,Teilt Bildschirm
+MEET_BADGE_REC,Recording,Aufnahme
+MEET_BTN_MUTE,Mute Mic  (M),Stummschalten  (M)
+MEET_BTN_UNMUTE,Unmute Mic  (M),Stumm aufheben  (M)
+MEET_CAM_ON,Camera On,Kamera an
+MEET_CAM_OFF,Camera Off,Kamera aus
+MEET_HAND_UP,Hand Raised,Hand gehoben
+MEET_HAND_RAISE,Raise Hand,Hand heben
+MEET_REACTIONS_CAP,Reactions,Reaktionen
+MEET_SENT_REACTION,Sent %s,Gesendet %s
+MEET_BTN_SCREENSHARE,Screenshare PiP  (S),Bildschirmteilung  (S)
+MEET_BTN_LEAVE,Leave meeting,Meeting verlassen
+MEET_BTN_LEAVE_CONFIRM,Tap again to leave,Erneut tippen zum Verlassen
+MEET_NEXT_UP,Next up,Als Nächstes
+MEET_NOW,Happening now,Läuft gerade
+MEET_IN_MIN,Starts in %d min,In %d Min.
+MEET_ALL_DAY,All day,Ganztägig
+MEET_BTN_JOIN,Join,Beitreten
+MEET_NO_UPCOMING,No upcoming meetings configured.,Keine bevorstehenden Meetings eingerichtet.
+MEET_TODAY_CAP,Later today,Später heute
+MEET_PASTE_CAP,Paste Teams link,Teams-Link einfügen
+MEET_PASTE_HINT,https://teams.microsoft.com/l/meetup-join/…,https://teams.microsoft.com/l/meetup-join/…
+MEET_OPENING_TEAMS,Opening Microsoft Teams …,Öffne Microsoft Teams …
+MEET_CAL_NOT_CONFIGURED,"Enter the name of the calendar in Home Assistant, for example calendar.work.","Bitte den Namen des Kalenders in Home Assistant eingeben, zum Beispiel calendar.work."
+MEET_ERR_BAD_ICS,Enter a valid http(s) ICS calendar URL.,Bitte gültige http(s)-ICS-URL eingeben.
+MEET_ERR_NETWORK,Could not load calendar feed.,Kalender konnte nicht geladen werden.
+MEET_CAL_READING,Loading the calendar …,Kalender wird geladen …
+MEET_CAL_FOUND,Calendar loaded. Entries in the next %d hours: %d,Kalender geladen. Termine in den nächsten %d Stunden: %d
+MEET_PILL_MUTED,Muted,Stumm
+MEET_PILL_LIVE,Mic live,Mikro aktiv
+MEET_BANNER_JOINED,In Microsoft Teams meeting,In Microsoft-Teams-Meeting
+MEET_BANNER_SS_HINT,Press S for screenshare · M to mute,S für Bildschirmteilung · M für Stumm
+MEET_REMIND_TITLE,%s in %d min,%s in %d Min.
+MEET_REMIND_SUB,Press P to open your phone and join,P drücken zum Beitreten am Handy
+SS_TITLE_DEFAULT,Screenshare,Bildschirmteilung
+SS_DEMO_TITLE,Architecture Review — Live Slides,Architektur-Review — Live-Folien
+SS_WAITING,Waiting for share …,Warte auf Bildschirmteilung …
+SS_CONNECTING,Connecting to window …,Verbinde mit Fenster …
+SS_UNAVAILABLE,Screen capture is disabled in this build.,Bildschirmaufnahme ist in diesem Build deaktiviert.
+SS_NO_SOURCE_HINT,No Teams window found. Pick a window in Settings → Meetings.,Kein Teams-Fenster gefunden. Wähle ein Fenster unter Einstellungen → Meetings.
+SET_GROUP_VSHIFT,Virtual shifting,Virtuelles Schalten
+SET_VSHIFT_BIKE,Bike setup,Fahrrad-Setup
+SET_VSHIFT_BIKE_HINT,Each bike keeps its own virtual gearing. Defaults to your current bike.,Jedes Fahrrad behält seine eigene virtuelle Schaltung. Standardmäßig dein aktuelles Rad.
+SET_VSHIFT_PRESET,Gearing preset,Übersetzung
+SET_VSHIFT_STEPS,Gear count,Gänge
+SET_VSHIFT_MIN_RATIO,Lowest gear ratio,Kleinste Übersetzung
+SET_VSHIFT_MAX_RATIO,Highest gear ratio,Größte Übersetzung
+SET_VSHIFT_SUMMARY,%d gears · %.2f–%.2f ratio · %d %% range · ~%.1f %% / step,%d Gänge · %.2f–%.2f Übersetzung · %d %% Bandbreite · ~%.1f %% / Gang
+SET_VSHIFT_SHORT,%s · %d gears · %.2f–%.2f,%s · %d Gänge · %.2f–%.2f
+VGEAR_ALL_ROUND_24,All-round (24-speed),Allround (24 Gänge)
+VGEAR_ROAD_COMPACT,Compact road (50/34 · 11–30),Kompakt (50/34 · 11–30)
+VGEAR_ROAD_PRO,Pro road (53/39 · 11–28),Profi (53/39 · 11–28)
+VGEAR_ROAD_CLIMBING,Alpine climbing (48/31 · 11–36),Klettern (48/31 · 11–36)
+VGEAR_MTB_1X12,MTB 1×12 (32 · 10–52),MTB 1×12 (32 · 10–52)
+VGEAR_MTB_WIDE_24,MTB wide (24-speed),MTB Breitband (24 Gänge)
+VGEAR_GRAVEL_1X,Gravel 1×13 (42 · 10–44),Gravel 1×13 (42 · 10–44)
+VGEAR_CUSTOM,Custom,Benutzerdefiniert
+SET_MUSIC_AUDIO_CAP,During music playback,Bei Musikwiedergabe
+SET_MUSIC_DUCK,Game audio while music plays,Spielton bei Musikwiedergabe
+SET_MUSIC_DUCK_HINT,Automatically lowers or mutes nature ambience when external music is playing.,"Senkt oder schaltet Naturgeräusche automatisch stumm, solange externe Musik läuft."
+SET_MUSIC_DUCK_MUTE,Mute,Stumm
+SET_MUSIC_KEEP_RIDE,Keep bike and wind sounds,Rad- und Windgeräusche behalten
+SET_MUSIC_KEEP_RIDE_HINT,"Leave tyres, chain, shifting and wind at their normal volume while music plays.","Reifen, Kette, Schaltung und Wind bleiben bei Musikwiedergabe auf normaler Lautstärke."
+SET_MUSIC_KEEP_CUES,Keep training cues,Trainingssignale behalten
+SET_MUSIC_KEEP_CUES_HINT,"Keep workout countdowns, interval tones and lap cues audible while music plays.","Intervall-Countdowns, Signaltöne und Rundensignale bleiben bei Musikwiedergabe hörbar."
+MUSIC_AUDIO_OUTPUT_CAP,Audio output,Audioausgabe
+MUSIC_AUDIO_OUTPUT_EMPTY,No audio output devices found.,Keine Audioausgabegeräte gefunden.
+MUSIC_AUDIO_SCOPE_SYSTEM,System audio,Systemaudio
+MUSIC_AUDIO_SCOPE_GAME,Game audio,Spielaudio
+MUSIC_AUDIO_KIND_SPEAKER,Speaker,Lautsprecher
+MUSIC_AUDIO_KIND_BLUETOOTH,Bluetooth,Bluetooth
+MUSIC_AUDIO_KIND_HEADPHONES,Headphones,Kopfhörer
+MUSIC_AUDIO_KIND_HDMI,HDMI,HDMI
+MUSIC_AUDIO_KIND_USB,USB Audio,USB-Audio
+MUSIC_AUDIO_KIND_OUTPUT,Output,Ausgabe
+MUSIC_AUDIO_SWITCH_ERR,Could not switch audio output device.,Audioausgabegerät konnte nicht gewechselt werden.
+NAV_DEVICES,Devices,Geräte
+HOME_MANAGE_DEVICES,Manage devices,Geräte verwalten
+DEV_TITLE,Devices,Geräte
+DEV_TRAINER,Trainer,Trainingsgerät
+DEV_HEART,Heart rate,Herzfrequenz
+DEV_CADENCE,Cadence,Trittfrequenz
+DEV_SHIFTERS,Shifters,Schalthebel
+DEV_STATE_ON,Connected,Verbunden
+DEV_STATE_CONNECTING,Connecting…,Verbinde…
+DEV_STATE_FAILED,Connection failed,Verbindung fehlgeschlagen
+DEV_STATE_NONE,Not connected,Nicht verbunden
+DEV_STATE_SEARCHING,Searching…,Suche läuft…
+DEV_STATE_SIM,Simulator instead,Simulator stattdessen
+DEV_NONE_TRAINER,A smart trainer or rowing machine. It connects by itself.,Ein Smart Trainer oder ein Rudergerät. Es verbindet sich von selbst.
+DEV_NONE_HEART_RATE,A Bluetooth chest strap or a watch that sends heart rate.,"Ein Bluetooth-Brustgurt oder eine Uhr, die den Puls sendet."
+DEV_NONE_CADENCE,Optional: most trainers report cadence themselves.,Optional: die meisten Geräte melden die Trittfrequenz selbst.
+DEV_NONE_SHIFTER,Optional: buttons on the handlebar for virtual gears.,Optional: Tasten am Lenker für virtuelle Gänge.
+DEV_SHIFT_HINT,Value: the current gear.,Wert: der aktuelle Gang.
+DEV_BATTERY,Battery %d %%,Akku %d %%
+DEV_FAILED_HINT,"Another app may be using it. Close it, then try again.",Vielleicht nutzt es gerade eine andere App. Beenden und erneut versuchen.
+DEV_CONNECT,Connect,Verbinden
+DEV_DISCONNECT,Disconnect,Trennen
+DEV_RETRY,Try again,Erneut versuchen
+DEV_NEARBY,Also nearby,Außerdem in der Nähe
+DEV_SEARCHING,Searching…,Suche läuft…
+DEV_NEARBY_NONE,No other devices in sight.,Keine weiteren Geräte gefunden.
+DEV_NEARBY_OFF,Bluetooth is switched off in this run.,Bluetooth ist in diesem Lauf ausgeschaltet.
+DEV_TIPS_TITLE,Not showing up?,Wird nichts gefunden?
+DEV_TIP_POWER,Plug the trainer in and pedal or row for a few seconds: many only wake up then.,Gerät einstecken und ein paar Sekunden treten oder rudern: viele wachen erst dann auf.
+DEV_TIP_APPS,"Close other training apps, on the phone too. A trainer takes one connection at a time.","Andere Trainings-Apps beenden, auch am Handy. Ein Gerät erlaubt nur eine Verbindung."
+DEV_TIP_BT,Switch Bluetooth on and keep the trainer close to the computer.,Bluetooth einschalten und das Gerät nah am Computer lassen.
+DEV_TIP_STRAP,A chest strap only sends while worn: moisten the contacts.,Ein Brustgurt sendet nur am Körper: Kontaktflächen anfeuchten.
+DEV_SIM,Simulator,Simulator
+DEV_SIM_HINT,Ride with the keyboard (↑/↓ power) without hardware. Such rides are not saved.,Ohne Hardware mit der Tastatur fahren (↑/↓ Leistung). Diese Fahrten werden nicht gespeichert.
+DEV_USE_SIM,Use the simulator,Simulator nutzen
+DEV_START_RIDE,Start ride,Fahrt starten
+DEV_NO_TRAINER,No trainer connected,Kein Trainingsgerät verbunden
+DEV_NO_TRAINER_TEXT,"It connects by itself as soon as it is found. To try the game without one, use the simulator.","Es verbindet sich von selbst, sobald es gefunden wird. Zum Ausprobieren ohne Gerät den Simulator nutzen."
+DEV_NO_BT,Bluetooth is not available,Bluetooth ist nicht verfügbar
+DEV_NO_BT_TEXT,Switch Bluetooth on or plug in an adapter. The game keeps looking.,Bluetooth einschalten oder einen Adapter anstecken. Das Spiel sucht weiter.
+DEV_ALLOW_BT,Let Indora find your devices,Indora deine Geräte finden lassen
+DEV_ALLOW_BT_TEXT,"Android asks you for this. Indora needs it for trainers, sensors and controllers and does not use your position.","Android fragt dich danach. Indora braucht es für Trainingsgeräte, Sensoren und Controller und nutzt deinen Standort nicht."
+DEV_ALLOW_BT_SETTINGS,"Android does not ask again. In its settings for Indora, open Permissions and allow Nearby devices (up to Android 11: Location).","Android fragt nicht noch einmal. Öffne in den Einstellungen zu Indora die Berechtigungen und erlaube Geräte in der Nähe (bis Android 11: Standort)."
+DEV_ALLOW,Allow,Erlauben
+DEV_OPEN_SETTINGS,Open settings,Einstellungen öffnen
+DEV_NEARBY_NOT_ALLOWED,Indora may not look for devices yet.,Indora darf noch nicht nach Geräten suchen.
+DEV_WAIT_TEXT,This takes a few seconds.,Das dauert ein paar Sekunden.
+DEV_READY,Ready to ride,Startklar
+DEV_SIM_ON,The simulator is on,Der Simulator ist eingeschaltet
+DEV_SIM_ON_TEXT,↑/↓ change the power. Rides are not saved while it is on.,"↑/↓ ändern die Leistung. Solange er an ist, werden Fahrten nicht gespeichert."
+TRAINER_NONE,No trainer found – still searching,Kein Gerät gefunden – suche weiter
+TRAINER_NOT_ALLOWED,Allow Bluetooth under Devices,Bluetooth unter Geräte erlauben
+TRAINER_NO_BT,Bluetooth is not available,Bluetooth nicht verfügbar
+TRAINER_FAILED,Could not connect to %s,Verbindung zu %s fehlgeschlagen
+HUD_NO_TRAINER,No trainer connected · Esc → Devices,Kein Trainingsgerät verbunden · Esc → Geräte
+RES_SIM_TITLE,Simulator ride,Simulatorfahrt
+END_SIM_NOTE,Ridden with the simulator: this ride is not saved.,Mit dem Simulator gefahren: diese Fahrt wird nicht gespeichert.
+HUD_YOU,You,Du
+HUD_PAUSED_SHORT,pause,Pause
+HUD_MORE_RIDERS,+%d more,+%d weitere
+ONLINE_JOIN_FAILED,Could not join the group,Gruppe konnte nicht beigetreten werden
+ONLINE_RIDE_ALONE,Ride alone,Allein fahren
+FINISH_BANNER,FINISH,ZIEL
+HOME_GROUP_RIDE,Ride together,Gemeinsam fahren
+GROUP_INTRO,"Ride the same road together. Start a group and share its code, or join a friend with theirs.","Fahrt gemeinsam dieselbe Strecke. Starte eine Gruppe und teile ihren Code, oder fahr mit dem Code eines Freundes mit."
+GROUP_START_TITLE,Start a group,Gruppe starten
+GROUP_START_NOTE,You lead the group and choose the route. Your friends join with the code you get.,"Du führst die Gruppe an und wählst die Strecke. Deine Freunde kommen mit dem Code dazu, den du bekommst."
+GROUP_START,Create group and ride,Gruppe erstellen und losfahren
+GROUP_JOIN_TITLE,Join a group,Gruppe beitreten
+GROUP_JOIN_NOTE,"Enter the 6-character code. You start right next to your friends, on their route.","Gib den 6-stelligen Code ein. Du startest direkt bei deinen Freunden, auf ihrer Strecke."
+GROUP_JOIN,Join,Beitreten
+GROUP_PUBLIC,Ride with everyone online,Mit allen online fahren
+GROUP_SETUP_SERVER,Set up the online server,Online-Server einrichten
+GROUP_COPY,Copy group code %s,Gruppencode %s kopieren
+GROUP_COPIED,%s copied,%s kopiert
+SET_TAB_COMPANION,Companion,Companion
+SET_TAB_ABOUT,About & legal,Info & Recht
+SET_COMP_CAP,Your phone beside the game,Dein Handy neben dem Spiel
+SET_COMP_ABOUT,"A phone on the handlebar shows your ride and controls the music, in its browser and without an app. It needs the same Wi-Fi as the game.","Ein Handy am Lenker zeigt deine Fahrt und steuert die Musik, im Browser und ohne App. Es braucht dasselbe WLAN wie das Spiel."
+SET_COMP_ENABLE,Let a phone connect,Handy verbinden lassen
+SET_COMP_URL,Local address,Lokale Adresse
+SET_COMP_PIN,Pairing PIN,Kopplungs-PIN
+SET_COMP_CLIENTS,%d connected,%d verbunden
+SET_COMP_REGEN,New PIN / Disconnect all,Neue PIN / Alle trennen
+SET_COMP_OFF,Off: nothing can connect.,Aus: Nichts kann sich verbinden.
+SET_COMP_LISTENING,Ready for your phone (port %d),Bereit für dein Handy (Port %d)
+SET_COMP_ERROR,Could not start. Another program may use the port.,Start nicht möglich. Vielleicht nutzt ein anderes Programm den Port.
+SET_COMP_WAKELOCK_NOTE,"The data stays in your own network. Set the phone's screen lock to a long time, or its screen goes dark during the ride.","Die Daten bleiben in deinem eigenen Netz. Stelle die Bildschirmsperre des Handys auf eine lange Zeit, sonst wird es während der Fahrt dunkel."
+SET_COMP_QR_HINT,Scan with your phone camera or open the local address and enter the PIN.,Mit der Handykamera scannen oder die lokale Adresse öffnen und die PIN eingeben.
+PAUSE_COMPANION,Phone Companion QR / PIN,Handy-Companion QR / PIN
+COMP_MODAL_TITLE,Pair Phone Companion,Handy-Companion koppeln
+COMP_MODAL_CLOSE,Close,Schließen
+NAV_TOGETHER,Together,Gemeinsam
+HOME_TOGETHER_ONLINE,Ride together · %d online,Gemeinsam fahren · %d online
+GROUP_NOW_TITLE,On the road now,Gerade unterwegs
+GROUP_NOW_COUNT,%d riding right now,%d gerade unterwegs
+GROUP_NOW_NONE,Nobody else is riding right now,Gerade fährt sonst niemand
+GROUP_NOW_NOTE,"Meet whoever is online, no code needed. Everyone rides the route they like.","Triff alle, die online sind, ganz ohne Code. Alle fahren, welche Strecke sie mögen."
+GROUP_NOW_JOIN,Join them in %s,In %s dazustoßen
+PAUSE_INVITE,Invite friends,Freunde einladen
+PAUSE_INVITE_WAIT,Creating group …,Gruppe wird erstellt …
+PAUSE_PUBLIC,Switch to public ride,Zu offener Ausfahrt wechseln
+ONLINE_PRIVATE,Private ride,Private Fahrt
+HUD_STROKE_RATE,Stroke rate,Schlagzahl
+HUD_PACE,Pace,500-m-Zeit
+BOAT_SCULL,Rowing scull,Ruder-Skiff
+BOAT_KAYAK,Kayak,Kajak
+BOAT_CANOE,Canoe,Kanu
+RIDE_BOAT,Boat,Boot
+SEG_RAPIDS,Rapids,Stromschnellen
+FILTER_WATER,On the water,Auf dem Wasser
+ROUTE_ALPINE_RAPIDS,Alpine Rapids,Alpen-Wildwasser
+ROUTE_ALPINE_RAPIDS_DESC,"From the slopes down the whitewater, under the road bridges, then a lap of the lake to the finish arch.","Vom Hang durchs Wildwasser, unter den Straßenbrücken hindurch, dann eine Runde über den See zum Zielbogen."
+ROUTE_ALPINE_BUOYS,Buoy Course,Bojenkurs
+ROUTE_ALPINE_BUOYS_DESC,"A marked loop round the alpine lake, past other crews, ducks and one very large duck.","Eine markierte Runde um den Alpensee, vorbei an anderen Booten, Enten und einer sehr großen Ente."
+ROUTE_ALPINE_OPEN,Open Water,Freies Wasser
+ROUTE_ALPINE_OPEN_DESC,No buoys to follow: a different wander over the lake every time.,Ohne Bojen: jedes Mal ein anderer Weg über den See.
+ROUTE_MIRROR_RAPIDS,Glimmer Falls Run,Glitzerfall-Abfahrt
+ROUTE_MIRROR_RAPIDS_DESC,"Glowing water through the realm, down to the Mirror Lake and a lap round it.","Leuchtendes Wasser durch das Reich, hinab zum Spiegelsee und eine Runde darum."
+ROUTE_MIRROR_BUOYS,Mirror Circuit,Spiegelrunde
+ROUTE_MIRROR_BUOYS_DESC,A marked loop on the Mirror Lake.,Eine markierte Runde auf dem Spiegelsee.
+ROUTE_MIRROR_OPEN,Mirror Drift,Spiegelbummel
+ROUTE_MIRROR_OPEN_DESC,A different wander over the Mirror Lake every time.,Jedes Mal ein anderer Weg über den Spiegelsee.
+ROUTE_LAGOON_RAPIDS,Meltwater Run,Schmelzwasser-Abfahrt
+ROUTE_LAGOON_RAPIDS_DESC,"Glacier melt from the highlands, over the rough and two laps of the iceberg lagoon.","Gletscherwasser aus dem Hochland, durch die Stromschnellen und zwei Runden durch die Eisberglagune."
+ROUTE_LAGOON_BUOYS,Iceberg Slalom,Eisberg-Slalom
+ROUTE_LAGOON_BUOYS_DESC,A marked loop that bends round the icebergs.,Eine markierte Runde um die Eisberge herum.
+ROUTE_LAGOON_OPEN,Lagoon Drift,Lagunenbummel
+ROUTE_LAGOON_OPEN_DESC,A different wander between the ice every time.,Jedes Mal ein anderer Weg zwischen dem Eis.
+WATER_RIVER,Whitewater,Wildwasser
+WATER_BUOYS,Buoy course,Bojenkurs
+WATER_OPEN,Open water,Freies Wasser
+SET_GROUP_HUD,Ride display,Fahranzeige
+SET_HUD_VALUES,Values while riding,Werte während der Fahrt
+SET_HUD_ALL,All values,Alle Werte
+SET_HUD_ESSENTIALS,Essentials,Das Wichtigste
+SET_HUD_VALUES_NOTE,"Essentials leaves out average power, metres climbed and work.","Das Wichtigste lässt Durchschnittsleistung, Höhenmeter und Arbeit weg."
+SET_SHOW_RIDE_KJ,Show live work (kJ),Live-Arbeit (kJ) anzeigen
+SET_SHOW_POWER_ANALOGIES,Show playful power analogies,Spielerische Leistungsvergleiche anzeigen
+POWER_DEVICE_LED_LAMP,LED lamp,LED-Lampe
+POWER_DEVICE_CEILING_FAN,Ceiling fan,Deckenventilator
+POWER_DEVICE_SEWING_MACHINE,Sewing machine,Nähmaschine
+POWER_DEVICE_FAN,Fan,Ventilator
+POWER_DEVICE_FRIDGE,Fridge,Kühlschrank
+POWER_DEVICE_HEATED_BLANKET,Heated blanket,Heizdecke
+POWER_DEVICE_DESKTOP_PC,Desktop PC,Desktop-PC
+POWER_DEVICE_KITCHEN_MIXER,Kitchen mixer,Küchenmaschine
+POWER_DEVICE_BLENDER,Blender,Standmixer
+POWER_DEVICE_TOASTER,Toaster,Toaster
+SUM_ENERGY_EQUIV,Playful energy equivalents,Spielerische Energievergleiche
+SUM_TOAST_EQUIV,%d toast slices,%d Toastscheiben
+SUM_CAKE_EQUIV,%.1f cake pieces,%.1f Kuchenstücke
+SUM_ENERGY_EQUIV_NOTE,"One toast slice = 24 kJ (an 800 W toaster for 30 seconds); one cake piece = 1200 kJ. These are playful energy equivalents, not calories burned.","Eine Toastscheibe = 24 kJ (ein Toaster mit 800 W für 30 Sekunden); ein Kuchenstück = 1200 kJ. Dies sind spielerische Energievergleiche, keine verbrannten Kalorien."
+HELP_SCREENSHOT,Take screenshot,Screenshot aufnehmen
+SCREENSHOT_TAKEN,Screenshot captured,Screenshot aufgenommen
+END_SCREENSHOTS,%d screenshot(s) saved alongside the FIT file,%d Screenshot(s) neben der FIT-Datei gespeichert
+DEV_FAN,Fan,Ventilator
+DEV_NONE_FAN,Optional: a Wahoo KICKR HEADWIND smart fan.,Optional: ein Wahoo KICKR HEADWIND Smart-Ventilator.
+SET_GROUP_FAN,Fan (Wahoo Headwind),Ventilator (Wahoo Headwind)
+SET_FAN_MODE,Control mode,Steuerungsmodus
+SET_FAN_POWER,Fan power,Ventilatorleistung
+SET_FAN_STEP,Step increment,Schrittweite
+SET_FAN_SPEED_MIN,Start speed,Startgeschwindigkeit
+SET_FAN_SPEED_MAX,Max speed (100 %),Maximalgeschwindigkeit (100 %)
+SET_FAN_HR_MIN,Start heart rate,Start-Herzfrequenz
+SET_FAN_HR_MAX,Max heart rate (100 %),Maximal-Herzfrequenz (100 %)
+SET_FAN_MIN_POWER,Minimum fan power,Mindestleistung
+FAN_MODE_FIXED,Fixed,Fest
+FAN_MODE_SPEED,Virtual speed,Virtuelle Geschwindigkeit
+FAN_MODE_HR,Heart rate,Herzfrequenz
+FAN_STEPS_WORD,steps,Schritte
+HUD_FAN_STATUS,Fan %d %% · %s,Ventilator %d %% · %s
+FAN_BANNER_MODE,Fan · %s,Ventilator · %s
+FAN_BANNER_POWER,Fan %d %%,Ventilator %d %%
+HELP_FAN_MODE,Cycle fan mode,Ventilatormodus wechseln
+HELP_FAN_POWER,Fan power − / +,Ventilatorleistung − / +
+COL_BLACK,Black,Schwarz
+COL_NAVY,Navy,Marineblau
+COL_SKY,Sky blue,Himmelblau
+COL_TEAL,Teal,Petrol
+COL_LIME,Lime,Limette
+COL_YELLOW,Yellow,Gelb
+COL_ORANGE,Orange,Orange
+COL_CORAL,Coral,Koralle
+COL_PINK,Pink,Rosa
+COL_MAGENTA,Magenta,Magenta
+COL_VIOLET,Violet,Violett
+COL_BROWN,Brown,Braun
+COL_SAND,Sand,Sand
+SKIN_PORCELAIN,Porcelain,Porzellan
+SKIN_FAIR,Fair,Hell
+SKIN_HONEY,Honey,Honig
+SKIN_OLIVE,Olive,Oliv
+SKIN_BRONZE,Bronze,Bronze
+SKIN_UMBER,Umber,Umbra
+SKIN_DEEP,Deep brown,Dunkelbraun
+SKIN_EBONY,Ebony,Ebenholz
+SKIN_FRANKENSTEIN,Frankenstein green,Frankenstein-Grün
+SKIN_SMURF,Smurf blue,Schlumpfblau
+SKIN_ALIEN,Alien violet,Alien-Violett
+SKIN_PUMPKIN,Pumpkin orange,Kürbisorange
+PATTERN_NONE,Plain,Einfarbig
+PATTERN_HOOPS,Hoops,Querstreifen
+PATTERN_STRIPES,Stripes,Längsstreifen
+PATTERN_DIAGONAL,Diagonal,Diagonal
+PATTERN_CHECKER,Checker,Schachbrett
+PATTERN_DOTS,Dots,Punkte
+PATTERN_CHEVRON,Chevron,Winkel
+PATTERN_CAMO,Camo,Tarnmuster
+PATTERN_FADE,Fade,Verlauf
+PATTERN_CONTOURS,Contour lines,Höhenlinien
+PATTERN_FACETS,Facets,Facetten
+OVERLAY_NONE,None,Keines
+OVERLAY_BAND,Racing band,Rennband
+OVERLAY_STARS,Stars,Sterne
+OVERLAY_CHECKER,Checkerboard,Schachbrett
+OVERLAY_BOLT,Lightning bolt,Blitz
+OVERLAY_WAVES,Waves,Wellen
+OVERLAY_CUSTOM,Custom SVG…,Eigenes SVG…
+CUSTOMISE_TITLE,Customise rider & bike,Fahrer & Rad anpassen
+CUSTOMISE_INTRO,"Dress your rider and bike for the next ride: kit and frame in your colours, premade patterns, SVG overlays and skin tone.","Richte Fahrer und Rad für die nächste Fahrt ein: Trikot, Hose, Flaschen und Rahmen in deinen Farben, vorgefertigte Muster, SVG-Overlays und Hautton."
+CUSTOMISE_TAB_JERSEY,Jersey,Trikot
+CUSTOMISE_TAB_SHORTS,Shorts,Hose
+CUSTOMISE_TAB_BIDON,Bidons,Flaschen
+CUSTOMISE_TAB_HELMET,Helmet,Helm
+CUSTOMISE_TAB_SKIN,Rider,Fahrer
+CUSTOMISE_PREVIEW,Live preview,Vorschau
+CUSTOMISE_RESET,Reset kit,Ausrüstung zurücksetzen
+CUSTOMISE_BASE,Base colour,Grundfarbe
+CUSTOMISE_ACCENT,Pattern colour,Musterfarbe
+CUSTOMISE_PATTERN,Pattern,Muster
+CUSTOMISE_PATTERN_HINT,"Premade print on the fabric, drawn in the pattern colour.",Vorgefertigter Druck auf dem Stoff in der Musterfarbe.
+CUSTOMISE_OVERLAY,SVG overlay,SVG-Overlay
+CUSTOMISE_OVERLAY_HINT,"A Godot-rendered SVG print, or load your own .svg file.",Ein von Godot gerenderter SVG-Druck oder eine eigene .svg-Datei laden.
+CUSTOMISE_OVERLAY_NONE,No overlay,Kein Overlay
+CUSTOMISE_OVERLAY_ACTIVE,SVG overlay: %s,SVG-Overlay: %s
+CUSTOMISE_OVERLAY_FILE,SVG file: %s,SVG-Datei: %s
+CUSTOMISE_OVERLAY_MISSING,SVG file missing: choose it again,SVG-Datei fehlt: bitte neu wählen
+CUSTOMISE_OVERLAY_PICK,Choose an SVG overlay,SVG-Overlay wählen
+CUSTOMISE_OVERLAY_ERROR,Could not read this SVG file.,Diese SVG-Datei konnte nicht gelesen werden.
+CUSTOMISE_HINT_JERSEY,"Jersey colour, pattern and print.","Trikotfarbe, Muster und Druck."
+CUSTOMISE_HINT_SHORTS,"Bib shorts colour, pattern and print.","Radsporthosenfarbe, Muster und Druck."
+CUSTOMISE_HINT_BIDON,"Bottle colour, pattern and print; the cap takes the pattern colour.","Flaschenfarbe, Muster und Druck; der Deckel bekommt die Musterfarbe."
+CUSTOMISE_HINT_HELMET,"Helmet shell colour, pattern and print.","Helmfarbe, Muster und Druck."
+CUSTOMISE_HINT_SKIN,"Who rides and their skin tone, from natural to monster fun.",Wer fährt und welcher Hautton – natürlich bis monstermäßig.
+CUSTOMISE_FIGURE,Rider,Figur
+CUSTOMISE_SKIN,Skin tone,Hautton
+CUSTOMISE_SKIN_NOTE,"Tints face, arms, hands and legs; the kit colours stay separate.","Färbt Gesicht, Arme, Hände und Beine; die Trikotfarben bleiben getrennt."
+RIDER_CUSTOMISE,Customise rider & bike,Fahrer & Rad anpassen
+HOME_CUSTOMISE_RIDER,Customise rider & bike,Fahrer & Rad anpassen
+PROF_CUSTOMISE,Kit & look,Ausrüstung & Look
+COL_COBALT,Cobalt,Kobaltblau
+COL_TAN,Tan,Hellbraun
+CUSTOMISE_TAB_BIKE,Bike,Fahrrad
+CUSTOMISE_HINT_BIKE,"Frame paint, accents, pattern, SVG decal, bar tape, saddle and tyre walls.","Rahmenlack, Akzente, Muster, SVG-Dekor, Lenkerband, Sattel und Reifenflanken."
+CUSTOMISE_BIKE_ACCENT,Accent colour,Akzentfarbe
+CUSTOMISE_BIKE_TRIM,Bar tape & saddle,Lenkerband & Sattel
+CUSTOMISE_BIKE_TYRE,Tyre walls,Reifenflanken
+CUSTOMISE_BIKE_PATTERN_HINT,"Premade print on the frame paint, drawn in the accent colour.",Vorgefertigter Druck auf dem Rahmenlack in der Akzentfarbe.
+WO_OPEN_FOLDER_TOUCH,Import a workout file,Trainingsdatei importieren
+WO_IMPORT_HINT_TOUCH,"Your own workouts: import .zwo, .erg or .mrc files.","Eigene Trainings: .zwo-, .erg- oder .mrc-Dateien importieren."
+WO_IMPORT_FAILED,"This is not a workout file (.zwo, .erg or .mrc).","Das ist keine Trainingsdatei (.zwo, .erg oder .mrc)."
+END_SAVED_TOUCH,Ride saved in the app. Save a copy of the FIT file to upload or keep it.,"Fahrt in der App gespeichert. Speichere eine Kopie der FIT-Datei, um sie hochzuladen oder aufzuheben."
+END_SAVED_DOCUMENTS,"Ride saved in Documents, folder Indora/Rides.","Fahrt unter Dokumente im Ordner Indora/Rides gespeichert."
+END_OPEN_FOLDER_TOUCH,Save a copy,Kopie speichern
+END_COPIED,Copy saved,Kopie gespeichert
+END_SAVE_COPY_FAILED,Could not save,Speichern fehlgeschlagen
+TRAINER_SIM_KEYS_TOUCH,Power and coasting: the button bottom right,Leistung und Rollen: Taste unten rechts
+ROUTE_DONE_SUB_TOUCH,Keep riding or end the ride from the menu.,Weiterfahren oder die Fahrt im Menü beenden.
+HUD_HINT_TOUCH,Menu left · effort keys right,Menü links · Leistungstasten rechts
+HUD_HINT_TOUCH_BARE,Menu on the left,Menü links
+TIP_CAMERA_TOUCH,The camera button changes the view during the ride.,Die Kamerataste wechselt während der Fahrt die Ansicht.
+TIP_WORKOUT_TOUCH,"The … key brings out the workouts, at any time during the ride.",Unter der Taste … findest du während der Fahrt jederzeit die Workouts.
+DEV_TIP_BT_TOUCH,"Switch Bluetooth on, allow the app to find devices and keep the trainer close to the phone.","Bluetooth einschalten, der App das Suchen nach Geräten erlauben und das Gerät nah am Handy lassen."
+DEV_SIM_HINT_TOUCH,"Ride with power buttons on the screen, without hardware. Such rides are not saved.",Ohne Hardware mit Leistungstasten auf dem Bildschirm fahren. Diese Fahrten werden nicht gespeichert.
+DEV_NO_BT_TEXT_TOUCH,Switch Bluetooth on. The app keeps looking.,Bluetooth einschalten. Die App sucht weiter.
+HUD_NO_TRAINER_TOUCH,No trainer connected · Menu → Devices,Kein Trainingsgerät verbunden · Menü → Geräte
+ONLINE_CHAT_HINT_TOUCH,Message to everyone in this ride,Nachricht an alle in dieser Fahrt
+DEV_SIM_ON_TEXT_TOUCH,The buttons on the ride screen change the power. Rides are not saved while it is on.,"Die Tasten auf dem Fahrbildschirm ändern die Leistung. Solange er an ist, werden Fahrten nicht gespeichert."
+TOUCH_DISPLAY,Display,Anzeige
+TOUCH_GEARS,Virtual gears,Virtuelle Gänge
+TOUCH_ERG,ERG mode,ERG-Modus
+TOUCH_FAN_MODE,Fan mode,Lüftermodus
+TOUCH_FAN_LESS,Fan −,Lüfter −
+TOUCH_FAN_MORE,Fan +,Lüfter +
+TOUCH_RESCAN,Search devices,Geräte suchen
+TOUCH_EARLIER,Earlier in the day,Früher am Tag
+TOUCH_LATER,Later in the day,Später am Tag
+TOUCH_CLOCK,Moving clock,Zeitverlauf
+TOUCH_PHOTO,Photo,Foto
+TOUCH_CHAT,Chat,Chat
+TOUCH_COAST,Coast,Rollen
+TOUCH_GEAR,Gear,Gang
+SET_ONLINE_NOTE_TOUCH,"Riding online shares your name, kit colour and figure with the riders in your ride, and while you ride your position, speed, power and cadence. Your weight goes to the server for the ride, for plausibility checks, and is not stored. Heart rate is never sent. The online account belongs to this phone: no e-mail address, no password.","Beim Online-Fahren sehen die anderen Fahrer deiner Ausfahrt deinen Namen, deine Trikotfarbe und deine Figur und während der Fahrt deine Position, dein Tempo, deine Leistung und Trittfrequenz. Dein Gewicht geht für die Fahrt zur Plausibilitätsprüfung an den Server und wird nicht gespeichert. Die Herzfrequenz wird nie gesendet. Das Online-Konto gehört zu diesem Handy: keine E-Mail-Adresse, kein Passwort."
+LEGAL_IMPRINT,Imprint,Impressum
+LEGAL_IMPRINT_1,"Provider under § 5 DDG: Indora GbR, Hauptstraße 57b, 63927 Bürgstadt, Germany.","Angaben gemäß § 5 DDG: Indora GbR, Hauptstraße 57b, 63927 Bürgstadt."
+LEGAL_IMPRINT_2,Partners authorised to represent the company: Florian Fürst and Brendan Le Foll.,Vertretungsberechtigte Gesellschafter: Florian Fürst und Brendan Le Foll.
+LEGAL_IMPRINT_3,Contact: info@indora.world,Kontakt: info@indora.world
+LEGAL_PRIVACY,Privacy notice,Datenschutzerklärung
+LEGAL_PRIV_WHO,Who is responsible,Verantwortlicher
+LEGAL_PRIV_WHO_T,"Indora GbR, Hauptstraße 57b, 63927 Bürgstadt (see the imprint). Questions about your data: privacy@indora.world.","Indora GbR, Hauptstraße 57b, 63927 Bürgstadt (siehe Impressum). Fragen zu deinen Daten: privacy@indora.world."
+LEGAL_PRIV_LOCAL,On your device,Auf deinem Gerät
+LEGAL_PRIV_LOCAL_T,"Your profile, rides, settings and sensor data, including heart rate, stay on your device. Indora has no analytics and no tracking. The home screen asks our server how many riders are online. As with any connection, the server sees your IP address; what is kept of it is described under “Hosting and access log”. To switch this off, clear the server address under Settings → Online.","Dein Profil, deine Fahrten, Einstellungen und Sensordaten, auch die Herzfrequenz, bleiben auf deinem Gerät. Indora hat keine Analyse und kein Tracking. Der Startbildschirm fragt unseren Server, wie viele Fahrer online sind. Wie bei jeder Verbindung sieht der Server dabei deine IP-Adresse; was davon gespeichert wird, steht unter „Hosting und Zugriffsprotokoll“. Zum Abschalten lösche die Serveradresse unter Einstellungen → Online."
+LEGAL_PRIV_ONLINE,Online riding (optional),Online-Fahren (optional)
+LEGAL_PRIV_ONLINE_T,"When you ride online, the game creates an account on the Indora server. The server stores a random account ID and device ID, your display name, kit colour and rider figure, when the account was created and last signed in, plus a random device secret and sign-in tokens, the secret and tokens only as hashes. While you ride, your position, speed, power and cadence go to the server and to the other riders in your ride, who also see your name, kit and figure. Your weight goes to the server for each ride to check that power and speed are plausible; other riders do not see it. Riders whose values do not fit are marked as unverified for the others. Ride values, weight and chat lines exist only in memory while you ride and are not stored. Heart rate is never sent. Your account holds no e-mail address and no IP address, and the log of the game server names no rider.","Wenn du online fährst, legt das Spiel ein Konto auf dem Indora-Server an. Der Server speichert eine zufällige Konto-ID und Geräte-ID, deinen Anzeigenamen, deine Trikotfarbe und deine Fahrerfigur, wann das Konto angelegt wurde und sich zuletzt angemeldet hat, sowie ein zufälliges Geräte-Geheimnis und Anmelde-Tokens, Geheimnis und Tokens nur als Hash. Während der Fahrt gehen deine Position, dein Tempo, deine Leistung und deine Trittfrequenz an den Server und an die anderen Fahrer deiner Ausfahrt, die auch deinen Namen, dein Trikot und deine Figur sehen. Dein Gewicht geht für jede Fahrt an den Server, damit er prüfen kann, ob Leistung und Tempo plausibel sind; andere Fahrer sehen es nicht. Fahrer, deren Werte nicht zusammenpassen, werden für die anderen als nicht verifiziert markiert. Fahrwerte, Gewicht und Chatnachrichten existieren nur im Arbeitsspeicher, solange du fährst, und werden nicht gespeichert. Die Herzfrequenz wird nie gesendet. Zu deinem Konto speichern wir keine E-Mail-Adresse und keine IP-Adresse, und das Protokoll des Spielservers nennt keinen Fahrer."
+LEGAL_PRIV_BASIS,"Purpose, legal basis, storage","Zweck, Rechtsgrundlage, Speicherdauer"
+LEGAL_PRIV_BASIS_T,"We process the account data to provide the online riding you ask for (Art. 6(1)(b) GDPR). Power, cadence and weight can say something about your health. We process them only with your explicit consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR), which the game asks for before your first ride with others; if you are under 16, a parent or guardian has to agree. Showing the rider count, finding faults and protecting the service from abuse are our legitimate interests (Art. 6(1)(f) GDPR). This is what the access log is for; to stop floods of requests, they are also counted per IP address, in memory only. Account data is kept until you delete it (Settings → Online → Delete online account) or until you have not signed in for 12 months. Sign-in tokens expire after 30 days. Deleted data can remain in our hosting provider's backups for up to seven weeks.","Wir verarbeiten die Kontodaten, um das von dir gewünschte Online-Fahren bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Leistung, Trittfrequenz und Gewicht können etwas über deine Gesundheit aussagen. Wir verarbeiten sie nur mit deiner ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO), um die das Spiel vor deiner ersten Fahrt mit anderen bittet; bist du unter 16, muss ein Elternteil oder Sorgeberechtigter zustimmen. Die Fahrerzahl anzuzeigen, Fehler zu finden und den Dienst vor Missbrauch zu schützen sind unsere berechtigten Interessen (Art. 6 Abs. 1 lit. f DSGVO). Dafür gibt es das Zugriffsprotokoll; gegen Anfragefluten werden Anfragen außerdem je IP-Adresse gezählt, nur im Arbeitsspeicher. Kontodaten bleiben gespeichert, bis du sie löschst (Einstellungen → Online → Online-Konto löschen) oder dich 12 Monate lang nicht angemeldet hast. Anmelde-Tokens laufen nach 30 Tagen ab. Gelöschte Daten können noch bis zu sieben Wochen in den Sicherungen unseres Hosting-Anbieters liegen."
+LEGAL_PRIV_HOST,Hosting and access log,Hosting und Zugriffsprotokoll
+LEGAL_PRIV_HOST_T,"The server runs at a hosting provider based in Germany, which processes data on our behalf and handles connection data such as IP addresses to operate its network. For each request from the game, an access log keeps the time, the address requested, the result, its size and duration, the version of the game engine, your operating system, and your IP address in shortened form (for IPv4 only the first two of its four parts, for IPv6 the first two of eight). Entries are deleted after 8 days at the latest. We do not sell data or pass it on to others.","Der Server läuft bei einem Hosting-Anbieter mit Sitz in Deutschland, der in unserem Auftrag Daten verarbeitet und zum Betrieb seines Netzes Verbindungsdaten wie IP-Adressen verarbeitet. Zu jeder Anfrage des Spiels hält ein Zugriffsprotokoll fest: Zeitpunkt, abgerufene Adresse, Ergebnis, Größe und Dauer, die Version der Spiel-Engine, dein Betriebssystem und deine IP-Adresse in gekürzter Form (bei IPv4 nur die ersten zwei der vier Teile, bei IPv6 die ersten zwei von acht). Die Einträge werden spätestens nach 8 Tagen gelöscht. Wir verkaufen keine Daten und geben sie nicht an Dritte weiter."
+LEGAL_PRIV_MAIL,If you write to us,Wenn du uns schreibst
+LEGAL_PRIV_MAIL_T,"If you write to one of our addresses, we use your e-mail address and your message to answer you (Art. 6(1)(f) GDPR; requests about your rights: Art. 6(1)(c) GDPR). Our e-mail provider processes them on our behalf. We delete them once the matter is settled, unless the law requires us to keep them.","Schreibst du an eine unserer Adressen, verwenden wir deine E-Mail-Adresse und deine Nachricht, um dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO; bei Anfragen zu deinen Rechten Art. 6 Abs. 1 lit. c DSGVO). Unser E-Mail-Anbieter verarbeitet sie in unserem Auftrag. Wir löschen sie, sobald die Sache erledigt ist, außer das Gesetz verlangt, dass wir sie aufbewahren."
+LEGAL_PRIV_OWN,Services you connect,"Dienste, die du verbindest"
+LEGAL_PRIV_OWN_T,"Home Assistant, MQTT, calendar links, Microsoft Teams and the system's media controls connect your device directly to the services you set up. Album covers are loaded from the web address your music player names, for example at the music service, which sees your IP address. If you pair a phone as a remote control, your ride values, including heart rate, go to it directly and unencrypted within your own network. Indora does not receive any of this; the privacy policies of those services apply. If you enter the address of another game server, its operator is responsible for the data there.","Home Assistant, MQTT, Kalender-Links, Microsoft Teams und die Mediensteuerung des Systems verbinden dein Gerät direkt mit den Diensten, die du einrichtest. Albumcover werden von der Webadresse geladen, die dein Musikplayer nennt, zum Beispiel beim Musikdienst, der dabei deine IP-Adresse sieht. Koppelst du ein Handy als Fernbedienung, gehen deine Fahrwerte, auch die Herzfrequenz, direkt und unverschlüsselt in deinem eigenen Netz dorthin. Indora erhält nichts davon; es gelten die Datenschutzhinweise dieser Dienste. Trägst du die Adresse eines anderen Spielservers ein, ist dessen Betreiber für die Daten dort verantwortlich."
+LEGAL_PRIV_RIGHTS,Your rights,Deine Rechte
+LEGAL_PRIV_RIGHTS_T,"You may ask for access, rectification, erasure, restriction and portability (Art. 15–20 GDPR). You may withdraw your consent at any time under Settings → Online; processing until then stays lawful. The same page shows the data stored about you and deletes your account. For anything else write to privacy@indora.world and name the account ID shown there: we have no other way to find your account. You may complain to a supervisory authority, for example the Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach. Online riding is optional: it does not work without this data, everything else in the game does.","Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen (Art. 15–20 DSGVO). Deine Einwilligung kannst du jederzeit unter Einstellungen → Online widerrufen; die Verarbeitung bis dahin bleibt rechtmäßig. Dieselbe Seite zeigt die über dich gespeicherten Daten und löscht dein Konto. Für alles andere schreibe an privacy@indora.world und nenne die dort angezeigte Konto-ID: Anders können wir dein Konto nicht finden. Du kannst dich bei einer Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach. Online-Fahren ist freiwillig: Ohne diese Daten geht es nicht, alles andere im Spiel schon."
+LEGAL_PRIV_OBJECT,Right to object (Art. 21 GDPR),Widerspruchsrecht (Art. 21 DSGVO)
+LEGAL_PRIV_OBJECT_T,"You may object at any time, on grounds relating to your particular situation, to processing based on our legitimate interest (Art. 6(1)(f) GDPR). Write to privacy@indora.world.","Du kannst jederzeit aus Gründen, die sich aus deiner besonderen Situation ergeben, der Verarbeitung widersprechen, die auf unserem berechtigten Interesse beruht (Art. 6 Abs. 1 lit. f DSGVO). Schreibe an privacy@indora.world."
+LEGAL_RULES,Rules for riding together,Regeln für gemeinsame Fahrten
+LEGAL_RULES_1,"Others see your name and your chat lines. Not allowed: insults, hate, threats and harassment, sexual or other unlawful content, advertising, personal data of other people, and false power values.","Andere sehen deinen Namen und deine Chatnachrichten. Nicht erlaubt: Beleidigungen, Hass, Drohungen und Belästigung, sexuelle oder andere rechtswidrige Inhalte, Werbung, persönliche Daten anderer und falsche Leistungswerte."
+LEGAL_RULES_2,"Report a name or a message to conduct@indora.world, in English or German: what you saw, when, and on which map. A person reads every report and answers it. You can hide the chat under Settings → Online.","Melde einen Namen oder eine Nachricht an conduct@indora.world, auf Deutsch oder Englisch: was du gesehen hast, wann und auf welcher Karte. Ein Mensch liest und beantwortet jede Meldung. Den Chat kannst du unter Einstellungen → Online ausblenden."
+LEGAL_RULES_3,"Whoever breaks these rules can lose the name or the online account. If that happened to you and you disagree, write to the same address and we check it again.","Wer gegen diese Regeln verstößt, kann den Namen oder das Online-Konto verlieren. Wenn dich das trifft und du es für falsch hältst, schreibe an dieselbe Adresse, und wir prüfen es erneut."
+LEGAL_HEALTH,Health notice,Gesundheitshinweis
+LEGAL_HEALTH_1,"Indoor training is hard exercise. See a doctor before you start a training programme, especially with a heart or circulation problem, high blood pressure, diabetes, asthma, an injury, an illness or a pregnancy, when you take medication, or after a long break from sport.","Indoor-Training ist anstrengender Sport. Lass dich vor Beginn eines Trainings ärztlich beraten, besonders bei Herz-Kreislauf-Beschwerden, Bluthochdruck, Diabetes, Asthma, Verletzungen, Krankheit oder Schwangerschaft, bei Medikamenteneinnahme oder nach langer Sportpause."
+LEGAL_HEALTH_2,"Stop at once if you feel pain or tightness in the chest, dizziness, nausea, unusual shortness of breath or any other pain, and get medical help if it does not pass.","Brich sofort ab bei Schmerzen oder Enge in der Brust, Schwindel, Übelkeit, ungewöhnlicher Atemnot oder anderen Schmerzen und suche ärztliche Hilfe, wenn es nicht vergeht."
+LEGAL_HEALTH_3,"Warm up, drink enough, keep the room ventilated and make sure your equipment stands firmly. Where your equipment sets the resistance itself, for example in ERG mode or on climbs, lower the intensity or stop if it is too hard.","Wärme dich auf, trinke genug, lüfte den Raum und achte auf einen festen Stand deiner Geräte. Wo dein Gerät den Widerstand selbst bestimmt, etwa im ERG-Modus oder an Anstiegen, senke die Intensität oder höre auf, wenn er zu hoch ist."
+LEGAL_HEALTH_4,"Power, heart-rate zones, calories and other values in Indora are estimates for training. Indora is not a medical device and gives no medical advice. You decide how hard you train.","Leistung, Herzfrequenzzonen, Kalorien und andere Werte in Indora sind Schätzungen für das Training. Indora ist kein Medizinprodukt und gibt keine medizinische Beratung. Du entscheidest, wie hart du trainierst."
+HEALTH_START_TITLE,Before you start,Bevor du startest
+HEALTH_START_OK,I understand,Verstanden
+SET_ONLINE_PRIVACY_OPEN,Read the rules and the privacy notice,Regeln und Datenschutzerklärung lesen
+ONLINE_CONSENT_TITLE,Ride with others?,Mit anderen fahren?
+ONLINE_CONSENT_1,"While you ride, your power, cadence, speed and position go to the server %s and to the riders in your ride, together with your name, kit, figure and what you write in the chat.","Während der Fahrt gehen deine Leistung, deine Trittfrequenz, dein Tempo und deine Position an den Server %s und an die Fahrer deiner Ausfahrt, zusammen mit deinem Namen, deinem Trikot, deiner Figur und dem, was du im Chat schreibst."
+ONLINE_CONSENT_2,"Your weight goes to the server only, to check that power and speed fit together. None of these ride values is stored, and your heart rate is never sent.","Dein Gewicht geht nur an den Server, der damit prüft, ob Leistung und Tempo zusammenpassen. Keiner dieser Fahrwerte wird gespeichert, und deine Herzfrequenz wird nie gesendet."
+ONLINE_CONSENT_3,"Power, cadence and weight can say something about your health, so this needs your explicit consent. You can withdraw it for the future at any time, in the settings under Online. Riding alone works without it.","Leistung, Trittfrequenz und Gewicht können etwas über deine Gesundheit aussagen, deshalb brauchen wir deine ausdrückliche Einwilligung. Du kannst sie jederzeit für die Zukunft widerrufen, in den Einstellungen unter Online. Allein fahren geht auch ohne."
+ONLINE_CONSENT_4,"If you are under 16, a parent or guardian has to agree.","Bist du unter 16, muss ein Elternteil oder Sorgeberechtigter zustimmen."
+ONLINE_CONSENT_YES,I agree,Ich willige ein
+ONLINE_CONSENT_NO,Not now,Jetzt nicht
+SET_ONLINE_CONSENT,Consent to riding online,Einwilligung zum Online-Fahren
+SET_ONLINE_CONSENT_ON,Given on %s,Erteilt am %s
+SET_ONLINE_WITHDRAW,Withdraw,Widerrufen
+SET_ONLINE_WITHDRAWN,Your consent is withdrawn. The game asks again before the next ride with others.,Deine Einwilligung ist widerrufen. Das Spiel fragt vor der nächsten Fahrt mit anderen erneut.
+SET_ONLINE_DATA,Your data on the server,Deine Daten auf dem Server
+SET_ONLINE_DATA_SHOW,Show,Anzeigen
+SET_ONLINE_DATA_COPY,Copy all,Alles kopieren
+SET_ONLINE_DATA_COPIED,Copied,Kopiert
+SET_ONLINE_DATA_TEXT,"Account ID: %s
+Name: %s
+Kit colour no. %d, figure no. %d
+Created: %s
+Last sign-in: %s","Konto-ID: %s
+Name: %s
+Trikotfarbe Nr. %d, Figur Nr. %d
+Angelegt: %s
+Letzte Anmeldung: %s"
+SET_ONLINE_DATA_NONE,The server has no account of this device.,Der Server hat kein Konto dieses Geräts.
+SET_ONLINE_CHAT,Show the chat,Chat anzeigen
+SET_ONLINE_CHAT_HINT,Chat lines of the riders in your ride,Chatnachrichten der Fahrer in deiner Ausfahrt
+HELP_TURN_SWITCH,Switch direction at junction,Richtung an Kreuzung wechseln
+HELP_UTURN,U-turn,Wenden
+TOUCH_UTURN,U-turn,Wenden
+NAV_SWITCH_HINT,Tab / D to switch,Tab / D zum Wechseln
+NAV_SWITCH_HINT_TOUCH,Tap to switch,Tippen zum Wechseln
+NAV_UTURN,Turning round,Wenden
+NAV_NO_UTURN_TRAIL,No U-turn on singletrack,Kein Wenden auf Singletrail
+NAV_NO_UTURN_WATER,No U-turn on water,Kein Wenden auf dem Wasser
+NAV_TRAIL_BIKE_WARN,Bike not suited for trail,Rad für Trail ungeeignet
+ROAD_DEFAULT,Road,Straße
+ROAD_LAKE,Lake loop,Seerunde
+ROAD_SHORE,Shore road,Uferstraße
+ROAD_REALM,Realm road,Reichsstraße
+ROAD_GLADE,Glade road,Lichtungsstraße
+ROAD_RING,Ring road,Ringstraße
+ROAD_COAST,Coast road,Küstenstraße
+ROAD_HARBOUR,Harbour road,Hafenstraße
+ROUTE_MEADOW_LOOP,Meadow roads,Wiesenwege
+ROUTE_MEADOW_LOOP_DESC,"Long and gentle: along the shore, round the southern woods, back to the lake and over the meadows in the north, with no steep climb anywhere.","Lang und sanft: am Ufer entlang, um den Südwald, zurück zum See und über die Wiesen im Norden, ganz ohne steile Anstiege."
+ROUTE_MEADOW_LOOP_REV,Meadow roads reverse,Wiesenwege rückwärts
+ROUTE_MEADOW_LOOP_REV_DESC,"The meadows first, the southern woods and the shore last.","Erst die Wiesen, zum Schluss der Südwald und das Ufer."
+ROUTE_SILVER_LOOP,Silver meadows,Silberwiesen
+ROUTE_SILVER_LOOP_DESC,"The realm road with three quiet detours: the eastern meadows, the long way under the northern mountains and the moor above the lake. Nothing steep.","Die Reichsrunde mit drei stillen Umwegen: durch die Ostwiesen, weit unter den Nordbergen entlang und über das Moor oberhalb des Sees. Nirgends steil."
+ROUTE_SILVER_LOOP_REV,Silver meadows reverse,Silberwiesen rückwärts
+ROUTE_SILVER_LOOP_REV_DESC,"Over the moor first, the eastern meadows last.","Erst über das Moor, zum Schluss durch die Ostwiesen."
+ROUTE_MOSS_LOOP,Moss and sea,Moos und Meer
+ROUTE_MOSS_LOOP_DESC,"A long, easy pull up the lava slope, down over the old moss-covered lava to the harbour, then by the dunes, the lighthouse and the black beach. Nothing steep.","Ein langer, sanfter Anstieg am Lavahang, über die alte moosige Lava hinab zum Hafen, dann an Dünen, Leuchtturm und schwarzem Strand entlang. Nirgends steil."
+ROUTE_MOSS_LOOP_REV,Moss and sea reverse,Moos und Meer rückwärts
+ROUTE_MOSS_LOOP_REV_DESC,"The black beach and the lighthouse first, the lava slope last.","Erst der schwarze Strand und der Leuchtturm, zum Schluss der Lavahang."
+SEG_WOODS_LANE,Southern woods climb,Südwald-Anstieg
+SEG_NORTH_MEADOW,Under the northern mountains,Unter den Nordbergen
+SEG_SLOPE,Lava slope climb,Lavahang-Anstieg
+SIGN_NORTH_MEADOW,North meadow,Nordwiese
+SIGN_WOODS_LANE,Woods road,Waldstraße
+SIGN_SOUTH_LANE,South lane,Südweg
+SIGN_WEST_LANE,West meadow,Westwiese
+SIGN_EAST_MEADOW,East meadow,Ostwiese
+SIGN_MOOR,Moor,Moor
+SIGN_LAGOON,Lagoon,Lagune
+SIGN_SLOPE,Lava slope,Lavahang
+SIGN_MOSS,Moss field,Moosfeld
+SIGN_DUNES,Dunes,Dünen
+SIGN_HEADLAND,Lighthouse,Leuchtturm
+SIGN_BEACH,West beach,Weststrand
+SIGN_PLAIN,Plain,Ebene
+GROUP_CHOOSE_ROUTE,Choose another route,Andere Strecke wählen
+GROUP_HOW,How a group rides,So fährt eine Gruppe
+GROUP_HOW_LEAD,One leads,Einer führt
+GROUP_HOW_LEAD_TEXT,"Whoever starts the group leads it. If they leave, the one who joined next takes over.","Wer die Gruppe startet, führt sie an. Geht diese Person, übernimmt, wer als Nächstes dazukam."
+GROUP_HOW_ROUTE,A new route on the way,Unterwegs die Strecke wechseln
+GROUP_HOW_ROUTE_TEXT,"Menu, then Change route. The others are asked whether they ride along.","Menü, dann Strecke wechseln. Die anderen werden gefragt, ob sie mitfahren."
+GROUP_HOW_BACK,Lost the others?,Die anderen verloren?
+GROUP_HOW_BACK_TEXT,"Menu, then Ride with ... puts you right behind whoever leads.","Menü, dann Mit ... fahren bringt dich direkt hinter die Person, die führt."
+GROUP_YOU_LEAD,You lead the group,Du führst die Gruppe an
+GROUP_LEADS,%s leads the group,%s führt die Gruppe an
+GROUP_LEADS_ON,%s leads on %s,%s führt auf %s
+GROUP_NOW_YOU_LEAD,You lead the group now,Du führst jetzt die Gruppe an
+GROUP_NOW_YOU_LEAD_SUB,"Menu, then Change route: the others are asked to ride along","Menü, dann Strecke wechseln: Die anderen werden gefragt, ob sie mitfahren"
+GROUP_NOW_LEADS,%s leads the group now,%s führt jetzt die Gruppe an
+GROUP_OFFER,%s now rides %s,%s fährt jetzt %s
+GROUP_OFFER_NOTE,Your distance and time go on.,Deine Distanz und Zeit laufen weiter.
+GROUP_RIDE_ALONG,Ride along,Mitfahren
+GROUP_STAY,Stay here,Hier bleiben
+GROUP_WITH,With %s,Mit %s
+GROUP_ASKED,The others are asked to ride along,"Die anderen werden gefragt, ob sie mitfahren"
+GROUP_RIDE_WITH,Ride with %s,Mit %s fahren
+GROUP_LEAVE,Leave the group,Gruppe verlassen
+GROUP_LEAVE_PUBLIC,Leave the public ride,Offene Ausfahrt verlassen
+ONLINE_LEFT,You ride alone now,Du fährst jetzt allein
+PICK_TITLE_GROUP,Choose the route for your group,Wähle die Strecke für deine Gruppe
+PICK_USE,Use this route,Diese Strecke nehmen
+PICK_RIDE,Go on here,Hier weiterfahren
+PICK_SAME,You are riding this route,Du fährst diese Strecke gerade
+PICK_WORLD,"%s: the ride goes on at the start of the new route. For another world, end the ride first.",%s: Die Fahrt geht am Anfang der neuen Strecke weiter. Für eine andere Welt beende sie zuerst.
+PICK_WORLD_GROUP,%s: the ride goes on at the start of the new route. Another world needs a new group.,%s: Die Fahrt geht am Anfang der neuen Strecke weiter. Eine andere Welt braucht eine neue Gruppe.
+HELP_FOLLOW,Ride along on the group's new route,Auf der neuen Strecke der Gruppe mitfahren
+SET_TAB_COACH,Coach,Coach
+SET_COACH_CAP,Coach & Commentator,Coach & Kommentator
+SET_COACH_ABOUT,"Short spoken-style lines during your ride and a quick review at the end. Works completely offline with written lines, or optionally with your own AI server.","Kurze Kommentare während der Fahrt und ein kurzer Rückblick danach. Funktioniert komplett offline mit geschriebenen Sprüchen oder optional mit deinem eigenen KI-Server."
+SET_COACH_CHAR,Character,Charakter
+SET_COACH_SAMPLE_BTN,Try a line,Spruch testen
+COACH_SAMPLE_RECORD,5-min power record,5-Min-Leistungsrekord
+COACH_CHAR_OFF,Off,Aus
+COACH_CHAR_FRIENDLY,Friendly,Freundlich
+COACH_CHAR_ENCOURAGING,Encouraging,Motivierend
+COACH_CHAR_INSULTING,Sarcastic,Sarkastisch
+COACH_CHAR_COMMENTATOR,Dramatic commentator,Dramatischer Kommentator
+COACH_DESC_OFF,Quiet during rides and no post-ride review.,Ruhig während der Fahrt und kein Rückblick danach.
+COACH_DESC_FRIENDLY,A warm and easygoing companion cheering you along at your own pace.,Eine freundliche und entspannte Begleitung in deinem eigenen Tempo.
+COACH_DESC_ENCOURAGING,A focused coach pushing clean pacing and steady progression — while respecting recovery.,Ein fokussierter Coach für sauberes Pacing und stetigen Fortschritt — mit Blick für Erholung.
+COACH_DESC_INSULTING,"Dry, deadpan teasing about your watts, gears and hills — never about your body, weight or person.","Trockener, sarkastischer Humor über Watt, Gänge und Berge — niemals über Körper, Gewicht oder dich als Person."
+COACH_DESC_COMMENTATOR,"Treats your lonely evening ride like a grand world championship final, and remembers your records.","Kommentiert deine ruhige Feierabendrunde wie ein großes WM-Finale und kennt deine Rekorde."
+COACH_BADGE_OFF,Off,Aus
+COACH_BADGE_FRIENDLY,Friendly Coach,Freundlicher Coach
+COACH_BADGE_ENCOURAGING,Coach,Coach
+COACH_BADGE_INSULTING,Sarcastic Coach,Sarkastischer Coach
+COACH_BADGE_COMMENTATOR,Live Commentary,Live-Kommentar
+COACH_AI_BADGE,AI,KI
+COACH_REVIEW_TITLE,Post-ride review,Fahrt-Rückblick
+SET_COACH_AI_CAP,Optional AI connection,Optionale KI-Verbindung
+SET_COACH_AI_ABOUT,"Connect a local OpenAI-compatible server (e.g. Ollama on your PC, free and private) or a cloud service with your own key. If offline or slow, written lines take over smoothly.","Verbinde einen lokalen OpenAI-kompatiblen Server (z. B. Ollama auf deinem PC, kostenlos und privat) oder einen Cloud-Dienst mit eigenem Schlüssel. Bei Ausfall springen nahtlos die geschriebenen Sprüche ein."
+SET_COACH_AI_ENABLE,Use AI coach,KI-Coach verwenden
+SET_COACH_AI_HINT,Off by default. Indora comes without any API key and never pays for requests.,Standardmäßig aus. Indora enthält keinen API-Schlüssel und verursacht keine Kosten.
+SET_COACH_URL,Server URL,Server-Adresse
+SET_COACH_MODEL,Model,Modell
+SET_COACH_KEY,API key (optional),API-Schlüssel (optional)
+SET_COACH_KEY_HINT,Leave empty for a local server,Für lokale Server leer lassen
+SET_COACH_MAX_REQ,Max AI requests / ride,Max. KI-Anfragen / Fahrt
+SET_COACH_MAX_REQ_HINT,"Caps requests per ride so costs stay small and predictable; written lines cover the rest.","Begrenzt Anfragen pro Fahrt, damit Kosten klein bleiben; den Rest übernehmen geschriebene Sprüche."
+SET_COACH_TEST,Test connection,Verbindung testen
+SET_COACH_CLEAR_KEY,Clear key,Schlüssel löschen
+SET_COACH_TESTING,Testing connection…,Teste Verbindung…
+SET_COACH_STATUS_OK,Connected and ready,Verbunden und bereit
+SET_COACH_STATUS_READY,Configured (not tested yet),Eingerichtet (noch nicht getestet)
+SET_COACH_STATUS_OFF,Not configured (using written lines),Nicht eingerichtet (geschriebene Sprüche aktiv)
+COACH_ERR_NO_URL,Enter a server URL first.,Bitte zuerst eine Server-Adresse eingeben.
+COACH_ERR_BAD_URL,URL must start with http:// or https://.,Die Adresse muss mit http:// oder https:// beginnen.
+COACH_ERR_NO_MODEL,Enter a model name first.,Bitte zuerst einen Modellnamen eingeben.
+COACH_ERR_AUTH,Rejected by server (check API key).,Vom Server abgelehnt (API-Schlüssel prüfen).
+COACH_ERR_NETWORK,Could not reach AI server.,KI-Server nicht erreichbar.
+COACH_ERR_BAD_REPLY,Server returned an empty or unreadable reply.,Der Server lieferte eine leere oder unlesbare Antwort.
+SET_COACH_PRIVACY_CAP,What is sent to the AI,Was an die KI gesendet wird
+SET_COACH_PRIVACY_ABOUT,"Nothing leaves your PC unless AI is enabled. The game calculates all numbers; the AI only puts them into words and cannot control your trainer.","Ohne aktivierte KI verlässt nichts deinen PC. Das Spiel berechnet alle Zahlen; die KI formuliert nur Sätze und kann den Trainer nicht steuern."
+SET_COACH_SENT_ALWAYS,"Always sent (when AI is on): route name, time, distance, speed, power, cadence, grade, climb, workout step/target, event moment, language and character.","Immer gesendet (wenn KI an): Streckenname, Zeit, Distanz, Tempo, Leistung, Trittfrequenz, Steigung, Höhenmeter, Workout-Schritt/Ziel, Moment, Sprache und Charakter."
+SET_COACH_SENT_NEVER,"Never sent: chat messages, other riders, calendar or meetings, location, or your API key.","Niemals gesendet: Chat-Nachrichten, andere Fahrer, Kalender oder Meetings, Standort oder dein API-Schlüssel."
+SET_COACH_SHARE_NAME,Share rider name,Fahrernamen senden
+SET_COACH_SHARE_WEIGHT,Share rider weight,Fahrergewicht senden
+SET_COACH_SHARE_HR,Share heart rate,Herzfrequenz senden
+SET_COACH_SHARE_HISTORY,Share older rides & records,Frühere Fahrten & Rekorde senden
+SET_COACH_KEY_LOCAL_NOTE,"Your API key is stored on this device only and never written to logs or error reports.","Dein API-Schlüssel bleibt ausschließlich auf diesem Gerät und erscheint nie in Protokollen oder Fehlerberichten."
+VELORETRO_NAME,véloretro,véloretro
+HELP_VELORETRO,véloretro,véloretro
+TOUCH_VELORETRO,véloretro,véloretro
+SET_RIDER_PHYSIQUE,Adapt rider physique,Körperbau anpassen
+SET_RIDER_PHYSIQUE_HINT,Scale the rider avatar to match your weight and FTP,Passt den Körperbau des Avatars an Gewicht und FTP an
+RECOVER_TITLE,Unfinished ride,Unterbrochene Fahrt
+RECOVER_TEXT,The game ended before this ride was saved.,"Das Spiel wurde beendet, bevor diese Fahrt gespeichert war."
+RECOVER_CONTINUE,Continue,Weiterfahren
+RECOVER_SAVE,Save as it is,So speichern
+RECOVER_DISCARD,Discard,Verwerfen

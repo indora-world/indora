@@ -1,0 +1,81 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# One machine: Caddy (TLS, HTTP/2), one API node and two realtime nodes.
+#   cp .env.example .env   (then fill it in)
+#   docker compose up -d --build
+# More realtime nodes: copy rt2 (new INDORA_NODE_ID and path) and add its path to
+# the Caddyfile; nodes on other machines need only INDORA_API_URL to reach the API.
+
+x-server: &server
+  build: ..
+  image: indora-server:latest
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+  stop_grace_period: 15s
+
+x-env: &env
+  INDORA_SERVICE_TOKEN: ${INDORA_SERVICE_TOKEN:?set INDORA_SERVICE_TOKEN in .env}
+  INDORA_METRICS_TOKEN: ${INDORA_METRICS_TOKEN:?set INDORA_METRICS_TOKEN in .env}
+  INDORA_TRUSTED_PROXIES: 172.30.0.2
+  RUST_LOG: info,tower_http=warn
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      INDORA_DOMAIN: ${INDORA_DOMAIN:?set INDORA_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      backend: { ipv4_address: 172.30.0.2 }
+    depends_on: [api, rt1, rt2]
+
+  api:
+    <<: *server
+    environment:
+      <<: *env
+      INDORA_ROLE: api
+      INDORA_PUBLIC_URL: https://${INDORA_DOMAIN}
+    volumes: ["api-data:/data"]
+    networks: [backend]
+
+  rt1:
+    <<: *server
+    environment:
+      <<: *env
+      INDORA_ROLE: realtime
+      INDORA_NODE_ID: rt1
+      INDORA_API_URL: http://api:7350
+      INDORA_PUBLIC_URL: https://${INDORA_DOMAIN}/rt1
+    networks: [backend]
+    depends_on: [api]
+
+  rt2:
+    <<: *server
+    environment:
+      <<: *env
+      INDORA_ROLE: realtime
+      INDORA_NODE_ID: rt2
+      INDORA_API_URL: http://api:7350
+      INDORA_PUBLIC_URL: https://${INDORA_DOMAIN}/rt2
+    networks: [backend]
+    depends_on: [api]
+
+networks:
+  backend:
+    ipam:
+      config: [{ subnet: 172.30.0.0/24 }]
+
+volumes:
+  api-data:
+  caddy-data:
+  caddy-config:

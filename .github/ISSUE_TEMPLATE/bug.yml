@@ -1,0 +1,77 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: Bug
+description: Something looks wrong or does not work
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us. Please look first whether somebody has reported it already.
+        A security problem does not belong here: [report it privately](https://github.com/indora-world/indora/security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, and how often.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: How to see it again. In a ride, the world, the route, the distance and the time of day help most.
+      placeholder: |
+        1. Fantasia, Realm road, at night
+        2. Ride to about 0.7 km
+        3. Look at the road ahead of the rider
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What should happen instead.
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures
+      description: Drag pictures or a short video in here. Menus show your name, weight and FTP, so cut those out if you want to keep them private.
+  - type: dropdown
+    id: system
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Windows
+        - Linux
+        - Android phone
+        - Online server
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The name of the file you installed, or the commit if you built the game yourself.
+  - type: input
+    id: hardware
+    attributes:
+      label: Computer and devices
+      description: If it could play a part, the graphics card and quality setting, the trainer, sensors or controller.
+      placeholder: GeForce RTX 3060, Medium, Wahoo KICKR
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        For a crash or a problem with a device, the file `godot.log` of that run. Windows: `%APPDATA%\Godot\app_userdata\Indora\logs`, Linux: `~/.local/share/godot/app_userdata/Indora/logs`.
+        It can contain the addresses of your Bluetooth devices and your user name. Please remove them first.
+      render: text
+  - type: textarea
+    id: cause
+    attributes:
+      label: Measured, and likely cause
+      description: If you looked into it. Numbers, the command that shows it, a link to the code.

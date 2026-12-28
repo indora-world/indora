@@ -1,0 +1,28 @@
+<!-- Copyright (c) 2026 Indora GbR and the Indora contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+
+<component type="desktop-application">
+  <id>world.indora.Indora</id>
+  <name>Indora</name>
+  <summary>Indoor training in a living world</summary>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <developer id="world.indora">
+    <name>Indora GbR</name>
+  </developer>
+  <description>
+    <p>
+      Indora is an open-source indoor cycling and rowing training game
+      built with Godot 4 and Rust. Ride through living worlds with Bluetooth LE
+      FTMS smart trainers, heart-rate monitors, structured ERG workouts, and
+      optional multiplayer.
+    </p>
+  </description>
+  <launchable type="desktop-id">world.indora.Indora.desktop</launchable>
+  <url type="homepage">https://github.com/indora-world/indora</url>
+  <url type="bugtracker">https://github.com/indora-world/indora/issues</url>
+  <url type="vcs-browser">https://github.com/indora-world/indora</url>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+</component>

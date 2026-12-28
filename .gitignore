@@ -1,0 +1,39 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Godot
+game/.godot/
+*.import.tmp
+# Android: the build's copy of the game (packaging/android/build_apk.py) and
+# Godot's Android project, if the editor installs one
+game-android/
+game/android/
+# Rust
+native/target/
+server/target/
+# Server runtime data (the exported maps in server/data/maps are committed)
+server/data/*.db
+server/data/*.db-*
+server/data/signing.key
+server/deploy/.env
+# Python
+tools/.venv/
+__pycache__/
+# Local output (screenshots, exported builds)
+screenshots/
+assets-src/ambientcg/
+assets-src/polyhaven/
+assets-src/polypizza/
+assets-src/sketchfab/
+build/
+dist/
+# Raw Meshy models (8-10 MB each); the design pictures and tasks.json are kept.
+assets-src/meshy/*/*_preview.glb
+assets-src/meshy/*/*_refine.glb
+assets-src/meshy/*/*_model.glb
+assets-src/meshy/*/*_rigged.glb
+assets-src/meshy/*/*_rigged_fingers.glb
+assets-src/meshy/*/*_walking.glb
+assets-src/meshy/*/*_walking_fingers.glb
+assets-src/meshy/*/*_running.glb
+assets-src/meshy/*/*_running_fingers.glb

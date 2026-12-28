@@ -1,0 +1,545 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Dry-run version (does not publish a GitHub Release)'
+        required: true
+        default: '0.1.0-dev'
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: '4.7.2'
+  GODOT_TAG: '4.7.2-stable'
+  NFPM_VERSION: '2.41.3'
+  CARGO_TERM_COLOR: always
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      win_version: ${{ steps.ver.outputs.win_version }}
+      is_tag: ${{ steps.ver.outputs.is_tag }}
+    steps:
+      - id: ver
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+            IS_TAG="true"
+          else
+            VER="${{ inputs.version }}"
+            IS_TAG="false"
+          fi
+          # Extract numeric X.Y.Z for Windows PE file/product version fields.
+          BASE="${VER%%-*}"
+          WIN_VER="${BASE}.0"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          echo "win_version=${WIN_VER}" >> "$GITHUB_OUTPUT"
+          echo "is_tag=${IS_TAG}" >> "$GITHUB_OUTPUT"
+
+  # The build jobs put their files straight into this draft. Workflow artifacts would
+  # count towards the Actions storage of a private repository, and one release (3.5 GB)
+  # uses that up for the whole month.
+  draft:
+    needs: meta
+    if: needs.meta.outputs.is_tag == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create Draft GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          draft: true
+          prerelease: ${{ contains(needs.meta.outputs.version, '-') }}
+          generate_release_notes: true
+          body: |
+            ### Downloads
+
+            - **Windows (x64)**: `Indora-${{ needs.meta.outputs.version }}-windows-x64-setup.exe` (installer) or `Indora-${{ needs.meta.outputs.version }}-windows-x64-portable.zip` (portable)
+            - **Ubuntu / Debian / Mint / Pop!_OS**: `.deb` package
+            - **Fedora / RHEL / openSUSE**: `.rpm` package
+            - **Arch Linux / Manjaro / EndeavourOS / SteamOS**: `.pkg.tar.zst` package
+            - **Universal Linux**: `Indora-${{ needs.meta.outputs.version }}-x86_64.AppImage`
+            ${{ vars.RELEASE_MACOS == 'true' && format('- **macOS (Apple Silicon & Intel universal)**: `Indora-{0}-macos-universal.dmg`', needs.meta.outputs.version) || '' }}
+
+            Verify integrity with `sha256sum -c SHA256SUMS.txt`.
+
+            > **Linux Bluetooth tip:** If your BLE smart trainer disconnects due to USB autosuspend, an optional udev rule is included at `/usr/share/doc/indora/99-indora-btusb.rules` with copy/reload instructions.
+
+            ${{ vars.RELEASE_MACOS == 'true' && '> **macOS note:** If a build is ad-hoc signed (prior to Apple Developer ID notarization), drag `Indora.app` to `/Applications` and run `xattr -cr /Applications/Indora.app` once before opening.' || '' }}
+
+  build-windows:
+    needs: [meta, draft]
+    # A dry run has no draft.
+    if: ${{ !failure() && !cancelled() }}
+    permissions:
+      contents: write # to add its files to the draft
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: native
+
+      - name: Build native GDExtension (Windows x86_64 release)
+        working-directory: native
+        env:
+          # A clean Windows has no Visual C++ redistributable: link the C runtime in.
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release --locked
+
+      - name: Cache Godot ${{ env.GODOT_TAG }} and export templates
+        id: godot-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ runner.temp }}/godot
+            ~/AppData/Roaming/Godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-win-${{ env.GODOT_TAG }}
+
+      - name: Download Godot ${{ env.GODOT_TAG }} and export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $godotDir = "${{ runner.temp }}\godot"
+          $tplDir = "$env:APPDATA\Godot\export_templates\${{ env.GODOT_VERSION }}.stable"
+          New-Item -ItemType Directory -Force -Path $godotDir, $tplDir | Out-Null
+
+          $base = "https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_TAG }}"
+          Invoke-WebRequest -Uri "$base/Godot_v${{ env.GODOT_TAG }}_win64.exe.zip" -OutFile "$godotDir\godot.zip"
+          Expand-Archive -Path "$godotDir\godot.zip" -DestinationPath $godotDir -Force
+          Remove-Item "$godotDir\godot.zip"
+
+          Invoke-WebRequest -Uri "$base/Godot_v${{ env.GODOT_TAG }}_export_templates.tpz" -OutFile "$godotDir\templates.zip"
+          Expand-Archive -Path "$godotDir\templates.zip" -DestinationPath "$godotDir\tpl_tmp" -Force
+          Move-Item -Path "$godotDir\tpl_tmp\templates\*" -Destination $tplDir -Force
+          Remove-Item -Recurse -Force "$godotDir\templates.zip", "$godotDir\tpl_tmp"
+
+      - name: Stamp Windows version in export_presets.cfg
+        shell: pwsh
+        run: |
+          $p = "game\export_presets.cfg"
+          $c = Get-Content -Raw -Encoding UTF8 $p
+          $c = $c -replace 'application/file_version="[^"]*"', 'application/file_version="${{ needs.meta.outputs.win_version }}"'
+          $c = $c -replace 'application/product_version="[^"]*"', 'application/product_version="${{ needs.meta.outputs.win_version }}"'
+          Set-Content -Path $p -Value $c -Encoding UTF8 -NoNewline
+
+      - name: Tell the game its version
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: python packaging/stamp_version.py "$env:VERSION"
+
+      - name: Import and export Windows release
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # The console program: PowerShell does not wait for the windowed one, so it has no exit code.
+          $godot = Get-ChildItem "${{ runner.temp }}\godot\Godot_*_win64_console.exe" | Select-Object -First 1
+          if (-not $godot) { throw "Godot executable not found" }
+          New-Item -ItemType Directory -Force -Path "build\windows", "dist" | Out-Null
+          # The editor loads the debug build of the library; without it no script that uses it parses.
+          New-Item -ItemType Directory -Force -Path "native\target\debug" | Out-Null
+          Copy-Item "native\target\release\indora_native.dll" "native\target\debug\"
+          & $godot.FullName --headless --path game --import
+          if ($LASTEXITCODE -ne 0) { throw "Godot import failed" }
+          & $godot.FullName --headless --path game --export-release "Windows Desktop" "../build/windows/Indora.exe" 2>&1 | Tee-Object -FilePath export.log
+          if ($LASTEXITCODE -ne 0) { throw "Godot Windows export failed" }
+          # A script the editor cannot read can end up broken in the export.
+          if (Select-String -Path export.log -Pattern 'SCRIPT ERROR' -Quiet) { throw "The export printed script errors" }
+          if (-not (Test-Path "build\windows\indora_native.dll")) {
+            Copy-Item "native\target\release\indora_native.dll" "build\windows\indora_native.dll"
+          }
+
+      - name: Sign Windows binaries (pre-packaging)
+        shell: pwsh
+        env:
+          SIGNING_PROVIDER: ${{ vars.SIGNING_PROVIDER || 'none' }}
+          WIN_CERT_PFX_BASE64: ${{ secrets.WIN_CERT_PFX_BASE64 }}
+          WIN_CERT_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_CERT_PROFILE: ${{ vars.AZURE_SIGNING_CERT_PROFILE }}
+          AZURE_SIGNING_DLIB_PATH: ${{ vars.AZURE_SIGNING_DLIB_PATH }}
+          ESIGNER_CREDENTIAL_ID: ${{ secrets.ESIGNER_CREDENTIAL_ID }}
+          ESIGNER_USERNAME: ${{ secrets.ESIGNER_USERNAME }}
+          ESIGNER_PASSWORD: ${{ secrets.ESIGNER_PASSWORD }}
+          ESIGNER_TOTP_SECRET: ${{ secrets.ESIGNER_TOTP_SECRET }}
+        run: |
+          .\packaging\windows\sign.ps1 -Files @(
+            "build\windows\Indora.exe",
+            "build\windows\indora_native.dll"
+          )
+
+      - name: Build portable ZIP
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = "${{ runner.temp }}\portable\Indora"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "build\windows\Indora.exe", "build\windows\Indora.pck", "build\windows\indora_native.dll", "LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.md" $stage
+          Compress-Archive -Path "$stage\*" -DestinationPath "dist\Indora-${{ needs.meta.outputs.version }}-windows-x64-portable.zip" -Force
+
+      - name: Build Inno Setup installer (.exe)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc `
+            "/DAppVersion=${{ needs.meta.outputs.version }}" `
+            "/DSourceDir=$((Resolve-Path 'build\windows').Path)" `
+            "/DOutputDir=$((Resolve-Path 'dist').Path)" `
+            "/DWinVersion=${{ needs.meta.outputs.win_version }}" `
+            "packaging\windows\Indora.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+
+      - name: Sign Windows installer
+        shell: pwsh
+        env:
+          SIGNING_PROVIDER: ${{ vars.SIGNING_PROVIDER || 'none' }}
+          WIN_CERT_PFX_BASE64: ${{ secrets.WIN_CERT_PFX_BASE64 }}
+          WIN_CERT_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_CERT_PROFILE: ${{ vars.AZURE_SIGNING_CERT_PROFILE }}
+          AZURE_SIGNING_DLIB_PATH: ${{ vars.AZURE_SIGNING_DLIB_PATH }}
+          ESIGNER_CREDENTIAL_ID: ${{ secrets.ESIGNER_CREDENTIAL_ID }}
+          ESIGNER_USERNAME: ${{ secrets.ESIGNER_USERNAME }}
+          ESIGNER_PASSWORD: ${{ secrets.ESIGNER_PASSWORD }}
+          ESIGNER_TOTP_SECRET: ${{ secrets.ESIGNER_TOTP_SECRET }}
+        run: |
+          .\packaging\windows\sign.ps1 -Files @(
+            "dist\Indora-${{ needs.meta.outputs.version }}-windows-x64-setup.exe"
+          )
+
+      - name: Smoke test the installer
+        shell: pwsh
+        run: .\packaging\windows\smoke_test.ps1 -Installer "dist\Indora-${{ needs.meta.outputs.version }}-windows-x64-setup.exe"
+
+      - name: Upload Windows artifacts
+        id: upload-win
+        # SignPath takes the files from here.
+        if: needs.meta.outputs.is_tag != 'true' || vars.SIGNING_PROVIDER == 'signpath'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-dist
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Sign Windows artifacts via SignPath (optional)
+        if: vars.SIGNING_PROVIDER == 'signpath'
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'indora' }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ steps.upload-win.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist-signed
+
+      - name: Upload SignPath-signed Windows artifacts
+        if: vars.SIGNING_PROVIDER == 'signpath' && needs.meta.outputs.is_tag != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-dist-signed
+          path: dist-signed/*
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Add the Windows files to the draft release
+        if: needs.meta.outputs.is_tag == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" ${{ vars.SIGNING_PROVIDER == 'signpath' && 'dist-signed' || 'dist' }}/* --repo "$GITHUB_REPOSITORY" --clobber
+
+  build-linux:
+    needs: [meta, draft]
+    if: ${{ !failure() && !cancelled() }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # The smoke test below also runs the AppImage on this machine.
+      - name: Install what the game needs at run time
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libdbus-1-3 libxcb1 libgbm1 libwayland-client0 libvulkan1 libpipewire-0.3-0 libegl1 libxrandr2
+
+      # In a container: the screen capture library needs a newer PipeWire than
+      # this runner's Ubuntu 22.04 has to build. Debian 12 is new enough.
+      - name: Build native GDExtension (Linux x86_64 release)
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src/native debian:bookworm bash /src/packaging/linux/build_native.sh
+          sudo chown -R "$(id -u):$(id -g)" native/target
+
+      - name: Cache Godot ${{ env.GODOT_TAG }} and export templates
+        id: godot-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ runner.temp }}/godot
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-linux-${{ env.GODOT_TAG }}
+
+      - name: Download Godot ${{ env.GODOT_TAG }} and export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          GODOT_DIR="${{ runner.temp }}/godot"
+          TPL_DIR="$HOME/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable"
+          mkdir -p "$GODOT_DIR" "$TPL_DIR"
+
+          BASE="https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_TAG }}"
+          curl -fsSL "$BASE/Godot_v${{ env.GODOT_TAG }}_linux.x86_64.zip" -o "$GODOT_DIR/godot.zip"
+          unzip -q -o "$GODOT_DIR/godot.zip" -d "$GODOT_DIR"
+          chmod +x "$GODOT_DIR"/Godot_*_linux.x86_64
+          rm -f "$GODOT_DIR/godot.zip"
+
+          curl -fsSL "$BASE/Godot_v${{ env.GODOT_TAG }}_export_templates.tpz" -o "$GODOT_DIR/templates.zip"
+          unzip -q -o "$GODOT_DIR/templates.zip" -d "$GODOT_DIR/tpl_tmp"
+          mv "$GODOT_DIR"/tpl_tmp/templates/* "$TPL_DIR/"
+          rm -rf "$GODOT_DIR/templates.zip" "$GODOT_DIR/tpl_tmp"
+
+      - name: Tell the game its version
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: python3 packaging/stamp_version.py "$VERSION"
+
+      - name: Import and export Linux release
+        run: |
+          set -euo pipefail
+          GODOT="$(find "${{ runner.temp }}/godot" -maxdepth 1 -name 'Godot_*_linux.x86_64' | head -n1)"
+          mkdir -p build/linux dist
+          # The editor loads the debug build of the library; without it no script that uses it parses.
+          mkdir -p native/target/debug
+          cp native/target/release/libindora_native.so native/target/debug/
+          "$GODOT" --headless --path game --import
+          "$GODOT" --headless --path game --export-release "Linux" "../build/linux/Indora.x86_64" 2>&1 | tee export.log
+          # A script the editor cannot read can end up broken in the export.
+          if grep -q 'SCRIPT ERROR' export.log; then echo 'The export printed script errors' >&2; exit 1; fi
+          if [[ ! -f build/linux/libindora_native.so ]]; then
+            cp native/target/release/libindora_native.so build/linux/libindora_native.so
+          fi
+
+      - name: Build .deb, .rpm, and .pkg.tar.zst via nfpm
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz" \
+            | tar -xz -C "${{ runner.temp }}" nfpm
+          chmod +x "${{ runner.temp }}/nfpm"
+
+          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager deb --target dist/
+          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager rpm --target dist/
+          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager archlinux --target dist/
+
+      - name: Build AppImage
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage" \
+            -o "${{ runner.temp }}/appimagetool"
+          chmod +x "${{ runner.temp }}/appimagetool"
+          export PATH="${{ runner.temp }}:$PATH"
+          ./packaging/linux/build_appimage.sh "${{ needs.meta.outputs.version }}" build/linux dist
+
+      - name: Smoke test the packages
+        run: ./packaging/linux/smoke_test.sh dist
+
+      - name: Upload Linux artifacts
+        if: needs.meta.outputs.is_tag != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: linux-dist
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Add the Linux files to the draft release
+        if: needs.meta.outputs.is_tag == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+
+  build-macos:
+    needs: [meta, draft]
+    # Off for now. Set the repository variable RELEASE_MACOS to "true" to build it.
+    if: ${{ !failure() && !cancelled() && vars.RELEASE_MACOS == 'true' }}
+    permissions:
+      contents: write
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: native
+
+      - name: Build universal native GDExtension (arm64 + x86_64)
+        working-directory: native
+        run: |
+          set -euo pipefail
+          cargo build --release --locked --target aarch64-apple-darwin
+          cargo build --release --locked --target x86_64-apple-darwin
+          mkdir -p target/release
+          lipo -create \
+            target/aarch64-apple-darwin/release/libindora_native.dylib \
+            target/x86_64-apple-darwin/release/libindora_native.dylib \
+            -output target/release/libindora_native.dylib
+          lipo -info target/release/libindora_native.dylib
+
+      - name: Cache Godot ${{ env.GODOT_TAG }} and export templates
+        id: godot-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ runner.temp }}/godot
+            ~/Library/Application Support/Godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-macos-${{ env.GODOT_TAG }}
+
+      - name: Download Godot ${{ env.GODOT_TAG }} and export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          GODOT_DIR="${{ runner.temp }}/godot"
+          TPL_DIR="$HOME/Library/Application Support/Godot/export_templates/${{ env.GODOT_VERSION }}.stable"
+          mkdir -p "$GODOT_DIR" "$TPL_DIR"
+
+          BASE="https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_TAG }}"
+          curl -fsSL "$BASE/Godot_v${{ env.GODOT_TAG }}_macos.universal.zip" -o "$GODOT_DIR/godot.zip"
+          unzip -q -o "$GODOT_DIR/godot.zip" -d "$GODOT_DIR"
+          rm -f "$GODOT_DIR/godot.zip"
+
+          curl -fsSL "$BASE/Godot_v${{ env.GODOT_TAG }}_export_templates.tpz" -o "$GODOT_DIR/templates.zip"
+          unzip -q -o "$GODOT_DIR/templates.zip" -d "$GODOT_DIR/tpl_tmp"
+          mv "$GODOT_DIR"/tpl_tmp/templates/* "$TPL_DIR/"
+          rm -rf "$GODOT_DIR/templates.zip" "$GODOT_DIR/tpl_tmp"
+
+      - name: Stamp macOS version in export_presets.cfg
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: |
+          python3 -c '
+          import os, re
+          ver = os.environ["VERSION"]
+          p = "game/export_presets.cfg"
+          text = open(p, encoding="utf-8").read()
+          text = re.sub(r"application/short_version=\"[^\"]*\"", f"application/short_version=\"{ver}\"", text)
+          text = re.sub(r"application/version=\"[^\"]*\"", f"application/version=\"{ver}\"", text)
+          open(p, "w", encoding="utf-8").write(text)
+          '
+
+      - name: Tell the game its version
+        env:
+          VERSION: ${{ needs.meta.outputs.version }}
+        run: python3 packaging/stamp_version.py "$VERSION"
+
+      - name: Import and export macOS release
+        run: |
+          set -euo pipefail
+          GODOT="${{ runner.temp }}/godot/Godot.app/Contents/MacOS/Godot"
+          mkdir -p build/macos dist
+          # The editor loads the debug build of the library; without it no script that uses it parses.
+          mkdir -p native/target/debug
+          cp native/target/release/libindora_native.dylib native/target/debug/
+          "$GODOT" --headless --path game --import
+          "$GODOT" --headless --path game --export-release "macOS" "../build/macos/Indora.app"
+
+      - name: Sign, package DMG, and optionally notarize
+        env:
+          MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: ./packaging/macos/package_and_sign.sh "${{ needs.meta.outputs.version }}" build/macos/Indora.app dist
+
+      - name: Upload macOS artifacts
+        if: needs.meta.outputs.is_tag != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: macos-dist
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Add the macOS files to the draft release
+        if: needs.meta.outputs.is_tag == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+
+  checksums:
+    needs: [meta, build-windows, build-linux, build-macos]
+    # Without the first part, a skipped macOS job would skip this too.
+    if: ${{ !failure() && !cancelled() && needs.meta.outputs.is_tag == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # From the release: GitHub turns "~" (as in 1.0~rc.1) into "." in the names of its files.
+      - name: Download the files of the draft release
+        run: gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir release-files
+
+      - name: Add SHA256SUMS.txt to the draft release
+        working-directory: release-files
+        run: |
+          rm -f SHA256SUMS.txt
+          sha256sum * > ../SHA256SUMS.txt
+          mv ../SHA256SUMS.txt .
+          cat SHA256SUMS.txt
+          gh release upload "$GITHUB_REF_NAME" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Attest build provenance
+        # GitHub offers this to public repositories only (private ones need Enterprise).
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: release-files/*

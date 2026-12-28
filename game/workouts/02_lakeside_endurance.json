@@ -1,0 +1,1 @@
+{"name": {"en": "Lakeside endurance", "de": "Ausdauer am See"}, "description": {"en": "60 minutes steady zone 2 with short high-cadence drills.", "de": "60 Minuten gleichmäßig Zone 2 mit kurzen Trittfrequenz-Übungen."}, "steps": [["ramp", 6, 45, 65], {"repeat": 4, "steps": [["steady", 10, 68], ["steady", 1, 68, 0, 105]]}, ["steady", 6, 70], ["ramp", 4, 60, 45]]}

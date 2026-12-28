@@ -1,0 +1,1 @@
+{"name": {"en": "Tempo 3 × 12", "de": "Tempo 3 × 12"}, "description": {"en": "Three steady blocks at a strong, sustainable pace. Comfortably hard, never desperate.", "de": "Drei gleichmäßige Blöcke in kräftigem, haltbarem Tempo. Fordernd, aber nie verzweifelt."}, "steps": [["ramp", 10, 45, 75], {"repeat": 3, "steps": [["steady", 12, 82], ["steady", 4, 55]]}, ["ramp", 5, 60, 45]]}

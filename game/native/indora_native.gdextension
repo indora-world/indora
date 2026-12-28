@@ -1,0 +1,19 @@
+; Copyright (c) 2026 Indora GbR and the Indora contributors
+; SPDX-License-Identifier: AGPL-3.0-or-later
+
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.1
+reloadable = true
+
+[libraries]
+windows.debug.x86_64 = "res://../native/target/debug/indora_native.dll"
+windows.release.x86_64 = "res://../native/target/release/indora_native.dll"
+linux.debug.x86_64 = "res://../native/target/debug/libindora_native.so"
+linux.release.x86_64 = "res://../native/target/release/libindora_native.so"
+macos.debug = "res://../native/target/debug/libindora_native.dylib"
+macos.release = "res://../native/target/release/libindora_native.dylib"
+android.debug.arm64 = "res://../native/target/aarch64-linux-android/debug/libindora_native.so"
+android.debug.x86_64 = "res://../native/target/x86_64-linux-android/debug/libindora_native.so"
+android.release.arm64 = "res://../native/target/aarch64-linux-android/release/libindora_native.so"
+android.release.x86_64 = "res://../native/target/x86_64-linux-android/release/libindora_native.so"

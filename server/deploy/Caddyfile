@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# TLS (automatic certificates), HTTP/2 and HTTP/3 in front of the nodes.
+{$INDORA_DOMAIN} {
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# Node-to-node and monitoring endpoints stay on the private network.
+	@private path /internal/* /metrics /rt1/internal/* /rt1/metrics /rt2/internal/* /rt2/metrics
+	respond @private 404
+
+	# Realtime nodes, each under its own path (matches its INDORA_PUBLIC_URL).
+	handle_path /rt1/* {
+		reverse_proxy rt1:7350
+	}
+	handle_path /rt2/* {
+		reverse_proxy rt2:7350
+	}
+
+	handle {
+		reverse_proxy api:7350
+	}
+}

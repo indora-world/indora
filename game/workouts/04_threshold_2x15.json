@@ -1,0 +1,1 @@
+{"name": {"en": "Threshold 2 × 15", "de": "Schwelle 2 × 15"}, "description": {"en": "Two 15-minute efforts at FTP with a long recovery.", "de": "Zwei 15-Minuten-Belastungen an der FTP mit langer Erholung."}, "steps": [["ramp", 10, 45, 80], ["steady", 3, 55], ["steady", 15, 98], ["steady", 7, 55], ["steady", 15, 98], ["ramp", 8, 60, 45]]}

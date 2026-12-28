@@ -1,0 +1,1286 @@
+{
+  "rider": {
+    "preview": {
+      "id": "01a25fb9-f3dc-7780-9259-5dec48c64b01",
+      "prompt": "Adult road cyclist, full body, slim athletic build, plain fitted short-sleeve cycling jersey, bib shorts, short socks, cycling shoes, aerodynamic road helmet, sport sunglasses, neutral face, standing straight, arms away from body, stylized realistic game character, no bicycle",
+      "params": {
+        "mode": "preview",
+        "prompt": "Adult road cyclist, full body, slim athletic build, plain fitted short-sleeve cycling jersey, bib shorts, short socks, cycling shoes, aerodynamic road helmet, sport sunglasses, neutral face, standing straight, arms away from body, stylized realistic game character, no bicycle",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ],
+        "pose_mode": "a-pose"
+      },
+      "created": "2026-12-10 12:32",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a25fc1-3d13-762e-9da1-15935f77d0d7",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a25fb9-f3dc-7780-9259-5dec48c64b01",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Road cyclist in a plain charcoal grey cycling jersey with a thin orange stripe, black bib shorts, white socks, black cycling shoes, white helmet, dark sunglasses, natural skin"
+      },
+      "created": "2026-12-10 12:40",
+      "done": true,
+      "credits": 10
+    },
+    "rig": {
+      "id": "01a25fc2-8a28-7191-96d2-23a3e12fd7a5",
+      "params": {
+        "input_task_id": "01a25fc1-3d13-762e-9da1-15935f77d0d7",
+        "height_meters": 1.78,
+        "skeleton_template": "mixamo"
+      },
+      "created": "2026-12-10 12:41",
+      "done": true,
+      "credits": 5
+    },
+    "rig_fingers": {
+      "id": "01a26026-0ee0-77e0-a922-704144339b6f",
+      "params": {
+        "input_task_id": "01a25fc1-3d13-762e-9da1-15935f77d0d7",
+        "height_meters": 1.78,
+        "skeleton_template": "mixamo",
+        "include_fingers": true
+      },
+      "created": "2026-12-10 14:30",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "chapel": {
+    "preview": {
+      "id": "01a25fb9-fe5e-73fb-910d-1e767501fe5f",
+      "prompt": "Small alpine summit chapel, whitewashed rough stone walls, steep roof of dark wooden shingles, small square bell tower with a pointed copper-green spire, arched wooden door, two small arched windows, low stone plinth, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Small alpine summit chapel, whitewashed rough stone walls, steep roof of dark wooden shingles, small square bell tower with a pointed copper-green spire, arched wooden door, two small arched windows, low stone plinth, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 15000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-10 12:32",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a25fc1-49b9-77e5-8841-74d09840a305",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a25fb9-fe5e-73fb-910d-1e767501fe5f",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Whitewashed lime plaster over rough stone, slightly weathered, dark brown wooden shingle roof, oxidized green copper spire, aged oak door, grey granite plinth"
+      },
+      "created": "2026-12-10 12:40",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "farmhouse": {
+    "preview": {
+      "id": "01a25fba-09a5-77f8-9761-c569ad8992a9",
+      "prompt": "Traditional alpine farmhouse, whitewashed stone ground floor, dark weathered larch timber upper floor, wide low-pitched gable roof with deep overhangs and stone-weighted shingles, carved wooden balcony along the front with flower boxes, small square windows with green shutters, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Traditional alpine farmhouse, whitewashed stone ground floor, dark weathered larch timber upper floor, wide low-pitched gable roof with deep overhangs and stone-weighted shingles, carved wooden balcony along the front with flower boxes, small square windows with green shutters, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 15000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-10 12:32",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a25fc1-53df-7622-934e-7e40cbe73151",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a25fba-09a5-77f8-9761-c569ad8992a9",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Whitewashed stone ground floor, sun-darkened brown larch timber upper floor, grey stone-weighted wooden shingle roof, green window shutters, red geraniums in flower boxes"
+      },
+      "created": "2026-12-10 12:40",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "barn": {
+    "preview": {
+      "id": "01a25fba-131f-76a1-b8a3-41af16063dd9",
+      "prompt": "Alpine wooden hay barn, dark weathered vertical timber planks with gaps, rough stone foundation, wide gable roof with grey wooden shingles, large double barn door, small hay loft door under the gable, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Alpine wooden hay barn, dark weathered vertical timber planks with gaps, rough stone foundation, wide gable roof with grey wooden shingles, large double barn door, small hay loft door under the gable, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 12000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-10 12:32",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a25fc1-5eca-7085-8324-666c4987ad1d",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a25fba-131f-76a1-b8a3-41af16063dd9",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Sun-darkened brown and grey weathered timber planks, rough grey stone foundation, grey wooden shingle roof, worn wooden doors"
+      },
+      "created": "2026-12-10 12:40",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "fantasy_castle": {
+    "preview": {
+      "id": "01a26263-db57-77a4-98c1-2e832fda04e9",
+      "prompt": "Fairy-tale hilltop castle, pale cream limestone walls, several slender round towers of different heights with tall pointed conical roofs of dark slate and small golden finials, one tall central keep, arched gate, small arched windows, compact footprint, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Fairy-tale hilltop castle, pale cream limestone walls, several slender round towers of different heights with tall pointed conical roofs of dark slate and small golden finials, one tall central keep, arched gate, small arched windows, compact footprint, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 30000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 00:57",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a26265-519d-73e5-b97e-2fda53b1e0e1",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a26263-db57-77a4-98c1-2e832fda04e9",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Pale cream limestone walls with subtle weathering, dark blue-grey slate conical roofs, small polished gold finials, warm wooden gate, softly glowing warm windows"
+      },
+      "created": "2026-12-11 00:58",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "fantasy_cottage": {
+    "preview": {
+      "id": "01a26263-e5e1-7104-b78c-eba8f9ffa5a1",
+      "prompt": "Storybook fantasy cottage, rounded walls of rough cream stone and timber framing, thick curved mossy thatched roof sweeping low, crooked stone chimney, round arched wooden door, small leaded windows with flower boxes, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Storybook fantasy cottage, rounded walls of rough cream stone and timber framing, thick curved mossy thatched roof sweeping low, crooked stone chimney, round arched wooden door, small leaded windows with flower boxes, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 00:57",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a26265-5ca8-7399-8920-07b881e0e4e0",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a26263-e5e1-7104-b78c-eba8f9ffa5a1",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Cream lime-washed stone walls with dark oak timber frames, thick golden-brown thatch with patches of green moss, grey stone chimney, oak door, red and yellow flowers in window boxes"
+      },
+      "created": "2026-12-11 00:59",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "fantasy_tower": {
+    "preview": {
+      "id": "01a26263-eef8-7705-856a-9ae471b73e92",
+      "prompt": "Small wizard tower house, round tapering tower of mossy grey stone, three floors, tall crooked conical roof of dark wooden shingles, small wooden balcony, arched wooden door at the base, little round windows, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Small wizard tower house, round tapering tower of mossy grey stone, three floors, tall crooked conical roof of dark wooden shingles, small wooden balcony, arched wooden door at the base, little round windows, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 00:57",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a26265-66cc-75a3-84c1-a2be54d0f1f9",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a26263-eef8-7705-856a-9ae471b73e92",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Mossy grey fieldstone walls, dark weathered wooden shingle roof, oak door and balcony, warm glowing round windows"
+      },
+      "created": "2026-12-11 00:59",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "fantasy_shrine": {
+    "preview": {
+      "id": "01a26263-f945-72ed-a829-581bc5cd2c36",
+      "prompt": "Elegant elven shrine, open circular pavilion of white marble with eight slender carved columns, graceful domed roof with a golden spire, three round steps at the base, a glowing crystal on a pedestal in the middle, stylized realistic game asset, standalone on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Elegant elven shrine, open circular pavilion of white marble with eight slender carved columns, graceful domed roof with a golden spire, three round steps at the base, a glowing crystal on a pedestal in the middle, stylized realistic game asset, standalone on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 00:57",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a26265-7129-7064-bd7e-fa5ebc87b2fd",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a26263-f945-72ed-a829-581bc5cd2c36",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Polished white marble with faint gold veins, gilded dome ribs and golden spire, glowing pale cyan crystal on a marble pedestal"
+      },
+      "created": "2026-12-11 00:59",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "fantasy_arch": {
+    "preview": {
+      "id": "01a26264-029e-7714-b0d0-813f1578ca81",
+      "prompt": "Ancient elven stone archway, a single wide freestanding arch of pale weathered stone with carved flowing leaf ornaments and runes, two tall pillars and a high pointed arch, ivy on the pillars, wide opening, stylized realistic game asset, standalone on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Ancient elven stone archway, a single wide freestanding arch of pale weathered stone with carved flowing leaf ornaments and runes, two tall pillars and a high pointed arch, ivy on the pillars, wide opening, stylized realistic game asset, standalone on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 00:57",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a26265-7c94-70d0-ad17-a18eb7f2575c",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a26264-029e-7714-b0d0-813f1578ca81",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Pale weathered limestone with carved leaf ornaments, faintly glowing cyan runes, green ivy with small white flowers on the pillars"
+      },
+      "created": "2026-12-11 00:59",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "volcano_church": {
+    "preview": {
+      "id": "01a263e7-c372-7450-8781-db2541ba7a8b",
+      "prompt": "Small rural Nordic village church, white painted wooden plank walls, steep bright red corrugated metal roof, small square bell tower with a pointed red spire above the entrance, tall narrow arched windows, low grey stone base, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Small rural Nordic village church, white painted wooden plank walls, steep bright red corrugated metal roof, small square bell tower with a pointed red spire above the entrance, tall narrow arched windows, low grey stone base, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 08:01",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a263f4-1ca6-7338-96e8-c0afe7d8f98d",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a263e7-c372-7450-8781-db2541ba7a8b",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "White painted wooden plank walls, bright red corrugated metal roof and red spire, white window frames, dark wooden door, grey stone base, clean rural Nordic church"
+      },
+      "created": "2026-12-11 08:14",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "volcano_turf": {
+    "preview": {
+      "id": "01a263e7-cc6a-731b-b0bb-294e27eec0b4",
+      "prompt": "Traditional Nordic turf farmstead, three small gabled timber fronts side by side painted dark red and black with white window frames and doors, thick grass-covered sod roofs, walls of stacked turf and stones, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Traditional Nordic turf farmstead, three small gabled timber fronts side by side painted dark red and black with white window frames and doors, thick grass-covered sod roofs, walls of stacked turf and stones, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 08:01",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a263f4-27d0-74fb-b699-029b2fe2c49e",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a263e7-cc6a-731b-b0bb-294e27eec0b4",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Gable fronts of dark red and black painted timber with white window frames, thick lush green grass growing on the sod roofs and walls, stacked turf and grey stones, wooden doors"
+      },
+      "created": "2026-12-11 08:14",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "volcano_farmhouse": {
+    "preview": {
+      "id": "01a263e7-d61b-7050-81af-1f83d0ebe8fc",
+      "prompt": "Nordic countryside farmhouse, two storeys, white painted rendered walls, red corrugated metal gable roof, white window frames, small entrance porch, chimney, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Nordic countryside farmhouse, two storeys, white painted rendered walls, red corrugated metal gable roof, white window frames, small entrance porch, chimney, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 08:01",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a263f4-32ea-706a-829f-b6be76f05ae8",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a263e7-d61b-7050-81af-1f83d0ebe8fc",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "White painted rendered walls, bright red corrugated metal roof, white window frames, red porch roof, grey concrete base, light grey chimney"
+      },
+      "created": "2026-12-11 08:14",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "volcano_barn": {
+    "preview": {
+      "id": "01a263e7-e1bd-7441-b7fd-324632866dec",
+      "prompt": "Nordic farm barn, long low shed with dark red corrugated metal walls and a grey corrugated gable roof, large sliding wooden door, small windows, stylized realistic game asset, standalone building on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Nordic farm barn, long low shed with dark red corrugated metal walls and a grey corrugated gable roof, large sliding wooden door, small windows, stylized realistic game asset, standalone building on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 08:01",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a263f4-3df6-7504-b61f-dc46e08e51cb",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a263e7-e1bd-7441-b7fd-324632866dec",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Dark red painted corrugated metal walls, grey corrugated metal roof, weathered wooden sliding door, small white window frames, concrete base"
+      },
+      "created": "2026-12-11 08:14",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "volcano_lighthouse": {
+    "preview": {
+      "id": "01a263e7-f0c6-77b6-aaca-69eba1f79061",
+      "prompt": "Small coastal lighthouse, slim square concrete tower painted bright orange, white lantern room with glass windows and a red domed cap, narrow railing balcony, small door at the base, stylized realistic game asset, standalone on flat ground",
+      "params": {
+        "mode": "preview",
+        "prompt": "Small coastal lighthouse, slim square concrete tower painted bright orange, white lantern room with glass windows and a red domed cap, narrow railing balcony, small door at the base, stylized realistic game asset, standalone on flat ground",
+        "ai_model": "latest",
+        "topology": "triangle",
+        "should_remesh": true,
+        "target_polycount": 20000,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-11 08:01",
+      "done": true,
+      "credits": 20
+    },
+    "refine": {
+      "id": "01a263f4-4886-7142-b2d4-b083c2f38147",
+      "params": {
+        "mode": "refine",
+        "preview_task_id": "01a263e7-f0c6-77b6-aaca-69eba1f79061",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ],
+        "texture_prompt": "Bright orange painted concrete tower, white lantern room with glass windows, red domed cap, white railing, dark red door, grey concrete base"
+      },
+      "created": "2026-12-11 08:14",
+      "done": true,
+      "credits": 10
+    }
+  },
+  "car_city": {
+    "image": {
+      "id": "01a26a34-562b-70cc-b7a7-3b5076590f8b",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Product render of an original fictional tiny five-door city hatchback, three-quarter front view from slightly above, whole car visible. Very short, tall rounded cabin, wheels pushed to the corners, short sloping bonnet, large friendly swept-back headlights with daytime running light, glossy black lower front mask with simple horizontal mesh grille, black roof and black windscreen pillars, plain vivid green body paint, dark tinted windows, simple multi-spoke alloy wheels. Realistic proportions, realistic clean car model for a video game, even soft studio light. No logo, no badge, no emblem, no lettering, blank number plate, no real brand.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:22",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a34-dca3-77ea-b89d-634d278e0c8e",
+      "params": {
+        "input_task_id": "01a26a34-562b-70cc-b7a7-3b5076590f8b",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 30000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:22",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "walker_woman": {
+    "image": {
+      "id": "01a26a34-58a9-7350-9b7f-a9111aa8c2ed",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Realistic video game character, full body, woman around 35 on a relaxed countryside walk, plain teal outdoor jacket, dark grey hiking trousers, brown leather walking boots, brown hair in a ponytail, friendly neutral face, natural proportions, hands open and empty, no bag, no logos, no lettering, even soft light",
+        "background": "transparent",
+        "pose_mode": "a-pose"
+      },
+      "created": "2026-12-12 13:22",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a34-e086-7006-8a17-9f7b099dd4f9",
+      "params": {
+        "input_task_id": "01a26a34-58a9-7350-9b7f-a9111aa8c2ed",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 18000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:23",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a39-d988-7417-98ff-5b459766a3c5",
+      "params": {
+        "input_task_id": "01a26a34-e086-7006-8a17-9f7b099dd4f9",
+        "height_meters": 1.68,
+        "skeleton_template": "mixamo"
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "dog_calm": {
+    "image": {
+      "id": "01a26a34-5ea6-749f-a3ed-a1c0e51cedaa",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Realistic video game animal, full body, adult golden retriever dog standing still on all four legs, side view turned slightly to the front, legs clearly separated, tail hanging relaxed, mouth closed, plain blue fabric collar without tag, medium length golden fur, natural proportions, even soft light",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:22",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a34-e43d-71ac-8260-0b8336f337df",
+      "params": {
+        "input_task_id": "01a26a34-5ea6-749f-a3ed-a1c0e51cedaa",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 16000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:23",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a39-dd19-765d-b40e-6f069233ca11",
+      "params": {
+        "input_task_id": "01a26a34-e43d-71ac-8260-0b8336f337df",
+        "height_meters": 0.62,
+        "animation_type": "quadruped"
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "car_hatch": {
+    "image": {
+      "id": "01a26a38-32d3-73bf-9b72-33ced4c3fac1",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Product render of an original fictional compact five-door family hatchback, three-quarter front view from slightly above. Vivid green body paint, dark tinted windows, realistic everyday proportions, realistic clean car model for a video game, blank number plate. Whole subject visible. Even soft studio light, plain background. Invented design that does not resemble any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand. Rounded friendly shape, one oval lamp with a single bright ring on each side, smooth closed nose without grille, a low wide mouth with four vertical black slots, black roof spoiler, silver turbine-style wheels, gently curved shoulder line.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:26",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a38-d1bd-7111-8e37-675f6e607577",
+      "params": {
+        "input_task_id": "01a26a38-32d3-73bf-9b72-33ced4c3fac1",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 30000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "car_sports": {
+    "image": {
+      "id": "01a26a38-cf54-7087-b2a0-530ee655308d",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Product render of an original fictional compact two-seat sports coupe, three-quarter front view from slightly above. Short smooth pebble-like body, short rounded nose without any grille, a slim black glass band across the whole nose with two small round lamps inside, big curved windscreen flowing into a black glass roof, strong round rear haunches, short cut-off tail with a thin lip, plain five-spoke dark wheels. Vivid green body paint, dark tinted windows, realistic everyday proportions, realistic clean car model for a video game, blank number plate. Whole subject visible. Even soft studio light, plain background. Invented design that does not resemble any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a3b-c15c-750b-8a4f-cbabb70423b4",
+      "params": {
+        "input_task_id": "01a26a38-cf54-7087-b2a0-530ee655308d",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 30000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:30",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "moto_sport": {
+    "image": {
+      "id": "01a26a38-3af4-72b8-9c2f-03d0b20d30b6",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Product render of an original fictional sport touring motorcycle with its rider in riding position, both hands on the handlebars and feet on the pegs, leaning slightly forward. Smooth rounded vivid magenta pink full fairing with a single round headlight, small clear windscreen, magenta pink tank and tail, black engine and frame, dark ten-spoke wheels, short exhaust, no number plate. Rider wears a plain black and grey leather suit, black gloves, black boots and a plain white full-face helmet with dark visor. Exactly one rider. Side-on three-quarter front view. Whole subject visible. Even soft studio light, plain background. Invented design that does not resemble any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand. Realistic proportions, realistic clean video game model.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:26",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a38-dad4-77fb-8308-c1e83a552cb2",
+      "params": {
+        "input_task_id": "01a26a38-3af4-72b8-9c2f-03d0b20d30b6",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 30000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "walker_man": {
+    "image": {
+      "id": "01a26a36-d85a-72fc-9a85-63e96a3da23a",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Man around 45 on a relaxed countryside walk, short dark hair and short beard, plain rust-orange quilted vest over a light grey long-sleeve shirt, blue jeans, brown suede walking shoes. Realistic video game character, full body, natural proportions, hands open and empty, no bag, no logos, no lettering, even soft light.",
+        "background": "transparent",
+        "pose_mode": "a-pose"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a38-e3e8-744f-9631-29d5172ac2a0",
+      "params": {
+        "input_task_id": "01a26a36-d85a-72fc-9a85-63e96a3da23a",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 18000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a39-e116-773a-8d92-011c519e48f6",
+      "params": {
+        "input_task_id": "01a26a38-e3e8-744f-9631-29d5172ac2a0",
+        "height_meters": 1.8,
+        "skeleton_template": "mixamo"
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "walker_senior": {
+    "image": {
+      "id": "01a26a36-dd79-76b1-8d64-3b1f19e810b5",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Cheerful woman around 68 on a countryside walk, short white hair, glasses, plain burgundy rain jacket, beige trousers, grey walking shoes. Realistic video game character, full body, natural proportions, hands open and empty, no bag, no logos, no lettering, even soft light.",
+        "background": "transparent",
+        "pose_mode": "a-pose"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a38-e80d-713c-9279-24533c4c71cf",
+      "params": {
+        "input_task_id": "01a26a36-dd79-76b1-8d64-3b1f19e810b5",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 18000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a39-e4bb-73b4-8260-4da157d9282d",
+      "params": {
+        "input_task_id": "01a26a38-e80d-713c-9279-24533c4c71cf",
+        "height_meters": 1.62,
+        "skeleton_template": "mixamo"
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "dog_yappy": {
+    "image": {
+      "id": "01a26a36-e837-7306-8604-e8bad8bde62d",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Small scruffy terrier dog, white with tan patches, alert pricked ears, short upright tail, plain red fabric collar without tag, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a38-ec17-7366-871e-f8a07fad099a",
+      "params": {
+        "input_task_id": "01a26a36-e837-7306-8604-e8bad8bde62d",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 14000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a3a-c68a-708c-9b8f-a4df59ec255f",
+      "params": {
+        "input_task_id": "01a26a38-ec17-7366-871e-f8a07fad099a",
+        "height_meters": 0.36,
+        "animation_type": "quadruped"
+      },
+      "created": "2026-12-12 13:29",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "cow": {
+    "image": {
+      "id": "01a26a36-eabf-739c-ba93-e428dda96c58",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Adult brown alpine dairy cow with white face and white belly, two short curved horns, plain brown leather collar with a round brass bell, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a38-efff-7145-a611-541208f4fc5a",
+      "params": {
+        "input_task_id": "01a26a36-eabf-739c-ba93-e428dda96c58",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 14000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a39-e8c4-7450-b71e-876b876fdd1f",
+      "params": {
+        "input_task_id": "01a26a38-efff-7145-a611-541208f4fc5a",
+        "height_meters": 1.45,
+        "animation_type": "quadruped"
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "sheep": {
+    "image": {
+      "id": "01a26a37-75a8-74af-9236-1d0b66627c97",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Adult sheep with thick cream coloured curly wool and a black face and black legs, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a38-f3d2-71a0-9679-878ee440e0b8",
+      "params": {
+        "input_task_id": "01a26a37-75a8-74af-9236-1d0b66627c97",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 12000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:27",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a39-edaf-739d-a239-c5b8028bd08a",
+      "params": {
+        "input_task_id": "01a26a38-f3d2-71a0-9679-878ee440e0b8",
+        "height_meters": 0.85,
+        "animation_type": "quadruped"
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "horse": {
+    "image": {
+      "id": "01a26a37-7831-75f4-b379-29a4f10c7d41",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Adult white horse with a light grey mane and tail, sturdy build, mane lying on the neck, no saddle, no bridle, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a39-ca2b-76d3-8c17-d1ae26183f96",
+      "params": {
+        "input_task_id": "01a26a37-7831-75f4-b379-29a4f10c7d41",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 14000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a3a-cabb-75cb-b097-a5d35b89039b",
+      "params": {
+        "input_task_id": "01a26a39-ca2b-76d3-8c17-d1ae26183f96",
+        "height_meters": 1.95,
+        "animation_type": "quadruped"
+      },
+      "created": "2026-12-12 13:29",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "deer": {
+    "image": {
+      "id": "01a26a37-7a6e-7329-b0c5-f5d19205fc32",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Adult female red deer, reddish brown coat, pale rump and belly, large ears, no antlers, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a39-cdbc-77bd-9c12-2d2e65f1a7af",
+      "params": {
+        "input_task_id": "01a26a37-7a6e-7329-b0c5-f5d19205fc32",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 12000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a3a-ce9e-7204-9dfd-bbf8d6484999",
+      "params": {
+        "input_task_id": "01a26a39-cdbc-77bd-9c12-2d2e65f1a7af",
+        "height_meters": 1.45,
+        "animation_type": "quadruped"
+      },
+      "created": "2026-12-12 13:29",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "stag": {
+    "image": {
+      "id": "01a26a37-7cce-74a9-a1b5-590b4c8e4200",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Adult male red deer stag with large branching antlers, reddish brown coat, darker shaggy neck, standing still on all four legs, body side-on turned slightly to the front, legs clearly separated, short smooth coat, natural proportions, realistic video game animal, full body, even soft light, plain background.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 13:25",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a39-d17b-766c-b484-70d7addaf42f",
+      "params": {
+        "input_task_id": "01a26a37-7cce-74a9-a1b5-590b4c8e4200",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 16000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 13:28",
+      "done": true,
+      "credits": 15
+    },
+    "rig": {
+      "id": "01a26a3a-d22e-768c-a186-14a324268313",
+      "params": {
+        "input_task_id": "01a26a39-d17b-766c-b484-70d7addaf42f",
+        "height_meters": 2.0,
+        "animation_type": "quadruped"
+      },
+      "created": "2026-12-12 13:29",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "car_suv_b": {
+    "image": {
+      "id": "01a26a87-5e9b-74d5-b1e4-099db32e6b2b",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Product render of an original fictional large premium executive SUV, three-quarter front view from slightly above. Vivid green body paint on the whole body including bumpers and roof, solid black opaque windows, realistic proportions, realistic clean car model for a video game, blank number plate. Long flat bonnet with two soft creases, short front overhang, wide muscular shoulders, strong line along the door handles, fairly upright nose with one single very wide low undivided hexagonal grille with fine black horizontal slats reaching from headlight to headlight, no split grille, no twin grille, slim wide LED headlights with two round lamps each, black lower air intake, silver skid plate, silver roof rails, large ten-spoke silver wheels with low-profile tyres. Whole subject visible. Even soft studio light, plain background. Invented design that does not copy any existing production vehicle. No logo, no badge, no emblem, no lettering, no real brand.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 14:53",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a8f-a1a6-7198-ab6e-9e342d24b64a",
+      "params": {
+        "input_task_id": "01a26a87-5e9b-74d5-b1e4-099db32e6b2b",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 30000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 15:02",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "moto_enduro_b": {
+    "image": {
+      "id": "01a26a85-ed6e-752a-8eab-25d277673e4d",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Product render of an original fictional lightweight off-road enduro dirt bike with its rider in riding position, sitting, both hands on the wide handlebars with black hand guards and feet on the pegs. Tall slim competition enduro motorcycle: very high slim vivid magenta pink front mudguard, vivid magenta pink headlight mask with one small headlight, angular vivid magenta pink tank shrouds and side panels, long flat narrow black seat, slim upswept magenta pink tail, long-travel gold front fork, high silver exhaust, single-cylinder black engine with skid plate, large 21 inch spoked front wheel, black rims, aggressive knobbly off-road tyres, lots of ground clearance, no number plate. Rider wears a plain dark grey and black off-road jersey and riding trousers, black motocross boots, black gloves and a plain white enduro helmet with peak and dark goggles. Exactly one rider. Side-on three-quarter front view. Whole subject visible. Even soft studio light, plain background. Invented design that does not copy any existing production vehicle. No logo, no badge, no emblem, no lettering, no graphics, no real brand.",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-12 14:51",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26a87-562d-7011-b8e2-c99583b10617",
+      "params": {
+        "input_task_id": "01a26a85-ed6e-752a-8eab-25d277673e4d",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 30000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 14:53",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "rider_woman_b": {
+    "image": {
+      "id": "01a26ae2-bedd-7401-8de3-84dc2df072a0",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "Attractive adult woman in her late twenties, road racing cyclist, full body, standing. Lean athletic build: toned shoulders and arms, narrow waist, strong defined thighs and calves. Beautiful friendly face with smooth skin, defined cheekbones and a slight confident smile. Blonde hair tied back in a low ponytail that hangs behind her back, no hair over the shoulders or chest. Plain glossy white road helmet with simple vents, completely blank: no emblem, no symbol, no badge on its front. Dark wraparound sport sunglasses. Skin-tight plain medium grey short-sleeve race jersey with a thin white stripe across the chest, black bib shorts to mid thigh, tall white socks, plain white cycling shoes, black fingerless gloves, hands open with fingers apart, no bicycle. Realistic high-end video game character, natural proportions, no logos anywhere, no lettering, even soft light.",
+        "background": "transparent",
+        "pose_mode": "a-pose"
+      },
+      "created": "2026-12-12 16:32",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a26ae3-4634-74f8-b0b6-2465d11bd96e",
+      "params": {
+        "input_task_id": "01a26ae2-bedd-7401-8de3-84dc2df072a0",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 24000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-12 16:33",
+      "done": true,
+      "credits": 15
+    },
+    "rig_fingers": {
+      "id": "01a26ae3-f1a5-7707-8520-b9a6124c1972",
+      "params": {
+        "input_task_id": "01a26ae3-4634-74f8-b0b6-2465d11bd96e",
+        "height_meters": 1.7,
+        "skeleton_template": "mixamo",
+        "include_fingers": true
+      },
+      "created": "2026-12-12 16:34",
+      "done": true,
+      "credits": 5
+    }
+  },
+  "swan": {
+    "image": {
+      "id": "01a27614-35d7-71ab-877b-d501a08e4ece",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "A white mute swan floating calmly, full body in side three-quarter view, wings folded on its back, elegant S-curved neck, orange beak with black knob, legs hidden, plain light grey studio background, realistic, soft even light",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-14 20:42",
+      "done": true,
+      "credits": 4
+    }
+  },
+  "kayak": {
+    "image": {
+      "id": "01a27615-698f-758d-a7d8-a91649815a43",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "An empty modern sit-inside sport kayak, long sleek hull with pointed bow and stern, one large open oval cockpit with a raised black rim and a moulded seat inside, glossy bright tangerine orange hull fading to golden yellow at the tips, black bungee deck lines and two small round hatch covers, no paddle, no person. Seen from above and to the side in a three-quarter view, the whole boat visible, plain light grey studio background, photorealistic product photo, soft even light, no text, no logos, no lettering",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-14 20:44",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a27615-de1a-71fe-8abc-f8a85a3abefe",
+      "params": {
+        "input_task_id": "01a27615-698f-758d-a7d8-a91649815a43",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 16000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-14 20:44",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "raft": {
+    "image": {
+      "id": "01a27615-6d0d-7722-adfc-9fc2d773d1cb",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "An empty inflatable whitewater river raft for six people, thick round bright red air tubes with black rubbing strips, strongly upturned rounded bow and stern, three inflated cross tubes as seats, open laced floor, yellow grab rope running all around the outer tubes, black D-rings and handles, no paddles, no people. Seen from above and to the side in a three-quarter view, the whole raft visible, plain light grey studio background, photorealistic product photo, soft even light, no text, no logos, no lettering",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-14 20:44",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a27615-e1fb-72d2-8b23-f98cbbfc8878",
+      "params": {
+        "input_task_id": "01a27615-6d0d-7722-adfc-9fc2d773d1cb",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 16000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-14 20:44",
+      "done": true,
+      "credits": 15
+    }
+  },
+  "canoe": {
+    "image": {
+      "id": "01a27615-6fa6-7729-b4eb-03f3ba58ca7e",
+      "params": {
+        "ai_model": "nano-banana-2-1",
+        "prompt": "An empty classic open canoe, deep hollow hull with high curved bow and stern, glossy forest green outer hull, varnished honey-brown wooden gunwales, two woven cane seats and wooden thwarts, warm wooden ribs visible inside, no paddles, no person. Seen from above and to the side in a three-quarter view, the whole boat visible and the inside clearly open, plain light grey studio background, photorealistic product photo, soft even light, no text, no logos, no lettering",
+        "background": "transparent",
+        "aspect_ratio": "16:9"
+      },
+      "created": "2026-12-14 20:44",
+      "done": true,
+      "credits": 4
+    },
+    "model": {
+      "id": "01a27615-e631-7008-87a5-b87745f73bad",
+      "params": {
+        "input_task_id": "01a27615-6fa6-7729-b4eb-03f3ba58ca7e",
+        "ai_model": "meshy-t2.5",
+        "target_polycount": 16000,
+        "texture_model": "meshy-7",
+        "enable_pbr": true,
+        "texture_resolution": "2k",
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "created": "2026-12-14 20:44",
+      "done": true,
+      "credits": 15
+    }
+  }
+}

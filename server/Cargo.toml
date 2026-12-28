@@ -1,0 +1,45 @@
+# Copyright (c) 2026 Indora GbR and the Indora contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+[package]
+name = "indora_server"
+version = "0.1.0"
+description = "Indora game server: accounts, room assignment and realtime rides"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/indora-world/indora"
+publish = false
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = { version = "0.8.9", features = ["ws"] }
+base64 = "0.23.1"
+bytes = "1.12.2"
+ed25519-dalek = "3.0.0"
+futures-util = "0.3.34"
+getrandom = "0.4.4"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
+# Not used directly: makes the TLS of node-to-node calls (reqwest) prefer the
+# post-quantum hybrid key exchange (X25519MLKEM768).
+rustls = { version = "0.23.48", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+subtle = "2.6.1"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal"] }
+tower-http = { version = "0.7.1", features = ["trace", "timeout", "limit", "set-header"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[dev-dependencies]
+tokio-tungstenite = "0.30.0"
+
+[[bin]]
+name = "indora-server"
+path = "src/main.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

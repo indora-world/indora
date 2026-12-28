@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Indora
+GenericName=Indoor Training Simulator
+Comment=Indoor training in a living world
+Exec=/usr/bin/indora %u
+Icon=world.indora.Indora
+Terminal=false
+Categories=Game;Sports;Simulation;
+Keywords=cycling;bike;rowing;rower;trainer;bluetooth;ftms;indoor;workout;
+StartupWMClass=Indora
