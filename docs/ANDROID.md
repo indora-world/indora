@@ -67,7 +67,7 @@ python packaging/android/build_apk.py --godot /path/to/godot
 ```
 
 This builds the Rust library and writes `build/android/Indora.apk`. The export runs on a copy
-of the game in `game-android/`, where the textures the PC keeps lossless are compressed for the
+of the game in `game-android/`, where the textures the PC keeps uncompressed in graphics memory are compressed for the
 phone's graphics memory (about 0.7 GB less during a ride); `game/` is not touched. The first build imports
 everything and takes several minutes, later ones only what changed.
 

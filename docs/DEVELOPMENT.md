@@ -374,7 +374,7 @@ deletes results after three days, so keep a copy); only game-ready files go to
 | `tools/blender_vehicles.py` | Vehicles for the game from the raw models: size, wheels as own nodes, paint and lamp masks, `models.json` (Blender, headless) |
 | `tools/blender_actors.py` | People and animals: clips, grazing and idle poses, jacket, jersey and mane masks, `actors.json` (Blender, headless) |
 | `tools/blender_helmet.py` | The woman's vented road helmet, modelled in code; used by `blender_actors.py` |
-| `tools/texture_import.py` | Import settings (VRAM compression, mipmaps, normal maps) of the textures of new models |
+| `tools/texture_import.py` | Import settings of the textures of new models and menu pictures: graphics card compression for figures and vehicles; lossy colour maps and BC7 normal maps for the rest, so the download stays small. Run it on the folders named at its top |
 | `tools/freesound.py`, `tools/make_audio.py` | Fetch CC0 sounds; trim, normalise and loop them (ffmpeg) |
 | `tools/blender_rocks.py` | Decimate rock scans for the game (Blender, headless) |
 | `tools/blender_forest.py`, `tools/make_trail_textures.py` | Stumps, fallen wood and ferns for the trails from scans; ground textures of the trails. `blender_forest.py ... --herbs` writes only the herbs, `make_trail_textures.py` also their textures and the leaf litter of the wood |

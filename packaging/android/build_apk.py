@@ -16,6 +16,7 @@ Godot with its Android export template. See docs/ANDROID.md.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -158,17 +159,26 @@ def patch(path: Path, anchor: str, addition: str, before: bool = True) -> None:
 
 
 def phone_import(rel: str, text: str) -> str:
-    """The import settings of one picture for a phone. Pictures the PC keeps
-    lossless would take four times the graphics memory or more: they become GPU
-    formats. Smooth gradients (normals, heights) get the finer, larger one.
+    """The import settings of one picture for a phone. Pictures the PC does not
+    keep in a GPU format (lossless or lossy) would take four times the graphics
+    memory or more: they become GPU formats. Smooth gradients (normals, heights)
+    get the finer, larger one if their name says so. Normal maps the PC stores
+    as BC7 (tools/texture_import.py) get the same treatment as the rest here.
     Pictures of the menus stay as they are."""
     if not rel.startswith("assets/") or rel.startswith(("assets/previews/", "assets/ui/")):
         return text
-    if 'importer="texture"' not in text or "compress/mode=0" not in text:
+    if 'importer="texture"' not in text:
         return text
-    text = text.replace("compress/mode=0", "compress/mode=2")
     name = rel.rsplit("/", 1)[-1].lower()
-    if "normal" in name or "height" in name:
+    fine = "normal" in name or "height" in name
+    if all(f"\n{line}\n" in text for line in ("compress/mode=2", "compress/high_quality=true", "compress/normal_map=1")):
+        if not fine:
+            text = text.replace("compress/high_quality=true", "compress/high_quality=false")
+        return text.replace("compress/normal_map=1", "compress/normal_map=0")
+    if not re.search(r"(?m)^compress/mode=[01]$", text):
+        return text
+    text = re.sub(r"(?m)^compress/mode=[01]$", "compress/mode=2", text)
+    if fine:
         text = text.replace("compress/high_quality=false", "compress/high_quality=true")
     return text
 
