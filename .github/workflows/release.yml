@@ -67,12 +67,12 @@ jobs:
           body: |
             ### Downloads
 
-            - **Windows (x64)**: `Indora-${{ needs.meta.outputs.version }}-windows-x64-setup.exe` (installer) or `Indora-${{ needs.meta.outputs.version }}-windows-x64-portable.zip` (portable)
-            - **Ubuntu / Debian / Mint / Pop!_OS**: `.deb` package
-            - **Fedora / RHEL / openSUSE**: `.rpm` package
-            - **Arch Linux / Manjaro / EndeavourOS / SteamOS**: `.pkg.tar.zst` package
-            - **Universal Linux**: `Indora-${{ needs.meta.outputs.version }}-x86_64.AppImage`
-            ${{ vars.RELEASE_MACOS == 'true' && format('- **macOS (Apple Silicon & Intel universal)**: `Indora-{0}-macos-universal.dmg`', needs.meta.outputs.version) || '' }}
+            - **Windows (x64)**: `Indora-windows-x64-setup.exe` (installer) or `Indora-windows-x64-portable.zip` (portable)
+            - **Ubuntu / Debian / Mint / Pop!_OS**: `Indora-linux-x86_64.deb`
+            - **Fedora / RHEL / openSUSE**: `Indora-linux-x86_64.rpm`
+            - **Arch Linux / Manjaro / EndeavourOS / SteamOS**: `Indora-linux-x86_64.pkg.tar.zst`
+            - **Universal Linux**: `Indora-linux-x86_64.AppImage`
+            ${{ vars.RELEASE_MACOS == 'true' && '- **macOS (Apple Silicon & Intel universal)**: `Indora-macos-universal.dmg`' || '' }}
 
             Verify integrity with `sha256sum -c SHA256SUMS.txt`.
 
@@ -199,7 +199,7 @@ jobs:
           $stage = "${{ runner.temp }}\portable\Indora"
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           Copy-Item "build\windows\Indora.exe", "build\windows\Indora.pck", "build\windows\indora_native.dll", "LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.md" $stage
-          Compress-Archive -Path "$stage\*" -DestinationPath "dist\Indora-${{ needs.meta.outputs.version }}-windows-x64-portable.zip" -Force
+          Compress-Archive -Path "$stage\*" -DestinationPath "dist\Indora-windows-x64-portable.zip" -Force
 
       - name: Build Inno Setup installer (.exe)
         shell: pwsh
@@ -233,12 +233,12 @@ jobs:
           ESIGNER_TOTP_SECRET: ${{ secrets.ESIGNER_TOTP_SECRET }}
         run: |
           .\packaging\windows\sign.ps1 -Files @(
-            "dist\Indora-${{ needs.meta.outputs.version }}-windows-x64-setup.exe"
+            "dist\Indora-windows-x64-setup.exe"
           )
 
       - name: Smoke test the installer
         shell: pwsh
-        run: .\packaging\windows\smoke_test.ps1 -Installer "dist\Indora-${{ needs.meta.outputs.version }}-windows-x64-setup.exe"
+        run: .\packaging\windows\smoke_test.ps1 -Installer "dist\Indora-windows-x64-setup.exe"
 
       - name: Upload Windows artifacts
         id: upload-win
@@ -363,9 +363,9 @@ jobs:
             | tar -xz -C "${{ runner.temp }}" nfpm
           chmod +x "${{ runner.temp }}/nfpm"
 
-          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager deb --target dist/
-          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager rpm --target dist/
-          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager archlinux --target dist/
+          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager deb --target dist/Indora-linux-x86_64.deb
+          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager rpm --target dist/Indora-linux-x86_64.rpm
+          "${{ runner.temp }}/nfpm" pkg --config packaging/linux/nfpm.yaml --packager archlinux --target dist/Indora-linux-x86_64.pkg.tar.zst
 
       - name: Build AppImage
         run: |
@@ -374,7 +374,7 @@ jobs:
             -o "${{ runner.temp }}/appimagetool"
           chmod +x "${{ runner.temp }}/appimagetool"
           export PATH="${{ runner.temp }}:$PATH"
-          ./packaging/linux/build_appimage.sh "${{ needs.meta.outputs.version }}" build/linux dist
+          ./packaging/linux/build_appimage.sh build/linux dist
 
       - name: Smoke test the packages
         run: ./packaging/linux/smoke_test.sh dist
@@ -494,7 +494,7 @@ jobs:
           APPLE_API_KEY_P8_BASE64: ${{ secrets.APPLE_API_KEY_P8_BASE64 }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
-        run: ./packaging/macos/package_and_sign.sh "${{ needs.meta.outputs.version }}" build/macos/Indora.app dist
+        run: ./packaging/macos/package_and_sign.sh build/macos/Indora.app dist
 
       - name: Upload macOS artifacts
         if: needs.meta.outputs.is_tag != 'true'

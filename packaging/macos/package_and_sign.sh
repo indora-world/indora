@@ -2,10 +2,10 @@
 # Copyright (c) 2026 Indora GbR and the Indora contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Sign Indora.app, package into Indora-<version>-macos-universal.dmg,
+# Sign Indora.app, package into Indora-macos-universal.dmg,
 # and optionally notarize & staple via Apple notarytool.
 #
-# Usage: packaging/macos/package_and_sign.sh <version> [app_path] [output_dir]
+# Usage: packaging/macos/package_and_sign.sh [app_path] [output_dir]
 #
 # Optional signing environment variables:
 #   MACOS_CERT_P12_BASE64   Base64-encoded Developer ID Application .p12
@@ -16,10 +16,9 @@
 #   APPLE_API_ISSUER_ID     App Store Connect Issuer UUID
 set -euo pipefail
 
-VERSION="${1:?Usage: package_and_sign.sh <version> [app_path] [output_dir]}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-APP_PATH="${2:-$ROOT/build/macos/Indora.app}"
-OUTPUT_DIR="${3:-$ROOT/dist}"
+APP_PATH="${1:-$ROOT/build/macos/Indora.app}"
+OUTPUT_DIR="${2:-$ROOT/dist}"
 ENTITLEMENTS="$ROOT/packaging/macos/entitlements.plist"
 
 if [[ ! -d "$APP_PATH" ]]; then
@@ -91,7 +90,7 @@ cp "$ROOT/LICENSE" "$STAGE_DIR/LICENSE.txt"
 cp "$ROOT/THIRD_PARTY_NOTICES.md" "$STAGE_DIR/THIRD_PARTY_NOTICES.md"
 cp "$ROOT/THIRD_PARTY_LICENSES.md" "$STAGE_DIR/THIRD_PARTY_LICENSES.md"
 
-DMG_PATH="$OUTPUT_DIR/Indora-${VERSION}-macos-universal.dmg"
+DMG_PATH="$OUTPUT_DIR/Indora-macos-universal.dmg"
 rm -f "$DMG_PATH"
 hdiutil create \
     -volname "Indora" \

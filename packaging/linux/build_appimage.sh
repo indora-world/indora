@@ -2,14 +2,13 @@
 # Copyright (c) 2026 Indora GbR and the Indora contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Assemble Indora.AppDir and build Indora-<version>-x86_64.AppImage.
-# Usage: packaging/linux/build_appimage.sh <version> [export_dir] [output_dir]
+# Assemble Indora.AppDir and build Indora-linux-x86_64.AppImage.
+# Usage: packaging/linux/build_appimage.sh [export_dir] [output_dir]
 set -euo pipefail
 
-VERSION="${1:?Usage: build_appimage.sh <version> [export_dir] [output_dir]}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-EXPORT_DIR="${2:-$ROOT/build/linux}"
-OUTPUT_DIR="${3:-$ROOT/dist}"
+EXPORT_DIR="${1:-$ROOT/build/linux}"
+OUTPUT_DIR="${2:-$ROOT/dist}"
 
 if ! command -v appimagetool >/dev/null 2>&1; then
     echo "appimagetool not found on PATH" >&2
@@ -59,7 +58,7 @@ EOF
 chmod 0755 "$APPDIR/AppRun"
 
 mkdir -p "$OUTPUT_DIR"
-OUT_PATH="$OUTPUT_DIR/Indora-${VERSION}-x86_64.AppImage"
+OUT_PATH="$OUTPUT_DIR/Indora-linux-x86_64.AppImage"
 
 # APPIMAGE_EXTRACT_AND_RUN=1 allows appimagetool to run in CI containers without FUSE.
 ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 appimagetool --no-appstream "$APPDIR" "$OUT_PATH"
