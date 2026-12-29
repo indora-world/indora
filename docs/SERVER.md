@@ -159,6 +159,40 @@ Shutdown (SIGTERM, Ctrl+C) stops accepting connections, tells riders
 (`notice: shutdown`, close code 1001; the game reconnects with back-off) and
 waits up to 10 seconds.
 
+### Backups
+
+[backup.sh](../server/deploy/backup.sh) takes a snapshot of the database, the signing key and
+the `env` file with the settings, for a server that runs without Docker. It uses SQLite's backup
+command, so the server keeps running. Run it every day, for example with a systemd timer or
+cron, and before every update:
+
+```sh
+INDORA_HOME=~/indora server/deploy/backup.sh
+```
+
+It expects `data/` and `env` in that folder and writes to `snapshots/<UTC time>/` in it, readable
+by the account only; `INDORA_BACKUP_DIR` names another place.
+
+- **Retention:** 14 days, because the game deletes accounts (`INDORA_BACKUP_DAYS`). Leave the
+  folder out of other backups of the machine, or they keep deleted accounts for longer. The
+  privacy notice has to name how long backups are kept.
+- **Not covered:** the snapshots are on the same machine; copy them somewhere else to survive its
+  loss. The program and the maps are not copied: build them from the sources.
+
+To restore, stop the server and replace the files (this disconnects riders):
+
+```sh
+cd ~/indora
+s=snapshots/<one of them>
+mkdir -m 700 replaced && mv data/indora.db* replaced/
+cp $s/indora.db $s/signing.key data/
+```
+
+The old `indora.db-wal` and `-shm` files have to go with the old database, or SQLite would apply
+them to the restored one. A lost `env` is restored the same way. Start the server, and delete
+`replaced` once it is fine. To go back to an older server after an update that added a migration,
+take the snapshot from before the update: the old program does not start with a migrated database.
+
 ## Security
 
 | Area | Measure |
@@ -173,7 +207,7 @@ waits up to 10 seconds.
 | Slow clients | Bounded queues; snapshots are "latest wins"; a client that cannot keep up with events is dropped instead of slowing its room |
 | Internal endpoints | Only on an API node with a service token (404 elsewhere); the token is checked in constant time before the body is read; hidden by the proxy |
 | Errors | Short JSON codes only (`{"error": "bad_request"}`), never parser messages or internals |
-| Privacy | Stored: account and device id, display name, kit colour, rider figure, time of creation and last sign-in, device secret hash, refresh-token hashes; of an open group ride its code and map, not who rides in it. No e-mail, no IP addresses, no heart rate, no weight (it comes with each join and stays in memory). The proxy or host in front may keep an access log of its own: the privacy notice has to say what it holds and for how long. `DELETE /v1/me` removes the account and everything tied to it; accounts without a sign-in for 12 months go by themselves. Deleted rows are overwritten in the database file; the host's backups keep them until they expire. The game asks for consent before the first ride on a server. The privacy notice for riders is in [LEGAL.md](LEGAL.md) |
+| Privacy | Stored: account and device id, display name, kit colour, rider figure, time of creation and last sign-in, device secret hash, refresh-token hashes; of an open group ride its code and map, not who rides in it. No e-mail, no IP addresses, no heart rate, no weight (it comes with each join and stays in memory). The proxy or host in front may keep an access log of its own: the privacy notice has to say what it holds and for how long. `DELETE /v1/me` removes the account and everything tied to it; accounts without a sign-in for 12 months go by themselves. Deleted rows are overwritten in the database file; snapshots (14 days) and other backups keep them until they expire. The game asks for consent before the first ride on a server. The privacy notice for riders is in [LEGAL.md](LEGAL.md) |
 | Supply chain | `Cargo.lock` committed; `cargo deny` rules in `server/deny.toml` (advisories, licences, sources; run `cargo deny check` when dependencies change); no OpenSSL, no `ring` |
 
 ## Scaling
