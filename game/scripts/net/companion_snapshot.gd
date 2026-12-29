@@ -13,7 +13,7 @@ static func build(game: Node, route_version := 1) -> Dictionary:
 	var paused: bool = riding and bool(game.get("_paused"))
 	var waiting: bool = riding and bool(game.get("_waiting"))
 	var lang := TranslationServer.get_locale().substr(0, 2).to_lower()
-	if lang != "de":
+	if not ["en", "de", "fr", "it", "es"].has(lang):
 		lang = "en"
 	var units := "metric"
 	if Engine.get_main_loop() is SceneTree:

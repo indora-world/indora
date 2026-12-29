@@ -1182,9 +1182,12 @@ func _display_group() -> void:
 
 func _ride() -> void:
 	var units := ["metric", "imperial"]
-	var langs := ["", "en", "de"]
+	var langs: Array[String] = [""]
+	langs.append_array(Settings.LANGUAGES)
+	var lang_labels: Array[String] = [tr("SET_LANG_SYSTEM")]
+	lang_labels.append_array(Settings.LANGUAGE_NAMES)
 	_group(tr("SET_GROUP_GENERAL"), [
-		Ui.option_row(tr("SET_LANGUAGE"), [tr("SET_LANG_SYSTEM"), "English", "Deutsch"], maxi(0, langs.find(Settings.language)), func(i: int) -> void:
+		Ui.option_row(tr("SET_LANGUAGE"), lang_labels, maxi(0, langs.find(Settings.language)), func(i: int) -> void:
 			Settings.language = langs[i]
 			if langs[i] == "":
 				TranslationServer.set_locale(OS.get_locale_language())

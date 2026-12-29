@@ -60,6 +60,81 @@
       ha_run: "Start", chat_placeholder: "Nachricht…",
       vol_down: "Leiser", vol_up: "Lauter",
       chat_presets: ["Starkes Tempo!", "Weiter so!", "Danke für den Windschatten!", "Bis am Berg!"]
+    },
+    fr: {
+      power: "Puissance", cadence: "Cadence", hr: "Fréquence cardiaque", speed: "Vitesse",
+      grade: "Pente", time: "Temps", distance: "Distance", gear: "Braquet",
+      you: "Vous", climb: "Côte", sprint: "Sprint", partner: "Meneur",
+      workout: "Entraînement", free_ride: "Sortie libre", skip: "Passer",
+      ride_controls: "Commandes de sortie", gear_down: "Braquet −", gear_up: "Braquet +",
+      pause_resume: "Pause / Reprendre", pause: "Pause", resume: "Reprendre",
+      camera: "Caméra", music: "Musique", smart_home: "Maison connectée",
+      meeting: "Réunion", mute_mic: "Couper le micro", unmute_mic: "Activer le micro",
+      screenshare: "Partage d’écran", online_chat: "Chat en ligne", send: "Envoyer",
+      tab_metrics: "Données", tab_map: "Carte", tab_controls: "Commandes",
+      source: "Logiciel libre (AGPL-3.0) : code source",
+      pair_title: "Associer Companion",
+      pair_hint: "Saisissez le code PIN à 6 chiffres affiché dans les paramètres d’Indora ou le menu Pause.",
+      pair_connect: "Connecter",
+      err_pin: "Code PIN invalide. Vérifiez le code dans Indora.",
+      err_rate: "Trop de tentatives. Veuillez patienter une minute.",
+      err_net: "Impossible de joindre Indora sur ce réseau.",
+      connected: "Connecté", connecting: "Connexion…", reconnecting: "Reconnexion…",
+      disconnected: "Déconnecté", disconnect: "Déconnecter", paused: "En pause", waiting: "Prêt",
+      wakelock_http: "Le maintien de l’écran allumé n’est pas disponible en HTTP. Ajustez le verrouillage automatique du téléphone si nécessaire.",
+      ha_run: "Lancer", chat_placeholder: "Message…",
+      vol_down: "Baisser le volume", vol_up: "Monter le volume",
+      chat_presets: ["Beau rythme !", "Allez !", "Merci pour l’abri !", "On se retrouve dans la montée !"]
+    },
+    it: {
+      power: "Potenza", cadence: "Cadenza", hr: "Frequenza cardiaca", speed: "Velocità",
+      grade: "Pendenza", time: "Tempo", distance: "Distanza", gear: "Rapporto",
+      you: "Tu", climb: "Salita", sprint: "Sprint", partner: "Compagno",
+      workout: "Allenamento", free_ride: "Pedalata libera", skip: "Salta",
+      ride_controls: "Comandi uscita", gear_down: "Rapporto −", gear_up: "Rapporto +",
+      pause_resume: "Pausa / Riprendi", pause: "Pausa", resume: "Riprendi",
+      camera: "Telecamera", music: "Musica", smart_home: "Smart home",
+      meeting: "Riunione", mute_mic: "Disattiva microfono", unmute_mic: "Attiva microfono",
+      screenshare: "Condivisione schermo", online_chat: "Chat online", send: "Invia",
+      tab_metrics: "Dati", tab_map: "Mappa", tab_controls: "Comandi",
+      source: "Software libero (AGPL-3.0): codice sorgente",
+      pair_title: "Abbina Companion",
+      pair_hint: "Inserisci il PIN a 6 cifre mostrato nelle impostazioni di Indora o nel menu Pausa.",
+      pair_connect: "Connetti",
+      err_pin: "PIN non valido. Controlla il codice in Indora.",
+      err_rate: "Troppi tentativi. Attendi un minuto.",
+      err_net: "Impossibile raggiungere Indora su questa rete.",
+      connected: "Connesso", connecting: "Connessione…", reconnecting: "Riconnessione…",
+      disconnected: "Disconnesso", disconnect: "Disconnetti", paused: "In pausa", waiting: "Pronto",
+      wakelock_http: "Impossibile tenere lo schermo acceso su HTTP. Regola il blocco automatico del telefono se necessario.",
+      ha_run: "Avvia", chat_placeholder: "Messaggio…",
+      vol_down: "Abbassa volume", vol_up: "Alza volume",
+      chat_presets: ["Bel passo!", "Spingi!", "Grazie per la scia!", "Ci vediamo in salita!"]
+    },
+    es: {
+      power: "Potencia", cadence: "Cadencia", hr: "Frecuencia cardíaca", speed: "Velocidad",
+      grade: "Pendiente", time: "Tiempo", distance: "Distancia", gear: "Marcha",
+      you: "Tú", climb: "Subida", sprint: "Esprint", partner: "Compañero",
+      workout: "Entrenamiento", free_ride: "Rodaje libre", skip: "Saltar",
+      ride_controls: "Controles de ruta", gear_down: "Marcha −", gear_up: "Marcha +",
+      pause_resume: "Pausa / Reanudar", pause: "Pausa", resume: "Reanudar",
+      camera: "Cámara", music: "Música", smart_home: "Hogar inteligente",
+      meeting: "Reunión", mute_mic: "Silenciar micro", unmute_mic: "Activar micro",
+      screenshare: "Compartir pantalla", online_chat: "Chat en línea", send: "Enviar",
+      tab_metrics: "Datos", tab_map: "Mapa", tab_controls: "Controles",
+      source: "Software libre (AGPL-3.0): código fuente",
+      pair_title: "Vincular Companion",
+      pair_hint: "Introduce el PIN de 6 dígitos que aparece en Ajustes de Indora o en el menú Pausa.",
+      pair_connect: "Conectar",
+      err_pin: "PIN no válido. Comprueba el código en Indora.",
+      err_rate: "Demasiados intentos. Espera un minuto.",
+      err_net: "No se pudo conectar con Indora en esta red.",
+      connected: "Conectado", connecting: "Conectando…", reconnecting: "Reconectando…",
+      disconnected: "Desconectado", disconnect: "Desconectar", paused: "En pausa", waiting: "Listo",
+      wakelock_http: "No se puede mantener la pantalla encendida por HTTP. Ajusta el bloqueo automático del móvil si hace falta.",
+      ha_run: "Ejecutar", chat_placeholder: "Mensaje…",
+      vol_down: "Bajar volumen", vol_up: "Subir volumen",
+      chat_presets: ["¡Buen ritmo!", "¡A darle!", "¡Gracias por la rueda!", "¡Nos vemos en la subida!"]
     }
   };
 
@@ -81,7 +156,8 @@
   }
 
   function applyLang(nextLang) {
-    const clean = nextLang === "de" ? "de" : "en";
+    const code = (nextLang || "").slice(0, 2).toLowerCase();
+    const clean = I18N[code] ? code : "en";
     if (clean === lang && $("chat-presets").childElementCount > 0) return;
     lang = clean;
     document.documentElement.lang = lang;
@@ -588,7 +664,7 @@
   }
 
   async function init() {
-    applyLang(navigator.language && navigator.language.toLowerCase().startsWith("de") ? "de" : "en");
+    applyLang(navigator.language || "en");
     setupNavigation();
     setupControls();
     if ("serviceWorker" in navigator) {

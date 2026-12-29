@@ -1,11 +1,17 @@
 {
  "name": {
   "en": "Getting started",
-  "de": "Einstieg"
+  "de": "Einstieg",
+  "fr": "Premiers pas",
+  "it": "Per iniziare",
+  "es": "Primeros pasos"
  },
  "description": {
   "en": "Two easy weeks to find your rhythm and your FTP.",
-  "de": "Zwei lockere Wochen, um Rhythmus und FTP zu finden."
+  "de": "Zwei lockere Wochen, um Rhythmus und FTP zu finden.",
+  "fr": "Deux semaines faciles pour trouver votre rythme et votre FTP.",
+  "it": "Due settimane facili per trovare il tuo ritmo e la tua FTP.",
+  "es": "Dos semanas suaves para encontrar tu ritmo y tu FTP."
  },
  "weeks": [
   [

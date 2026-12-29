@@ -90,7 +90,7 @@ func _run() -> void:
 	check("settings: no veloretro setting exists", not has_setting)
 
 	# 9. Translations say "véloretro" in every supported language.
-	for loc: String in ["en", "de"]:
+	for loc: String in settings_script.get("LANGUAGES"):
 		var tr_res: Translation = load("res://i18n/strings.%s.translation" % loc)
 		check("i18n (%s): translation resource loads" % loc, tr_res != null)
 		if tr_res != null:

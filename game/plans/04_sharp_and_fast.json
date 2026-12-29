@@ -1,11 +1,17 @@
 {
  "name": {
   "en": "Sharp and fast",
-  "de": "Spritzig und schnell"
+  "de": "Spritzig und schnell",
+  "fr": "Vif et rapide",
+  "it": "Brillante e veloce",
+  "es": "Rápido y explosivo"
  },
  "description": {
   "en": "Two weeks of short, hard intervals and sprints.",
-  "de": "Zwei Wochen kurze, harte Intervalle und Sprints."
+  "de": "Zwei Wochen kurze, harte Intervalle und Sprints.",
+  "fr": "Deux semaines d'intervalles courts et intenses et de sprints.",
+  "it": "Due settimane di intervalli brevi e intensi e sprint.",
+  "es": "Dos semanas de intervalos cortos e intensos y esprints."
  },
  "weeks": [
   [

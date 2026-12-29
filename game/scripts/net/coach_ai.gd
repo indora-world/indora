@@ -224,8 +224,17 @@ static func style_examples(character: String, lang: String, moment := "", for_re
 	var ch := CoachLines.valid(character)
 	if ch == CoachLines.OFF:
 		return []
+	var sample_days := {"en": "Tuesday", "de": "Dienstag", "fr": "mardi", "it": "martedì", "es": "martes"}
+	var sample_records := {
+		"en": "5-min power record", "de": "5-Min-Leistungsrekord",
+		"fr": "record de puissance 5 min", "it": "record di potenza 5 min", "es": "récord de potencia 5 min",
+	}
+	var sample_secrets := {
+		"en": "Lake Monster", "de": "Seeungeheuer",
+		"fr": "Monstre du lac", "it": "Mostro del lago", "es": "Monstruo del lago",
+	}
 	var sample_ctx := {
-		day = "Dienstag" if lang == "de" else "Tuesday",
+		day = sample_days.get(lang, "Tuesday"),
 		route = "Lake loop",
 		power_w = 215.0,
 		avg_power_w = 205.0,
@@ -237,8 +246,8 @@ static func style_examples(character: String, lang: String, moment := "", for_re
 		climbed_m = 240.0,
 		new_records = 1,
 		rides_total = 14,
-		record_label = "5-Min-Leistungsrekord" if lang == "de" else "5-min power record",
-		secret_name = "Seeungeheuer" if lang == "de" else "Lake Monster",
+		record_label = sample_records.get(lang, "5-min power record"),
+		secret_name = sample_secrets.get(lang, "Lake Monster"),
 	}
 	var out: Array[String] = []
 	if for_review:
@@ -270,7 +279,8 @@ static func style_examples(character: String, lang: String, moment := "", for_re
 ## When `use_style_examples` is true, formatted lines from the built-in coach
 ## are included so the AI keeps that character's exact voice and humor.
 static func system_prompt(character: String, lang: String, for_review := false, moment := "", use_style_examples := false, extra_prompt := "") -> String:
-	var lang_name := "German" if lang == "de" else "English"
+	var lang_names := {"en": "English", "de": "German", "fr": "French", "it": "Italian", "es": "Castilian Spanish (Spain)"}
+	var lang_name: String = lang_names.get(lang, "English")
 	var persona := ""
 	match CoachLines.valid(character):
 		CoachLines.FRIENDLY:

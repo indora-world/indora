@@ -44,7 +44,7 @@ func _test_wording() -> void:
 	check("wording: the code asks for some", asked.size() > 10, str(asked.size()))
 	var missing: Array[String] = []
 	var old := TranslationServer.get_locale()
-	for locale: String in ["en", "de"]:
+	for locale: String in ["en", "de", "fr", "it", "es"]:
 		TranslationServer.set_locale(locale)
 		for key: String in asked:
 			var touch := key + "_TOUCH"
