@@ -3,138 +3,110 @@
 
 # Indora Contributor License Agreement (CLA)
 
-Thank you for your interest in contributing to **Indora** ("the Project"),
-maintained by **Florian Fürst** (`legal@indora.world`) ("the Beneficiary").
+Agreement between **Indora GbR** (a partnership under German civil law;
+partners: Florian Fürst and Brendan Le Foll), Hauptstraße 57b, 63927 Bürgstadt,
+Germany, email `legal@indora.world` ("the GbR"), and the person submitting a
+contribution ("You").
 
-This Contributor License Agreement ("Agreement") clarifies the intellectual
-property rights granted with any contribution you make to the Project. By
-accepting this Agreement—for example, by posting the CLA confirmation comment on
-a GitHub pull request—you agree to the following terms for each Contribution you
-submit.
+## § 1 Definitions and conclusion of the agreement
 
-## 1. Definitions
+(1) "Project" means the undertaking of the GbR in whose repository You accept
+this agreement. "Contribution" means any work or performance (such as source
+code, documentation, artwork, audio, 3D models, shaders or changes) that You
+submit to the Project by pull request, commit, patch, attachment or other
+electronic means.
 
-- **"You"** (or **"Your"**) means the copyright owner or legal entity authorized
-  by the copyright owner that is entering into this Agreement with the
-  Beneficiary.
-- **"Contribution"** means any original work of authorship—including source
-  code, documentation, artwork, audio, 3D models, shaders, or modifications and
-  additions to existing works—intentionally submitted by You to the Project via
-  pull request, commit, patch, issue attachment, or other electronic
-  communication.
+(2) By accepting, You grant the rights in all Contributions You have already
+submitted. For each later Contribution, You grant them on these terms by
+submitting it. You do not undertake to contribute anything in the future. The
+GbR accepts the grant; no separate declaration is needed.
 
-Each Contribution You submit is individually governed by this Agreement upon its
-submission. Contributions You submitted before You accepted this Agreement are
-governed by it from the moment You accept.
+## § 2 License to everyone
 
-## 2. Copyright Assignment and Exploitation Rights Grant
+You grant everyone, free of charge, a non-exclusive right of use (*einfaches
+Nutzungsrecht*) in Your Contribution under the open-source license of the
+Project (for Indora: AGPL-3.0-or-later). The rights of the GbR below exist
+alongside it.
 
-### 2.1 Assignment (Where Permitted by Law)
+## § 3 Rights of the GbR
 
-To the maximum extent permitted by applicable law, You hereby irrevocably assign
-and transfer to Florian Fürst all right, title, and interest (including
-copyright and related rights) in and to Your Contribution worldwide, for the
-full duration of such rights.
+(1) To the extent that the applicable law permits a transfer of copyright, You
+transfer to the GbR all rights in Your Contribution.
 
-### 2.2 Exclusive Exploitation Rights (German Law / Civil-Law Fallback)
+(2) Otherwise, in particular under German law (§ 29(1) UrhG, the German
+Copyright Act), You grant the GbR the exclusive (*ausschließliches*),
+worldwide, perpetual, royalty-free, transferable and sublicensable right of use
+(*Nutzungsrecht*) in Your Contribution for all known types of use. It includes
+in particular:
 
-To the extent that a transfer or assignment of copyright is not permitted under
-applicable law (in particular under § 29 Abs. 1 of the German Copyright Act,
-*Urheberrechtsgesetz* – UrhG), You hereby irrevocably grant to Florian Fürst an
-**exclusive (*ausschließliches*), worldwide, perpetual, irrevocable,
-royalty-free, transferable, and sublicensable exploitation right
-(*Nutzungsrecht*, § 31 UrhG)** in Your Contribution for all known and, to the
-extent permitted by law, unknown types of use.
+- reproducing, storing and running it in source and object form,
+- distributing, selling and making it available to the public, including over
+  networks and distribution platforms,
+- performing and broadcasting it and using it for advertising and merchandise,
+- editing, translating and porting it and combining it with other works,
+- licensing it to third parties under open or proprietary licenses.
 
-This grant includes, without limitation, the right to:
+(3) You consent to the transfer of these rights to legal successors of the GbR,
+including a partner who takes over its assets (§§ 34, 35 UrhG).
 
-- reproduce, store, load, display, run, transmit, and distribute Your
-  Contribution in source or binary form;
-- publicly perform, publicly display, and make Your Contribution publicly
-  available (including over networks);
-- edit, translate, adapt, refactor, combine, and create derivative works of Your
-  Contribution;
-- **sublicense and relicense** Your Contribution under any open-source license
-  (including AGPL-3.0-or-later) or proprietary/commercial license chosen by
-  Florian Fürst, and to transfer these rights in whole or in part to third
-  parties.
+## § 4 Commitment of the GbR and license back
 
-### 2.3 Grant-Back License to You
+(1) If the GbR publishes Your Contribution, it also makes it available under
+the open-source license of the Project.
 
-In return, Florian Fürst hereby grants back to You a non-exclusive, worldwide,
-perpetual, irrevocable, royalty-free, sublicensable license to use, reproduce,
-modify, distribute, and otherwise exploit Your own Contribution without
-restriction, provided that this license-back does not limit or impair the rights
-granted to Florian Fürst under Sections 2.1 and 2.2.
+(2) You receive a non-exclusive, worldwide, royalty-free, perpetual and
+sublicensable right of use in Your Contribution, which does not limit the
+rights of the GbR.
 
-### 2.4 Moral Rights (*Urheberpersönlichkeitsrechte*)
+## § 5 Credit and moral rights
 
-To the maximum extent permitted by applicable law, You agree not to assert
-moral rights (including the right to object to modifications or adaptations)
-against Florian Fürst, his licensees, or downstream users in connection with the
-exercise of the rights granted under this Agreement. Inalienable statutory
-rights under applicable law remain unaffected.
+You agree to edits and changes to Your Contribution. The GbR credits You
+appropriately, for example in the version history or in a list of contributors;
+to the extent the law permits, You waive any further credit. Inalienable rights
+remain unaffected.
 
-## 3. Patent License
+## § 6 Patents
 
-Subject to the terms of this Agreement, You hereby grant to Florian Fürst and to
-recipients of software distributed by Florian Fürst a perpetual, worldwide,
-non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this
-section) patent license to make, have made, use, offer to sell, sell, import,
-and otherwise transfer Your Contribution, where such license applies only to
-those patent claims licensable by You that are necessarily infringed by Your
-Contribution alone or by combination of Your Contribution with the Project to
-which such Contribution was submitted.
+You grant the GbR and all recipients of the software a worldwide, royalty-free,
+non-exclusive and irrevocable license under the patent claims that You can
+license and that Your Contribution, alone or together with the Project,
+necessarily infringes. Whoever files a patent infringement action over Your
+Contribution or the Project loses this license when the action is filed.
 
-If any entity institutes patent litigation against You or any other entity
-(including a cross-claim or counterclaim in a lawsuit) alleging that Your
-Contribution, or the Project to which You have contributed, constitutes direct
-or contributory patent infringement, then any patent licenses granted to that
-entity under this Agreement for that Contribution or Project shall terminate as
-of the date such litigation is filed.
+## § 7 Your representations
 
-## 4. Representations and Warranties
+1. You are entitled to grant these rights. If an employer, client or third
+   party has rights in the Contribution, You have their release.
+2. The Contribution is Your own creation. You mark third-party material with
+   its source and license; the terms of that license apply to it.
+3. You state in the pull request which parts were generated with AI tools.
+4. You are of legal age, or Your legal guardians have consented in writing.
 
-By submitting a Contribution, You represent that:
+You are not obliged to provide support or any warranty. You are liable only for
+intent and gross negligence.
 
-1. **Authority:** You are legally entitled to grant the rights set out in this
-   Agreement. If Your employer(s) or a third party have rights to intellectual
-   property You create, You have received permission to submit the Contribution
-   on their behalf, or they have waived such rights for Your Contribution.
-2. **Originality and Third-Party Material:** Each Contribution is Your original
-   creation. If Your Contribution includes or is based on third-party work, You
-   have clearly identified the source and its license (for example, in
-   `assets-src/manifest.json` and `THIRD_PARTY_NOTICES.md`) and have the legal
-   right to submit it under the Project's terms.
-3. **No Obligation of Support / As-Is:** You are not expected to provide support
-   for Your Contributions. Unless required by applicable law or agreed to in
-   writing, You provide Your Contributions on an **"AS IS"** basis, without
-   warranties or conditions of any kind, either express or implied.
+## § 8 Data protection
 
-## 5. Public Record
+The GbR stores Your GitHub name, user ID, the number of the pull request and
+the time of Your acceptance in the `cla-signatures` branch of the repository,
+to prove the grant of rights (Art. 6(1)(b) and (f) GDPR). The data is kept for
+as long as this proof is needed. GitHub, Inc. (USA) also processes it. You have
+the rights under Art. 15–21 GDPR and may complain to a data protection
+authority.
 
-You understand and agree that this Project and Your Contributions are public,
-and that a record of Your Contribution and Your acceptance of this Agreement
-(including Your GitHub username, user ID, pull request reference, and timestamp)
-is maintained indefinitely in the repository's `cla-signatures` branch.
+## § 9 Final provisions
 
-## 6. Governing Law and Severability
+(1) German law applies; mandatory protective provisions of Your country of
+residence remain unaffected.
 
-This Agreement is governed by the laws of the Federal Republic of Germany,
-excluding its conflict-of-law provisions. If any provision of this Agreement is
-held to be invalid or unenforceable, the remaining provisions shall remain in
-full force and effect, and the invalid provision shall be deemed replaced by a
-valid provision that most closely reflects the original economic and legal
-intent.
+(2) If a provision is invalid, the others remain effective.
 
-## How to Sign
+(3) A new version of this agreement applies only once You have accepted it.
 
-When you open a pull request on GitHub, the automated **CLA Assistant** check
-will prompt you if you have not yet signed. Reply to the pull request with:
+## How to accept
+
+Comment on your pull request with:
 
 ```text
-I have read the CLA Document and I hereby sign the CLA
+I have read the Indora GbR CLA and I agree to it.
 ```
-
-Your signature is recorded once in the `cla-signatures` branch and applies to
-your earlier, current and future contributions.

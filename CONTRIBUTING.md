@@ -13,14 +13,14 @@ Before any pull request can be merged, every commit author must accept the
 [Contributor License Agreement](CLA.md). Under the CLA, contributors assign
 copyright (or, where assignment is not permitted—such as under German law,
 § 29 UrhG—grant exclusive exploitation rights with a grant-back license) to
-Florian Fürst.
+the Indora GbR.
 
 When you open a pull request, the automated **CLA Assistant** workflow checks
 all commit authors. If you have not signed yet, it will prompt you to reply on
 the pull request with:
 
 ```text
-I have read the CLA Document and I hereby sign the CLA
+I have read the Indora GbR CLA and I agree to it.
 ```
 
 Signatures are recorded once in the repository's `cla-signatures` branch.
