@@ -25,6 +25,8 @@ GitHub release. Nothing is public until someone publishes that draft.
 4. Play it. Install on a real machine and ride a few minutes with a real
    trainer; the automated tests only use the simulator and draw nothing.
 5. Edit the draft's notes and publish it.
+6. Bring the download section of [indora.world](https://indora.world/#download) up to
+   date: the buttons in the README lead there.
 
 To try the workflow without a release, start it by hand
 (`gh workflow run release.yml -f version=0.1.0-dev`). The packages are then at the

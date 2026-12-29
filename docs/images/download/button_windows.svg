@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Indora GbR and the Indora contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="252" height="60" viewBox="0 0 252 60" role="img" aria-label="Download for Windows">
+<rect width="252" height="60" rx="8" fill="#b9430f"/>
+<g fill="#fff">
+<path transform="translate(18 15) scale(1.25)" d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/>
+<text x="64" y="27" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="600">Download for Windows</text>
+<text x="64" y="46" font-family="-apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill-opacity="0.9">Windows 10 and 11</text>
+</g>
+</svg>
