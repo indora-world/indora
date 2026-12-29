@@ -318,6 +318,81 @@ func _test_settings_tab_present() -> void:
 	var phone := SettingsScreen.shown_tabs(true).map(func(i: int) -> String: return SettingsScreen.TABS[i][0])
 	_check.call("settings UI: Coach tab shown on PC and phone", pc.has("SET_TAB_COACH") and phone.has("SET_TAB_COACH"))
 
+	var prev_ai := Settings.coach_ai_enabled
+	var prev_char := Settings.coach_character
+	Settings.coach_character = CoachLines.OFF
+	Settings.coach_ai_enabled = false
+	var stub := _StubGame.new()
+	var scr := SettingsScreen.new()
+	scr.game = stub
+	scr.start_tab = 1
+	_tree.root.add_child(scr)
+	var ai_toggle := _find_toggle_by_label(scr, scr.tr("SET_COACH_AI_ENABLE"))
+	var url_edit := _find_line_edit_by_placeholder(scr, "http://localhost:11434/v1")
+	var priv_lbl := _find_label_by_text(scr, scr.tr("SET_COACH_PRIVACY_CAP"))
+	_check.call("settings UI: AI settings and privacy card hidden when AI coach is off",
+		ai_toggle != null and url_edit != null and priv_lbl != null
+		and ai_toggle.is_visible_in_tree() and not url_edit.is_visible_in_tree() and not priv_lbl.is_visible_in_tree())
+	if ai_toggle != null:
+		ai_toggle.button_pressed = true
+	_check.call("settings UI: AI settings and privacy card shown when AI coach is enabled",
+		url_edit != null and priv_lbl != null and url_edit.is_visible_in_tree() and priv_lbl.is_visible_in_tree())
+	if ai_toggle != null:
+		ai_toggle.button_pressed = false
+	_check.call("settings UI: AI settings and privacy card hide again when turned off",
+		url_edit != null and priv_lbl != null and not url_edit.is_visible_in_tree() and not priv_lbl.is_visible_in_tree())
+	scr.queue_free()
+	stub.free()
+	Settings.coach_ai_enabled = prev_ai
+	Settings.coach_character = prev_char
+
+
+static func _find_toggle_by_label(root: Node, text: String) -> CheckButton:
+	if root is HBoxContainer:
+		var has_lbl := false
+		var tog: CheckButton = null
+		for c: Node in root.get_children():
+			if c is CheckButton:
+				tog = c
+			elif _find_label_by_text(c, text) != null:
+				has_lbl = true
+		if has_lbl and tog != null:
+			return tog
+	for c: Node in root.get_children():
+		var found := _find_toggle_by_label(c, text)
+		if found != null:
+			return found
+	return null
+
+
+static func _find_line_edit_by_placeholder(root: Node, ph: String) -> LineEdit:
+	if root is LineEdit and (root as LineEdit).placeholder_text == ph:
+		return root as LineEdit
+	for c: Node in root.get_children():
+		var found := _find_line_edit_by_placeholder(c, ph)
+		if found != null:
+			return found
+	return null
+
+
+static func _find_label_by_text(root: Node, text: String) -> Label:
+	if root is Label and (root as Label).text == text:
+		return root as Label
+	for c: Node in root.get_children():
+		var found := _find_label_by_text(c, text)
+		if found != null:
+			return found
+	return null
+
+
+class _StubGame extends Node:
+	var coach_ai: CoachAi
+	var coach: RideCoach
+	var history: Object
+
+	func is_riding() -> bool:
+		return false
+
 
 func _test_fake_ai_server() -> void:
 	# Spin up a local in-process mock HTTP AI server (never calls any real AI service).

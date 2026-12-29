@@ -888,11 +888,14 @@ func _coach() -> void:
 	show_sample.call()
 
 	# Optional AI server connection (local or cloud OpenAI-compatible API).
+	var set_ai_visible: Array[Callable] = [Callable()]
 	var ai_tog := Ui.toggle_row(tr("SET_COACH_AI_ENABLE"), Settings.coach_ai_enabled, func(on: bool) -> void:
 		Settings.coach_ai_enabled = on
 		Settings.save_settings()
 		if coach != null:
-			coach.sync_from_settings(), tr("SET_COACH_AI_HINT"))
+			coach.sync_from_settings()
+		if set_ai_visible[0].is_valid():
+			set_ai_visible[0].call(on), tr("SET_COACH_AI_HINT"))
 
 	var url_row := HBoxContainer.new()
 	url_row.add_theme_constant_override("separation", 12)
@@ -982,7 +985,16 @@ func _coach() -> void:
 	var ai_reply := Ui.wrapped("", 15, Ui.SOFT)
 	ai_reply.visible = false
 
-	_group(tr("SET_COACH_AI_CAP"), [ai_tog, url_row, model_row, key_row, max_req_row, no_cap_tog, match_style_tog, prompt_box, act_row, ai_status, ai_reply], tr("SET_COACH_AI_ABOUT"))
+	var ai_details := Ui.vbox(12)
+	ai_details.add_child(Ui.hsep(0.06))
+	var detail_rows: Array[Control] = [url_row, model_row, key_row, max_req_row, no_cap_tog, match_style_tog, prompt_box, act_row, ai_status, ai_reply]
+	for i in detail_rows.size():
+		if i > 0 and detail_rows[i] != ai_reply:
+			ai_details.add_child(Ui.hsep(0.06))
+		ai_details.add_child(detail_rows[i])
+
+	_group(tr("SET_COACH_AI_CAP"), [ai_tog], tr("SET_COACH_AI_ABOUT"))
+	ai_tog.get_parent().add_child(ai_details)
 
 	var refresh_ai := func() -> void:
 		if not is_instance_valid(ai_status):
@@ -1081,6 +1093,13 @@ func _coach() -> void:
 		Ui.wrapped(tr("SET_COACH_KEY_LOCAL_NOTE"), 14, Ui.MUTED),
 	]
 	_group(tr("SET_COACH_PRIVACY_CAP"), priv_rows, tr("SET_COACH_PRIVACY_ABOUT"))
+	var priv_card := _body.get_child(-1) as Control
+	var priv_gap := _body.get_child(-2) as Control
+	set_ai_visible[0] = func(on: bool) -> void:
+		ai_details.visible = on
+		priv_card.visible = on
+		priv_gap.visible = on
+	set_ai_visible[0].call(Settings.coach_ai_enabled)
 
 
 func _pct(v: float) -> String:
