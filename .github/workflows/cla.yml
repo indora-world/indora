@@ -1,45 +1,58 @@
 # Copyright (c) 2026 Indora GbR and the Indora contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Contributor License Agreement (CLA.md). `check` looks up whether every author of
+# a pull request has accepted it; it can only read. `sign` runs for a comment with
+# the sentence of the agreement, records it on the branch cla-signatures and
+# repeats the check. It may write, so it only ever runs the code of main and
+# treats the comment as data.
+#
+# Do not use pull_request_target here: GitHub blocks it on public repositories,
+# because it gives the pull requests of strangers a token that may write.
 name: CLA Assistant
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
   issue_comment:
     types: [created]
-  pull_request_target:
-    types: [opened, closed, synchronize, reopened]
 
-permissions:
-  actions: write
-  contents: write
-  pull-requests: write
-  statuses: write
-
-concurrency:
-  group: cla-${{ github.event.issue.number || github.event.pull_request.number }}
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  CLAAssistant:
+  check:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
-      - name: CLA Assistant
-        if: >-
-          github.event_name == 'pull_request_target' ||
-          (github.event_name == 'issue_comment' &&
-           github.event.issue.pull_request &&
-           (contains(github.event.comment.body, 'I have read the Indora GbR CLA and I agree to it.') ||
-            contains(github.event.comment.body, 'recheck')))
-        uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          path-to-signatures: 'signatures/gbr-v1.json'
-          path-to-document: 'https://github.com/indora-world/indora/blob/main/CLA.md'
-          branch: 'cla-signatures'
-          custom-pr-sign-comment: 'I have read the Indora GbR CLA and I agree to it.'
-          allowlist: 'flfue,arfoll,dependabot[bot],github-actions[bot]'
-          lock-pullrequest-aftermerge: 'true'
-          create-file-commit-message: 'chore(cla): initialize CLA signatures file'
-          signed-commit-message: 'chore(cla): record signature for $contributorName'
+          sparse-checkout: tools/cla.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -I tools/cla.py check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  sign:
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      contains(github.event.comment.body, 'I have read the Indora GbR CLA and I agree to it.')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: tools/cla.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -I tools/cla.py sign
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
