@@ -79,8 +79,8 @@ func _run() -> void:
 		r.body_build() == Vector4.ZERO
 		and (r._rider_mats[0].get_shader_parameter("body_build") as Vector4) == Vector4.ZERO)
 
-	# 6. Translations for the physique toggle exist in English and German.
-	for loc: String in ["en", "de"]:
+	# 6. Translations for the physique toggle exist in every supported language.
+	for loc: String in ["en", "de", "fr", "it", "es"]:
 		TranslationServer.set_locale(loc)
 		for key: String in ["SET_RIDER_PHYSIQUE", "SET_RIDER_PHYSIQUE_HINT"]:
 			var txt := TranslationServer.translate(key)

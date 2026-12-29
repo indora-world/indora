@@ -142,8 +142,8 @@ func _run() -> void:
 		str(ri.name) == "Alex" and absf(float(ri.gap) - 3.0) < 0.2 and float(ri.factor) < 0.85,
 		"info=%s" % str(ri))
 
-	# 6. Translations exist in both English and German.
-	for loc: String in ["en", "de"]:
+	# 6. Translations exist in every supported language.
+	for loc: String in ["en", "de", "fr", "it", "es"]:
 		TranslationServer.set_locale(loc)
 		for key: String in ["HUD_SLIPSTREAM", "HUD_DRAFT_BOOST", "HUD_DRAFT_RIDER", "HUD_DRAFT_CAR", "HUD_DRAFT_SUV", "HUD_DRAFT_MOTO"]:
 			var txt := TranslationServer.translate(key)

@@ -4,8 +4,8 @@
 class_name CoachLines
 extends RefCounted
 ## Written lines and offline post-ride reviews for all four coach/commentator
-## characters, authored separately in English and German so both sound natural
-## and funny. Works without any AI connection.
+## characters, authored separately in English, German, French, Italian, and
+## Spanish so each sounds natural and funny. Works without any AI connection.
 ##
 ## Characters:
 ##   off         - quiet (default)
@@ -35,10 +35,37 @@ const META := {
 	COMMENTATOR: {name_key = "COACH_CHAR_COMMENTATOR", desc_key = "COACH_DESC_COMMENTATOR", badge_key = "COACH_BADGE_COMMENTATOR", icon = "trophy", color = Color(1.0, 0.84, 0.32)},
 }
 
+const SUPPORTED_LANGS: Array[String] = ["en", "de", "fr", "it", "es"]
+
 const WEEKDAYS_EN := ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 const WEEKDAYS_DE := ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"]
+const WEEKDAYS_FR := ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+const WEEKDAYS_IT := ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"]
+const WEEKDAYS_ES := ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]
+const WEEKDAYS := {
+	"en": WEEKDAYS_EN,
+	"de": WEEKDAYS_DE,
+	"fr": WEEKDAYS_FR,
+	"it": WEEKDAYS_IT,
+	"es": WEEKDAYS_ES,
+}
 
-## Separately authored English and German lines.
+const DEFAULT_RECORD_LABELS := {
+	"en": "personal best",
+	"de": "Bestleistung",
+	"fr": "record personnel",
+	"it": "record personale",
+	"es": "récord personal",
+}
+const DEFAULT_SECRET_NAMES := {
+	"en": "something special",
+	"de": "etwas Besonderes",
+	"fr": "quelque chose de spécial",
+	"it": "qualcosa di speciale",
+	"es": "algo especial",
+}
+
+## Separately authored lines per language.
 ## Placeholders: {day}, {route}, {watts}, {target}, {grade}, {record}, {rides}, {secret}
 const BANK := {
 	COMMENTATOR: {
@@ -214,6 +241,264 @@ const BANK := {
 				"Schönes Licht auf {route}, {watts} W auf der Anzeige und die Etappe voll im Griff.",
 			],
 		},
+		"fr": {
+			"start": [
+				"Et c'est parti en ce {day} électrique ! Des millions de fans imaginaires sont rivés à {route} !",
+				"Le drapeau s'abaisse sur {route} ! Sortie numéro {rides}, et la tension est déjà palpable !",
+				"Mesdames et messieurs, bienvenue à la grande finale de ce {day} sur {route} !",
+				"Un coureur, un home-trainer, zéro excuse : le mondial des watts du salon est lancé !",
+				"Les pédales tournent, le volant chante, et {route} se prépare pour un grand classique.",
+				"Dossard numéro un en piste ! Avec {rides} sorties dans les jambes, on sent le grand jour !",
+				"Oubliez l'entraînement tranquille : les hélicoptères survolent déjà {route} !",
+				"C'est un {day} à écrire la légende sur {route}. Attachez vos ceintures !",
+			],
+			"climb": [
+				"La route se cabre à {grade}% ! C'est ici que les champions se détachent des touristes !",
+				"Pente à {grade}% — {watts} W sur les pédales et le public au bord de la route exulte !",
+				"Un mur à {grade}% se dresse devant nous ! La gravité vient de déposer réclamation !",
+				"À l'assaut du col ! {watts} W dans du {grade}% — du pur théâtre de montagne !",
+				"Le pourcentage mord à {grade}% ! La voiture des commissaires peine à suivre le rythme !",
+				"Cap vers les sommets ! Chacun de ces {watts} W résonne contre les falaises !",
+				"Regardez cette rampe à {grade}% ! On entend presque déjà les cloches des supporters !",
+				"Voici la montée décisive ! À {grade}%, fini la tactique, place au pur panache !",
+			],
+			"interval": [
+				"Attaque franche ! Objectif {target} W — le peloton virtuel explose en mille morceaux !",
+				"Grosse accélération au programme ! {watts} W pour {target} W visés — du grand art !",
+				"Nouveau bloc d'effort ! Le directeur sportif applaudit depuis la voiture suiveuse !",
+				"Plein gaz sur la feuille de route ! {watts} W pile sur la cible de {target} W !",
+				"Le chrono de l'échappée tourne et les jambes répondent à chaque appel !",
+				"Changement de rythme brutal ! Personne dans le groupe n'a vu venir cet intervalle !",
+				"Calé au millimètre sur {target} W — une régularité de champion du contre-la-montre !",
+			],
+			"record": [
+				"ARRÊTEZ LES CHRONOS ! Nouveau record personnel à {watts} W ! On réécrit l'histoire !",
+				"SCÈNES INCROYABLES ! Ce {record} vient de voler en éclats sous nos yeux !",
+				"Quel exploit ! {watts} W et un nouveau {record} — la cabine des commentateurs s'enflamme !",
+				"On reparlera de ce {day} pendant des années ! Un tout nouveau {record} au palmarès !",
+				"Un coup de tonnerre ! Nouveau {record} à {watts} W — des frissons garantis !",
+				"Le livre des records brûle ! {watts} W et un superbe {record} pour la postérité !",
+				"Debout pour applaudir ! Ce {record} est sans conteste le moment fort de la saison !",
+				"Sensationnel ! Toutes les sorties précédentes s'inclinent devant ce {record} !",
+			],
+			"overtaking": [
+				"Décalage dans le vent et dépassement royal ! Net et sans bavure !",
+				"Attaque décisive par l'extérieur ! Encore un rival scotché sur place !",
+				"Un clin d'œil et c'est passé ! Zéro hésitation, dix sur dix pour le style !",
+				"Ça file à gauche comme un TGV ! Le peloton n'avait aucune réponse !",
+				"Placement implacable sur {route} — le sang-froid d'un multiple vainqueur !",
+				"Et le dépassement est bouclé ! On a presque entendu l'autre dire « combien de watts ?! »",
+				"Belle accélération dans le trafic — les spectateurs agitent leurs casquettes !",
+				"Passé avec de la marge ! Voilà comment on domine l'asphalte un {day} !",
+			],
+			"drinking": [
+				"Moment tactique clé : prise du bidon ! Les grands tours se gagnent au ravitaillement !",
+				"Une main lâchée, gorgée fluide — le directeur sportif approuve d'un hochement de tête !",
+				"Maîtrise totale en zone de ravitaillement, sans perdre une once d'élégance !",
+				"Quelle technique au bidon ! Dix sur dix de la part de la tribune de presse !",
+				"Pause hydratation tout en calme — même les champions ont besoin d'eau !",
+				"Le bidon monte, la foule retient son souffle, et il retrouve son porte-bidon ! Parfait !",
+				"Réflexe de vieux briscard : boire avant que les jambes ne réclament. Chapeau !",
+			],
+			"secret": [
+				"Attendez — zoom hélicoptère ! Vous venez de repérer {secret} au bord de la route ?!",
+				"Flash spécial de la moto-caméra : {secret} vient d'être découvert sur {route} !",
+				"Oubliez les écarts un instant — {secret} vole la vedette à toute la retransmission !",
+				"On ne peut pas inventer ça ! L'œil assez vif pour dénicher {secret} en pleine étape !",
+				"Stoppez tout ! Nos observateurs confirment en direct : c'est bien {secret} !",
+				"Seul un vrai explorateur de {route} trouve {secret} sans cesser de pédaler !",
+			],
+			"easing_off": [
+				"Respiration tactique ! On se redresse pour relâcher les jambes — gestion intelligente.",
+				"Le rythme s'apaise un instant. Même les grandes étapes ont leur vallée tranquille.",
+				"On lève un peu le pied pour mouliner et garder une cartouche pour la suite.",
+				"Petite pause sur {route}. Pas d'urgence — la route ne va pas s'envoler.",
+				"Un cran en dessous. Parfois, le geste le plus malin est d'écouter ses jambes.",
+				"Récupération calme après l'orage. Le public salue un coureur qui gère son effort.",
+				"Une pause bien méritée dans le feu d'artifice. Respirez et profitez du décor !",
+			],
+			"steady": [
+				"Regardez ce rythme sur {route} — {watts} W, régulier comme un métronome en ce {day}.",
+				"La sortie numéro {rides} déroule avec classe ! Pas un seul coup de pédale gaspillé.",
+				"La caméra s'attarde sur cette allure posée à {watts} W — de la poésie en mouvement.",
+				"Un kilomètre de plus avalé sur {route}. Les commentateurs manquent de superlatifs !",
+				"Calmement mais sûrement, ça dévore le bitume à {watts} W. Du travail de patron.",
+				"S'il y avait un maillot pour rouler un {day} sans faiblir, il serait déjà sur vos épaules !",
+				"Belle lumière sur {route}, {watts} W au compteur et maîtrise totale de l'étape.",
+			],
+		},
+		"it": {
+			"start": [
+				"Che {day} elettrizzante — si parte! Milioni di tifosi incollati a {route}!",
+				"Bandiera abbassata su {route}! Uscita numero {rides} al via, e l'atmosfera è già rovente!",
+				"Signore e signori, benvenuti alla grande finale di {day} su {route}!",
+				"Un ciclista, un rullo, zero scuse: il mondiale dei watt da salotto è ufficialmente iniziato!",
+				"I pedali girano, il volano canta e {route} si prepara a una classica indimenticabile.",
+				"Pettorale numero uno in pista! Con {rides} uscite nelle gambe si sente odore di impresa!",
+				"Dimenticate l'allenamento tranquillo: gli elicotteri sorvolano già {route}!",
+				"È di {day} che nascono le leggende su {route}. Allacciate le cinture!",
+			],
+			"climb": [
+				"La strada s'impenna al {grade}%! Qui si distinguono i campioni dai turisti!",
+				"Si sale al {grade}% — {watts} W sui pedali e il pubblico lungo le transenne impazzisce!",
+				"Un muro al {grade}% davanti a noi! La gravità ha appena presentato reclamo!",
+				"Attacco alla salita! {watts} W contro un {grade}% — puro teatro d'alta montagna!",
+				"La pendenza morde al {grade}%! L'ammiraglia fatica a tenere questa cadenza!",
+				"Verso le vette! Ogni singolo watt di quei {watts} W rimbomba sulle pareti rocciose!",
+				"Guardate che rampa al {grade}%! Si sentono quasi i campanacci dei tifosi!",
+				"Ecco la salita decisiva! Al {grade}% sparisce la tattica e resta solo la grinta!",
+			],
+			"interval": [
+				"Scatto secco! Obiettivo {target} W — il gruppo virtuale si sbriciola alle spalle!",
+				"Fiammata da manuale! {watts} W su un target di {target} W — furia da cronoman!",
+				"Nuovo blocco di lavoro! Il direttore sportivo applaude dal finestrino dell'ammiraglia!",
+				"A tutta secondo tabella! {watts} W precisi sull'obiettivo di {target} W!",
+				"Il cronometro della fuga corre e le gambe rispondono a ogni singola chiamata!",
+				"Cambio di ritmo improvviso! Nessuno nel gruppo si aspettava questo intervallo!",
+				"Incollato a {target} W — una regolarità da vero fuoriclasse delle prove contro il tempo!",
+			],
+			"record": [
+				"FERMATE I CRONOMETRI! Nuovo record personale a {watts} W! Riscrivete i libri di storia!",
+				"SCENE INCREDIBILI! Quel {record} è appena andato in mille pezzi!",
+				"Clamoroso! {watts} W e un nuovo {record} — in cabina di commento volano le cuffie!",
+				"Oggi è {day}, e se ne parlerà per anni! Un nuovo {record} negli annali!",
+				"Un fulmine a ciel sereno! Nuovo {record} a {watts} W — brividi veri!",
+				"L'albo d'oro è in fiamme! {watts} W e un fiammante {record} da incorniciare!",
+				"Tutti in piedi ad applaudire! Questo {record} è la perla assoluta della stagione!",
+				"Spettacolare! Tutte le uscite precedenti si inchinano a questo mostruoso {record}!",
+			],
+			"overtaking": [
+				"Fuori scia nel vento e sorpasso pulito! Più liscio dell'asfalto appena steso!",
+				"Attenzione, mossa decisa all'esterno! Un altro rivale lasciato a guardare la ruota!",
+				"Un battito di ciglia ed è fatta! Sorpasso netto, zero esitazioni, massimo stile!",
+				"Passaggio a sinistra come un treno espresso! Il gruppo non ha avuto scampo!",
+				"Posizionamento impeccabile su {route} — la freddezza di un pluricampione!",
+				"Sorpasso completato! Sembrava di sentirli mormorare «ma quanti watt erano?!»",
+				"Progressione decisa nel traffico — i tifosi a bordo strada sventolano i cappellini!",
+				"Superati con ampio margine! Così si comanda l'asfalto di {day}!",
+			],
+			"drinking": [
+				"Momento tattico chiave: mano alla borraccia! I grandi giri si vincono idratandosi!",
+				"Una mano dal manubrio e sorso perfetto — il direttore sportivo approva solennemente!",
+				"Maestro del rifornimento! Un sorso in corsa senza perdere un briciolo di eleganza!",
+				"Che tecnica con la borraccia! Dieci e lode dalla tribuna stampa!",
+				"Pausa idratazione con calma olimpica — anche i campioni hanno bisogno d'acqua!",
+				"Su la borraccia, fiato sospeso, e rientra precisa nel portaborraccia! Impeccabile!",
+				"Mossa da veterano: bere prima che le gambe lo chiedano. Applausi!",
+			],
+			"secret": [
+				"Fermi tutti — zoom dall'elicottero! Avete appena avvistato {secret} a bordo strada?!",
+				"Notizia flash dalla moto-ripresa: scoperto {secret} lungo {route}!",
+				"Dimenticate i distacchi per un secondo — {secret} ha rubato tutta la scena!",
+				"Roba da non credere! Occhio così acuto da scovare {secret} in piena tappa!",
+				"Alt! I nostri inviati confermano in diretta: c'è davvero {secret}!",
+				"Solo un vero esploratore di {route} trova {secret} senza smettere di pedalare!",
+			],
+			"easing_off": [
+				"Respiro tattico! Ci si alza sul busto per sciogliere le gambe — gestione da manuale.",
+				"Ritmo più morbido per un attimo. Anche le grandi tappe hanno una valle tranquilla.",
+				"Si alleggerisce la pedalata per rifiatare e tenere una cartuccia per il finale.",
+				"Un momento di respiro su {route}. Nessuna fretta — la strada non scappa.",
+				"Un rapporto più agile. A volte la scelta più saggia in corsa è ascoltare le gambe.",
+				"Recupero sereno dopo la tempesta. Il pubblico rispetta chi sa dosare le forze.",
+				"Pausa meritata tra i fuochi d'artificio. Respira bene e goditi il panorama!",
+			],
+			"steady": [
+				"Guarda che ritmo su {route} — {watts} W, regolare come un orologio.",
+				"L'uscita numero {rides} fila via alla grande! Non una sola pedalata sprecata.",
+				"La regia indugia su questa azione fluida a {watts} W — pura poesia in movimento.",
+				"Un altro chilometro messo in cascina su {route}. I cronisti finiscono gli aggettivi!",
+				"Silenziosamente, si divora l'asfalto a {watts} W. Così si costruiscono le grandi tappe.",
+				"Se ci fosse una maglia per presentarsi di {day} e fare il proprio dovere, sarebbe già tua!",
+				"Bella luce su {route}, {watts} W sul display e pieno controllo della tappa.",
+			],
+		},
+		"es": {
+			"start": [
+				"¡Y arrancamos en este {day} electrizante! ¡Millones de fans imaginarios pegados a {route}!",
+				"¡Cae la bandera en {route}! ¡Salida número {rides} en marcha y el ambiente ya ruge!",
+				"¡Damas y caballeros, bienvenidos a la gran final de este {day} en {route}!",
+				"Un ciclista, un rodillo, cero excusas: ¡empieza el mundial de vatios de salón!",
+				"Giran los pedales, canta el volante y {route} se prepara para una clásica inolvidable.",
+				"¡Dorsal número uno en rampa! ¡Con {rides} salidas en las piernas se huele la épica!",
+				"Olvidad el rodaje tranquilo: ¡los helicópteros ya sobrevuelan {route}!",
+				"En un {day} así se forjan leyendas sobre {route}. ¡Abrochaos los cinturones!",
+			],
+			"climb": [
+				"¡La carretera se empina al {grade}%! ¡Aquí se separan los aspirantes de los turistas!",
+				"Subimos al {grade}% — ¡{watts} W en los pedales y el público en las vallas enloquece!",
+				"¡Muro del {grade}% por delante! ¡La gravedad acaba de presentar una protesta formal!",
+				"¡Al ataque en el puerto! {watts} W contra un {grade}% — ¡puro teatro de montaña!",
+				"¡La rampa muerde al {grade}%! ¡El coche de los comisarios apenas sigue esta cadencia!",
+				"¡Rumbo a las cumbres! ¡Cada uno de esos {watts} W retumba en los acantilados!",
+				"¡Mirad esa rampa del {grade}%! ¡Casi se oyen ya los cencerros de la afición!",
+				"¡Llega el puerto decisivo! ¡Al {grade}% sobra la táctica y manda el puro coraje!",
+			],
+			"interval": [
+				"¡Lanza el ataque! Objetivo {target} W — ¡el pelotón virtual salta por los aires!",
+				"¡Cambio de ritmo brutal! {watts} W sobre un objetivo de {target} W — ¡de manual!",
+				"¡Nuevo bloque de esfuerzo! ¡El director se asoma por la ventanilla aplaudiendo!",
+				"¡Gas a fondo según el guion! ¡{watts} W clavados en la marca de {target} W!",
+				"¡El reloj de la escapada corre y las piernas responden a cada llamada!",
+				"¡Acelerón inesperado! ¡Nadie en el grupo ha visto venir este intervalo!",
+				"Clavado en la línea de {target} W — ¡precisión de campeón de contrarreloj!",
+			],
+			"record": [
+				"¡PARAD LOS CRONOS! ¡Nuevo récord personal a {watts} W! ¡Reescribid los libros de historia!",
+				"¡ESCENAS HISTÓRICAS! ¡Ese {record} acaba de saltar en mil pedazos!",
+				"¡Increíble! {watts} W y nuevo {record} — ¡en la cabina han volado los auriculares!",
+				"¡De este {day} se hablará durante décadas! ¡Nuevo {record} grabado en la clasificación!",
+				"¡Un rayo caído del cielo! Nuevo {record} con {watts} W — ¡piel de gallina!",
+				"¡El libro de récords arde! ¡{watts} W y un flamante {record} para el salón de la fama!",
+				"¡Todos en pie para aplaudir! ¡Ese {record} es la actuación de la temporada!",
+				"¡Sensacional! ¡Todas las salidas anteriores se rinden ante este monstruoso {record}!",
+			],
+			"overtaking": [
+				"¡Sale al viento y adelanta con clase! ¡Más suave que asfalto recién estrenado!",
+				"¡Ojo, ataque decidido por fuera! ¡Otro rival mirando la rueda trasera!",
+				"¡Parpadeas y te lo pierdes! ¡Adelantamiento limpio, cero dudas, diez en estilo!",
+				"¡Pasando por la izquierda como un expreso! ¡El grupo no ha tenido respuesta!",
+				"Colocación impecable en {route} — ¡el temple de un campeón consagrado!",
+				"¡Y maniobra completada! Casi se ha oído al rival murmurar «¡¿cuántos vatios eran?!»",
+				"Gran adelantamiento entre el tráfico — ¡la afición agita las gorras en la cuneta!",
+				"¡Superados con margen de sobra! ¡Así se domina el asfalto un {day}!",
+			],
+			"drinking": [
+				"Momento táctico clave: ¡mano al bidón! ¡Las grandes vueltas se ganan hidratándose!",
+				"Una mano fuera del manillar y trago impecable — ¡el director asiente satisfecho!",
+				"¡Maestría en zona de avituallamiento! ¡Un trago en marcha sin perder elegancia!",
+				"¡Qué técnica con el bidón! ¡Un diez rotundo desde la tribuna de prensa!",
+				"Pausa de hidratación con total calma — ¡hasta los campeones necesitan agua!",
+				"Sube el bidón, la grada contiene el aliento, ¡y vuelve perfecto al portabidón!",
+				"Oficio de veterano: beber antes de que las piernas lo pidan. ¡Chapeau!",
+			],
+			"secret": [
+				"¡Un momento — zoom de helicóptero! ¡¿Acabas de avistar {secret} junto a la carretera?!",
+				"Última hora desde la moto-cámara: ¡han descubierto {secret} en {route}!",
+				"Olvidad las diferencias un segundo — ¡{secret} ha robado toda la emisión!",
+				"¡Esto no tiene guion! ¡Ojo clínico para descubrir {secret} en plena etapa!",
+				"¡Quieto todo el mundo! Nuestros enlaces confirman en directo: ¡es {secret}!",
+				"¡Solo un verdadero explorador de {route} encuentra {secret} sin dejar de pedalear!",
+			],
+			"easing_off": [
+				"¡Respiro táctico! Erguirse un poco para soltar piernas — gestión inteligente.",
+				"Baja un punto el ritmo. Hasta las grandes etapas tienen un valle tranquilo.",
+				"Se afloja el paso para soltar cadencia y guardar una bala para el final.",
+				"Tomando aire en {route}. Sin prisas ni pánico — la carretera no se va a mover.",
+				"Un punto menos de gas. A veces lo más valiente en carrera es escuchar las piernas.",
+				"Recuperación serena tras la tormenta. La afición respeta a quien regula bien.",
+				"Pausa merecida entre los fuegos artificiales. ¡Respira hondo y disfruta la vista!",
+			],
+			"steady": [
+				"Mira ese ritmo en {route} — {watts} W, constante como un reloj en este {day}.",
+				"¡La salida número {rides} rueda con gran estilo! Ni una sola pedalada en vano.",
+				"La cámara se queda con este pedaleo firme a {watts} W — pura poesía en movimiento.",
+				"Otro kilómetro más en {route}. ¡A los comentaristas se nos acaban los elogios!",
+				"Devorando asfalto en silencio a {watts} W. Así se construyen las grandes etapas.",
+				"Si hubiera un maillot por salir un {day} y cumplir, ¡ya llevaría tu nombre!",
+				"Buena luz en {route}, {watts} W en el marcador y dominio total de la etapa.",
+			],
+		},
 	},
 	FRIENDLY: {
 		"en": {
@@ -326,6 +611,174 @@ const BANK := {
 				"Schön entspannt unterwegs an diesem {day}! Guter Rhythmus, gute Laune.",
 				"Schöne gleichmäßige {watts} W — einfach die Fahrt genießen.",
 				"Alles läuft rund und gelassen bei {watts} W. Weiter so!",
+			],
+		},
+		"fr": {
+			"start": [
+				"Super de te voir sur le vélo aujourd'hui ! Profite de {route} à ton rythme.",
+				"Bon {day} ! On se met en route tranquillement sur {route} pour chauffer les jambes.",
+				"Ravi de te retrouver pour la sortie n°{rides} ! Installe-toi bien sur {route}.",
+				"Bravo d'être monté en selle — pas de pression, juste une belle sortie sur {route}.",
+			],
+			"climb": [
+				"Petite côte à {grade}% — trouve un braquet confortable et mouline en souplesse.",
+				"C'est parti pour ces {grade}% ! Vas-y tranquille, la vue en haut en vaut la peine.",
+				"Jolie montée à {grade}%. Relâche les épaules et respire calmement.",
+				"{watts} W dans du {grade}% — tu gères cette bosse avec une belle aisance.",
+			],
+			"interval": [
+				"Nouveau bloc en approche — vise autour de {target} W tout en restant détendu.",
+				"Voici l'étape suivante à {target} W. Un coup de pédale fluide la fait passer vite.",
+				"Beau rythme sur cet intervalle ! Reste à l'aise et régulier.",
+				"On passe au segment suivant — cale-toi vers {target} W au feeling.",
+			],
+			"record": [
+				"Ouah, bravo ! Un nouveau {record} à {watts} W — tu peux vraiment être fier !",
+				"Regarde ça — nouveau {record} ! Toutes ces sorties portent leurs fruits.",
+				"Super boulot ! {watts} W et un tout nouveau {record} dans la poche !",
+				"Quel beau moment — un nouveau {record} décroché juste là sur {route} !",
+			],
+			"overtaking": [
+				"Joli dépassement bien propre ! Toujours agréable de filer sur {route}.",
+				"Passé en douceur ! De la marge et un petit signe amical au passage.",
+				"Tu glisses devant eux — les jambes sont clairement en forme aujourd'hui !",
+				"Et ça passe ! Tout a l'air super fluide.",
+			],
+			"drinking": [
+				"Bonne idée cette gorgée — bien s'hydrater rend tout plus agréable.",
+				"Santé ! Bon réflexe de garder le niveau d'eau au top.",
+				"Malin de boire avant même de sentir la soif arriver.",
+				"Contrôle hydratation réussi haut la main !",
+			],
+			"secret": [
+				"Oh, l'œil vif ! Tu as repéré {secret} !",
+				"Haha, regarde par là — {secret} ! Toujours sympa de trouver les détails cachés.",
+				"Belle trouvaille ! {secret} est une des chouettes surprises de {route}.",
+				"Tu as trouvé {secret} ! Un joli souvenir pour la sortie du jour.",
+			],
+			"easing_off": [
+				"Tout en douceur — rien de mal à souffler dès que tu en as envie.",
+				"Bonne idée de relâcher un peu. Tourne les jambes léger et profite.",
+				"Prendre un moment cool fait partie d'une bonne sortie. Prends ton temps.",
+				"Tranquille — laisse les jambes souffler et profite du paysage.",
+			],
+			"steady": [
+				"Super rythme régulier sur {route} à {watts} W — on est bien, non ?",
+				"Belle balade tranquille en ce {day} ! Bonne compagnie et bonne cadence.",
+				"Tu tiens un très agréable {watts} W — savoure simplement le moment.",
+				"Tout est détendu et fluide à {watts} W. Continue d'en profiter !",
+			],
+		},
+		"it": {
+			"start": [
+				"Bello vederti in sella oggi! Goditi {route} con il tuo ritmo.",
+				"Buon giro di {day}! Entriamo con calma su {route} e scaldiamo bene le gambe.",
+				"Bentornato per l'uscita n. {rides}! Mettiti comodo e goditi {route}.",
+				"Ottima scelta salire in bici oggi — nessuna fretta, solo una bella pedalata su {route}.",
+			],
+			"climb": [
+				"Un po' di salita al {grade}% — trova un rapporto comodo e pedala agile.",
+				"Su per questa rampa al {grade}%! Con calma, la vista in cima ripaga sempre.",
+				"Bella salitella al {grade}%. Spalle rilassate e respiro tranquillo.",
+				"{watts} W su un {grade}% — stai affrontando questa salita con grande scioltezza.",
+			],
+			"interval": [
+				"Nuovo blocco in arrivo — punta intorno a {target} W restando rilassato.",
+				"Ecco il prossimo passo a {target} W. Con una pedalata fluida vola via.",
+				"Bel ritmo in questo intervallo! Tienilo comodo e costante.",
+				"Si passa al segmento successivo — assestati verso {target} W a sensazione.",
+			],
+			"record": [
+				"Wow, grande! Un nuovo {record} a {watts} W — puoi esserne davvero fiero!",
+				"Guarda lì — nuovo {record}! Tutte queste uscite stanno dando i loro frutti.",
+				"Ottimo lavoro! {watts} W e un nuovo {record} messo in tasca!",
+				"Che colpaccio — un nuovo {record} proprio qui su {route}!",
+			],
+			"overtaking": [
+				"Bel sorpasso pulito! È sempre piacevole sfilare così su {route}.",
+				"Sorpasso fluido! Tanto spazio e un saluto amichevole al passaggio.",
+				"Via lisci davanti a loro — oggi le gambe girano proprio bene!",
+				"Passati alla grande! Sembri super sciolto oggi.",
+			],
+			"drinking": [
+				"Ottima idea un sorso d'acqua — restare idratati fa stare subito meglio.",
+				"Alla salute! Bel promemoria per tenere sempre pieno il serbatoio.",
+				"Scelta furba bere prima ancora di sentire sete.",
+				"Controllo idratazione superato a pieni voti!",
+			],
+			"secret": [
+				"Oh, che occhio! Hai avvistato {secret}!",
+				"Haha, guarda laggiù — {secret}! È sempre divertente scovare i dettagli nascosti.",
+				"Bella scoperta! {secret} è una delle sorprese più carine su {route}.",
+				"Hai trovato {secret}! Un bel ricordo per l'uscita di oggi.",
+			],
+			"easing_off": [
+				"Con calma — non c'è nulla di male a tirare il fiato quando ti va.",
+				"Ottima scelta alleggerire un po'. Pedala leggero e goditi il tratto.",
+				"Prendersi un momento rilassato fa parte di un bel giro. Fai con comodo.",
+				"Piano piano — lascia rifiatare le gambe e goditi il panorama.",
+			],
+			"steady": [
+				"Bellissima andatura costante su {route} a {watts} W — si sta bene, vero?",
+				"Bel giro tranquillo di {day}! Buona compagnia e ottimo ritmo.",
+				"Stai tenendo dei piacevolissimi {watts} W — goditi la pedalata.",
+				"Tutto scorre rilassato e fluido a {watts} W. Continua così!",
+			],
+		},
+		"es": {
+			"start": [
+				"¡Qué gusto verte en la bici hoy! Disfruta de {route} a tu ritmo.",
+				"¡Buen {day}! Empecemos suave en {route} para ir calentando las piernas.",
+				"¡Bienvenido de vuelta en la salida n.º {rides}! Ponte cómodo en {route}.",
+				"Qué bien que te hayas subido hoy — sin prisas, solo un buen paseo por {route}.",
+			],
+			"climb": [
+				"Una subidita del {grade}% — busca un desarrollo cómodo y pedalea suelto.",
+				"¡Arriba por esta rampa del {grade}%! Sin prisas, las vistas arriba merecen la pena.",
+				"Buena cuesta del {grade}%. Hombros relajados y respiración tranquila.",
+				"{watts} W en un {grade}% — estás llevando esta subida como un profesional.",
+			],
+			"interval": [
+				"Nuevo bloque a la vista — apunta cerca de {target} W y mantente relajado.",
+				"Aquí viene el siguiente tramo a {target} W. Con pedaleo fluido pasa volando.",
+				"¡Buen ritmo en este intervalo! Mantenlo cómodo y constante.",
+				"Pasamos al siguiente segmento — acomódate en torno a {target} W a tu aire.",
+			],
+			"record": [
+				"¡Guau, genial! Un nuevo {record} con {watts} W — ¡puedes estar bien orgulloso!",
+				"Mira eso — ¡nuevo {record}! Todas esas salidas están dando fruto.",
+				"¡Gran trabajo! ¡{watts} W y un nuevo {record} en el bolsillo!",
+				"¡Menudo momento — un nuevo {record} aquí mismo en {route}!",
+			],
+			"overtaking": [
+				"¡Qué adelantamiento tan limpio! Siempre sienta bien pasar así en {route}.",
+				"¡Pase suave! Con espacio de sobra y saludo cordial al cruzar.",
+				"Pasándolos con facilidad — ¡se nota que hoy las piernas responden!",
+				"¡Adelante! Se te ve súper fluido sobre la bici.",
+			],
+			"drinking": [
+				"Buena idea ese trago — hidratarse bien hace que todo vaya mejor.",
+				"¡Salud! Buen recordatorio para mantener el agua al día.",
+				"Muy listo beber antes incluso de notar sed.",
+				"¡Control de hidratación superado con nota!",
+			],
+			"secret": [
+				"¡Uy, qué buen ojo! ¡Has visto {secret}!",
+				"Jaja, mira allí — ¡{secret}! Siempre mola encontrar detalles escondidos.",
+				"¡Buen hallazgo! {secret} es una de las mejores sorpresas de {route}.",
+				"¡Has encontrado {secret}! Un recuerdo simpático para la salida de hoy.",
+			],
+			"easing_off": [
+				"Suave y tranquilo — no pasa nada por tomarse un respiro cuando apetece.",
+				"Buena decisión aflojar un poco. Pedalea ligero y disfruta del tramo.",
+				"Un rato relajado forma parte de una buena salida. Tómate el tiempo que quieras.",
+				"Con calma — deja que las piernas descansen y disfruta del paisaje.",
+			],
+			"steady": [
+				"Qué pedaleo tan agradable en {route} a {watts} W — se está genial, ¿verdad?",
+				"¡Rodando a gusto en este {day}! Buena compañía y buen ritmo.",
+				"Manteniendo unos muy cómodos {watts} W — solo disfruta del paseo.",
+				"Todo se ve relajado y fluido a {watts} W. ¡Sigue disfrutando!",
 			],
 		},
 	},
@@ -442,6 +895,174 @@ const BANK := {
 				"Ruhig und kontrolliert auf {route} — heute fährst du richtig stark.",
 			],
 		},
+		"fr": {
+			"start": [
+				"Faisons de ce {day} une belle séance ! Pédalage fluide dès les premiers mètres de {route}.",
+				"Sortie n°{rides} lancée ! Posture solide, souffle posé, et maîtrise {route} aujourd'hui.",
+				"Belle séance devant toi sur {route}. Trouve ton rythme et fais confiance à tes jambes.",
+				"Tu es en selle — le plus dur est fait. Place à une sortie propre sur {route} !",
+			],
+			"climb": [
+				"Pente à {grade}% devant — garde une bonne cadence et pousse régulièrement !",
+				"C'est l'heure de grimper ! {watts} W dans du {grade}% — respire profond, reste en rythme.",
+				"Aborde ce {grade}% avec patience. Un effort régulier vient à bout de chaque col !",
+				"Solide sur ce {grade}% à {watts} W ! Chaque mètre grimpé te rend plus fort.",
+			],
+			"interval": [
+				"Verrouille {target} W ! Reste concentré, mains souples, et boucle ce bloc proprement.",
+				"Nouvel intervalle : cible {target} W. Tu as le moteur pour ça — tiens bon !",
+				"Pile dans le ton à {watts} W ! Souffle maîtrisé, cadence nette jusqu'au bout.",
+				"Reste calé sur ce palier — c'est ici que se construit la vraie forme !",
+			],
+			"record": [
+				"Boum ! Nouveau {record} à {watts} W ! Le travail paie sous tes yeux !",
+				"Nouveau {record} validé ! Tu viens de repousser ton propre plafond — bravo !",
+				"{watts} W et un tout nouveau {record} ! Continue de croire en tes jambes !",
+				"Assuré ! Un nouveau {record} sur {route} — savoure ce progrès !",
+			],
+			"overtaking": [
+				"Beau dépassement ! Tiens ta ligne et emporte cet élan avec toi.",
+				"Belle différence de vitesse — manœuvre propre sur {route} !",
+				"Tu passes avec autorité ! Ta gestion d'allure paie vraiment.",
+				"Dépassement net ! Reste compact, fluide et garde le cap.",
+			],
+			"drinking": [
+				"Bonne gestion ! Des gorgées régulières gardent ta puissance intacte jusqu'au bout.",
+				"Bon réflexe — anticiper l'hydratation protège tes watts en fin de sortie.",
+				"Bien vu pour le bidon. Bien s'hydrater fait la moitié de la performance.",
+				"Bon timing pour boire — garde le réservoir plein !",
+			],
+			"secret": [
+				"Regard affûté même à bonne allure — tu as repéré {secret} !",
+				"Découverte bonus : {secret} ! Belle vigilance sur {route}.",
+				"Bien vu d'avoir repéré {secret} sans perdre ton rythme !",
+				"Tu as trouvé {secret} ! Un petit sourire et on continue de rouler.",
+			],
+			"easing_off": [
+				"Bon réflexe de relâcher. Bien récupérer permet de revenir plus fort.",
+				"Mouline tranquille et recale-toi — écouter son corps est signe d'intelligence.",
+				"Prends le souffle dont tu as besoin. La qualité bat toujours l'entêtement.",
+				"Pédalage léger, grandes inspirations. Récupère bien et roule à ton juste rythme.",
+			],
+			"steady": [
+				"Solides {watts} W sur {route} ! Cette régularité bâtit une vraie endurance.",
+				"Bien calé en ce {day} ! Cadence fluide, {watts} W stables — du travail d'école.",
+				"Tu mets de vrais points en banque en ce moment à {watts} W.",
+				"Reste souple et patient sur {route} — tu roules avec une vraie maîtrise.",
+			],
+		},
+		"it": {
+			"start": [
+				"Rendiamo questo giro di {day} speciale! Pedalata fluida fin dal primo metro su {route}.",
+				"Uscita n. {rides} al via! Postura salda, respiro regolare e domina {route} oggi.",
+				"Ottima sessione in arrivo su {route}. Trova il tuo ritmo e fidati delle gambe.",
+				"Sei salito in sella — la parte più dura è fatta. Ora una bella uscita su {route}!",
+			],
+			"climb": [
+				"Pendenza al {grade}% davanti — tieni alta la cadenza e spingi con continuità!",
+				"Si sale! {watts} W sul {grade}% — busto aperto, respira profondo, resta in ritmo.",
+				"Affronta questo {grade}% con pazienza. La spinta regolare vince ogni salita!",
+				"Gran lavoro sul {grade}% a {watts} W! Ogni metro di salita ti rende più forte.",
+			],
+			"interval": [
+				"Aggancia {target} W! Resta concentrato, presa rilassata e chiudi bene questo blocco.",
+				"Nuovo intervallo: target {target} W. Hai il motore per farlo — tienilo stabile!",
+				"Perfetto sul passo a {watts} W! Respiro controllato, cadenza pulita fino in fondo.",
+				"Resta centrato su questo tratto — è qui che si costruisce la vera forma!",
+			],
+			"record": [
+				"Boom! Nuovo {record} a {watts} W! È il frutto del tuo impegno!",
+				"Nuovo {record} in cassaforte! Hai appena alzato la tua asticella — grande prova!",
+				"{watts} W e un fiammante {record}! Continua a credere in queste gambe!",
+				"Centrato! Un nuovo {record} su {route} — goditi questo traguardo!",
+			],
+			"overtaking": [
+				"Gran sorpasso! Tieni la linea e porta avanti questo slancio.",
+				"Ottima differenza di passo — passaggio pulito su {route}!",
+				"Passi con autorità! La tua gestione del ritmo sta pagando.",
+				"Sorpasso netto! Resta composto, fluido e continua a spingere.",
+			],
+			"drinking": [
+				"Gestione intelligente! Sorsi regolari tengono alta la potenza fino al traguardo.",
+				"Ottima abitudine — anticipare l'idratazione salva i watt nel finale.",
+				"Bel gesto alla borraccia. Idratarsi bene è metà della prestazione.",
+				"Tempismo perfetto per bere — tieni sempre pieno il serbatoio!",
+			],
+			"secret": [
+				"Occhio lucido anche in velocità — hai avvistato {secret}!",
+				"Scoperta bonus: {secret}! Grande attenzione lungo {route}.",
+				"Bel colpo notare {secret} senza perdere il ritmo!",
+				"Hai trovato {secret}! Un sorriso di premio e avanti così.",
+			],
+			"easing_off": [
+				"Ottima sensibilità ad alleggerire. Recuperare bene ti fa tornare più forte.",
+				"Pedala agile e resetta — ascoltare il corpo è da atleti intelligenti.",
+				"Prenditi il respiro che serve. La qualità batte sempre la testardaggine.",
+				"Gamba leggera, respiri profondi. Recupera bene e vai al passo giusto per te.",
+			],
+			"steady": [
+				"Solidissimi {watts} W su {route}! Questa costanza costruisce vera forma.",
+				"Concentrato anche di {day}! Cadenza fluida, {watts} W stabili — fondo da manuale.",
+				"Stai mettendo fieno vero in cascina proprio ora a {watts} W.",
+				"Resta sciolto e paziente su {route} — oggi pedali con grande controllo.",
+			],
+		},
+		"es": {
+			"start": [
+				"¡Hagamos que este {day} cuente! Pedaleo fluido desde el primer metro en {route}.",
+				"¡Salida n.º {rides} en marcha! Buena postura, respiración firme y a dominar {route}.",
+				"Gran sesión por delante en {route}. Entra en ritmo y confía en tus piernas.",
+				"Ya te has subido — lo más difícil está hecho. ¡A por una gran ruta en {route}!",
+			],
+			"climb": [
+				"Rampa del {grade}% por delante — ¡mantén la cadencia viva y empuja constante!",
+				"¡Hora de escalar! {watts} W al {grade}% — respira hondo y mantén el compás.",
+				"Ataca este {grade}% con paciencia. ¡La fuerza constante vence cualquier puerto!",
+				"¡Gran trabajo al {grade}% con {watts} W! Cada metro ganado te hace más fuerte.",
+			],
+			"interval": [
+				"¡Fija esos {target} W! Concentrado, manos relajadas y clava este bloque.",
+				"Nuevo intervalo: objetivo {target} W. Tienes motor para esto — ¡sostenlo firme!",
+				"¡Justo en el sitio a {watts} W! Respiración controlada y cadencia limpia al final.",
+				"Mantén el foco en este tramo — ¡aquí es donde se gana forma de verdad!",
+			],
+			"record": [
+				"¡Bum! ¡Nuevo {record} con {watts} W! ¡El trabajo duro dando resultados!",
+				"¡Nuevo {record} asegurado! Acabas de subir tu propio listón — ¡gran esfuerzo!",
+				"¡{watts} W y un flamante {record}! ¡Sigue creyendo en lo que dan estas piernas!",
+				"¡Lo has clavado! Un nuevo {record} en {route} — ¡disfruta el logro!",
+			],
+			"overtaking": [
+				"¡Gran adelantamiento! Mantén tu trazada y aprovecha esa inercia.",
+				"Buena diferencia de velocidad — ¡pase limpio en {route}!",
+				"¡Pasando con autoridad! Tu gestión del ritmo está dando frutos.",
+				"¡Adelantamiento limpio! Compacto, fluido y a seguir rodando.",
+			],
+			"drinking": [
+				"¡Buena estrategia! Tragos constantes mantienen tu potencia viva hasta el final.",
+				"Buen hábito — adelantarte a la sed cuida tus vatios en el cierre.",
+				"Bien por el bidón. Hidratarse bien es media actuación.",
+				"¡Buen momento para beber — mantén el depósito lleno!",
+			],
+			"secret": [
+				"Vista aguda incluso con ritmo — ¡has visto {secret}!",
+				"Descubrimiento extra: ¡{secret}! Gran atención en {route}.",
+				"¡Bien visto detectar {secret} sin perder el compás!",
+				"¡Has encontrado {secret}! Regálate una sonrisa y sigue rodando.",
+			],
+			"easing_off": [
+				"Buen criterio al aflojar. Recuperar bien es lo que te hace volver más fuerte.",
+				"Pedalea suave y reinicia — escuchar al cuerpo es señal de buen deportista.",
+				"Tómate el respiro que necesites. La calidad siempre vence a la terquedad.",
+				"Giro ligero, respiraciones hondas. Recupera bien y rueda al paso que toque.",
+			],
+			"steady": [
+				"¡Sólidos {watts} W en {route}! Esa constancia construye fondo de verdad.",
+				"¡Concentrado este {day}! Cadencia fluida, {watts} W firmes — resistencia de manual.",
+				"Estás metiendo ahorro real en la hucha del entrenamiento a {watts} W.",
+				"Sigue fluido y paciente en {route} — hoy ruedas con verdadero control.",
+			],
+		},
 	},
 	INSULTING: {
 		"en": {
@@ -556,6 +1177,174 @@ const BANK := {
 				"Immer noch fleißig auf {route}. Erstaunlich hartnäckig für einen {day}.",
 			],
 		},
+		"fr": {
+			"start": [
+				"Tiens, le vélo s'est souvenu que tu existais un {day}. Voyons combien dure {route}.",
+				"Sortie n°{rides} ! Toujours pas compris que {route} est plus simple avec un moteur ?",
+				"Enfin clipsé sur {route}. Le volant commençait à prendre la poussière.",
+				"Grands projets pour ce {day} sur {route} ? Voyons si les pédales sont d'accord.",
+			],
+			"climb": [
+				"{grade}% de montée et soudain la cassette a l'air beaucoup trop petite, non ?",
+				"{watts} W dans du {grade}% — stratégie audacieuse que de négocier avec la gravité.",
+				"Oh non, une pente à {grade}% ! Vite, accuse le calibrage du home-trainer !",
+				"Grimper à {watts} W dans du {grade}%. La côte n'est pas du tout impressionnée.",
+			],
+			"interval": [
+				"La cible est à {target} W. N'hésite pas à passer dans le quartier à l'occasion.",
+				"Prochain intervalle à {target} W — inutile de négocier avec la courbe.",
+				"Nouveau bloc ! Même le mode ERG a l'air sceptique devant {watts} W.",
+				"{target} W à l'écran. Les fixer du regard ne les fait pas monter.",
+			],
+			"record": [
+				"Attends — un nouveau {record} à {watts} W ?! Vérifie si le capteur ne bugge pas !",
+				"Bon, d'accord, un nouveau {record}. Même une horloge cassée atteint {watts} W un jour.",
+				"Tiens, un vrai {record} ? N'attrape pas la grosse tête non plus.",
+				"Un nouveau {record} sur {route} ! J'avoue, c'était d'un niveau presque agaçant.",
+			],
+			"overtaking": [
+				"Bravo, tu as doublé quelqu'un en balade café. Tu veux une fanfare ?",
+				"Regarde-toi doubler sur {route} — pile au moment où ils étaient en roue libre.",
+				"Ouah, un dépassement ! Ne fête pas ça au point de rater le prochain virage.",
+				"Enfin un dépassement ! Il n'aura fallu que la moitié de {route} pour oser.",
+			],
+			"drinking": [
+				"Ah oui, la pause eau tactique — grand classique pour ne plus regarder les watts.",
+				"Déjà au bidon ? Ton bras fait plus de cadence que le pédalier.",
+				"Tu t'hydrates comme pour traverser le Sahara, alors que tu es dans le salon.",
+				"Jolie gorgée ! Au moins, ta technique de coude est de niveau mondial.",
+			],
+			"secret": [
+				"Tu fais du tourisme pour {secret} ? Bien de savoir qu'il te reste de l'attention.",
+				"Tu as trouvé {secret} ! Ça compense presque ton allure de balade sur {route}.",
+				"Distrait par {secret} — franchement, je respecte ton amour des quêtes annexes.",
+				"Tu as vu {secret} ! La prochaine fois, repère aussi un plus gros braquet.",
+			],
+			"easing_off": [
+				"Une petite pause ? C'est de bonne guerre — même le home-trainer voulait une sieste.",
+				"On relâche les pédales, je vois. Rassure-toi, le canapé ne bouge pas non plus.",
+				"Ah, passage en mode panoramique. Franchement malin — aucun prix pour souffrir.",
+				"Petite roue libre. Vas-y, appelle ça « récup active » — tout le monde fait pareil.",
+			],
+			"steady": [
+				"{watts} W sur {route}. Pas de quoi passer le mur du son, mais la roue tourne.",
+				"Sortie n°{rides} à {watts} W — presque aussi palpitant que regarder sécher la peinture.",
+				"{watts} W stables un {day}. Mon grille-pain tire plus, mais continue de tourner.",
+				"Toujours en train d'avancer sur {route}. Étonnamment têtu pour un {day}.",
+			],
+		},
+		"it": {
+			"start": [
+				"Guarda, la bici si è ricordata di te di {day}. Vediamo quanto dura {route}.",
+				"Uscita n. {rides}! Ancora non hai capito che {route} è più facile col motore?",
+				"Finalmente agganciato su {route}. Il volano stava iniziando a prendere polvere.",
+				"Grandi piani di {day} su {route}? Vediamo se i pedali sono d'accordo.",
+			],
+			"climb": [
+				"{grade}% in salita e all'improvviso il pacco pignoni sembra troppo piccolo, vero?",
+				"{watts} W su un {grade}% — bella tattica, trattare con la forza di gravità.",
+				"Oh no, una rampa al {grade}%! Presto, dai la colpa alla calibrazione del rullo!",
+				"Salire a {watts} W sul {grade}%. La salita non sembra affatto impressionata.",
+			],
+			"interval": [
+				"Il target è {target} W. Passa pure da quelle parti quando hai tempo.",
+				"Prossimo intervallo a {target} W — inutile contrattare con il grafico.",
+				"Nuovo blocco! Perfino la modalità ERG sembra scettica a {watts} W.",
+				"{target} W sullo schermo. Fissare i numeri non li fa salire.",
+			],
+			"record": [
+				"Aspetta — un nuovo {record} a {watts} W?! Controlla che il sensore non impazzisca!",
+				"Va bene, nuovo {record}. Anche un orologio rotto tocca {watts} W prima o poi.",
+				"Ma davvero un {record}? Ora però non montarti la testa.",
+				"Un nuovo {record} su {route}! Lo ammetto, è stato fastidiosamente dignitoso.",
+			],
+			"overtaking": [
+				"Complimenti, hai superato uno in gita al bar. Vuoi anche la banda?",
+				"Guarda che sorpasso su {route} — scelto proprio mentre smettevano di pedalare.",
+				"Wow, un sorpasso! Non festeggiare così tanto da perdere la prossima curva.",
+				"Finalmente un sorpasso! Ci è voluta solo metà {route} per trovare il coraggio.",
+			],
+			"drinking": [
+				"Ah sì, la pausa borraccia tattica — scusa classica per non guardare i watt.",
+				"Già a bere? Il braccio oggi ha più cadenza della guarnitura.",
+				"Ti idrati come nel deserto, ma stai pedalando in salotto.",
+				"Bel sorso! Almeno la tecnica di gomito è da fuoriclasse.",
+			],
+			"secret": [
+				"Turismo a caccia di {secret}? Bello sapere che hai attenzione d'avanzo.",
+				"Hai trovato {secret}! Quasi compensa l'andatura da gita su {route}.",
+				"Distratto da {secret} — onestamente rispetto la dedizione alle missioni extra.",
+				"Avvistato {secret}! La prossima volta avvista anche un rapporto più duro.",
+			],
+			"easing_off": [
+				"Pausa respiro? Giusto — anche il rullo aveva bisogno di un pisolino.",
+				"Alleggerisci i pedali, vedo. Tranquillo, il divano non scappa mica.",
+				"Ah, modalità giro panoramico. Scelta furba — non danno premi per soffrire.",
+				"Un minuto in scioltezza. Dai, chiamalo «recupero attivo» — lo fanno tutti.",
+			],
+			"steady": [
+				"{watts} W su {route}. Non sfondi il muro del suono, ma almeno la ruota gira.",
+				"Uscita n. {rides} a {watts} W — emozionante quasi quanto la vernice che asciuga.",
+				"{watts} W costanti di {day}. Il mio tostapane consuma di più, ma continua pure.",
+				"Ancora lì a macinare su {route}. Sorprendentemente testardo per un giro di {day}.",
+			],
+		},
+		"es": {
+			"start": [
+				"Mira, la bici se ha acordado de que existes un {day}. A ver cuánto dura {route}.",
+				"¡Salida n.º {rides}! ¿Aún no has descubierto que {route} es más fácil con motor?",
+				"Por fin con las calas enganchadas en {route}. El volante de inercia ya cogía polvo.",
+				"¿Grandes planes este {day} en {route}? A ver si los pedales opinan igual.",
+			],
+			"climb": [
+				"{grade}% cuesta arriba y de pronto el casete se queda pequeño, ¿no?",
+				"{watts} W en un {grade}% — valiente táctica eso de negociar con la gravedad.",
+				"¡Oh no, rampa del {grade}%! ¡Rápido, échale la culpa a la calibración!",
+				"Subiendo a {watts} W en un {grade}%. La cuesta sigue sin impresionarse.",
+			],
+			"interval": [
+				"El objetivo es {target} W. Pásate por ese barrio cuando te venga bien.",
+				"Siguiente intervalo a {target} W — no intentes regatear con la gráfica.",
+				"¡Nuevo bloque! Hasta el modo ERG mira con dudas esos {watts} W.",
+				"{target} W en pantalla. Mirar los números fijamente no los hace subir.",
+			],
+			"record": [
+				"Espera — ¡¿nuevo {record} con {watts} W?! ¡Revisa que el potenciómetro no falle!",
+				"Vale, nuevo {record}. Hasta un reloj parado da {watts} W alguna vez.",
+				"¿De verdad has marcado un {record}? Que tampoco se te suba a la cabeza.",
+				"¡Un nuevo {record} en {route}! Lo admito, eso ha estado irritantemente bien.",
+			],
+			"overtaking": [
+				"Felicidades, has pasado a alguien en paseo de café. ¿Quieres un desfile?",
+				"Mírate adelantando en {route} — justo cuando han dejado de dar pedales.",
+				"¡Vaya, un adelantamiento! No lo celebres tanto que te saltes la curva.",
+				"¡Por fin adelantas! Solo te ha costado media {route} reunir el valor.",
+			],
+			"drinking": [
+				"Ah sí, la pausa táctica de agua — clásica excusa para no mirar los vatios.",
+				"¿Ya bebiendo? El brazo lleva más cadencia que las bielas.",
+				"Hidratándote como cruzando el desierto, pero rodando en casa.",
+				"¡Buen trago! Al menos tu técnica de brazo es de clase mundial.",
+			],
+			"secret": [
+				"¿Haciendo turismo por {secret}? Se ve que te sobra atención.",
+				"¡Has encontrado {secret}! Casi compensa ir a paso de turista en {route}.",
+				"Distraído con {secret} — respeto tu entrega a las misiones secundarias.",
+				"¡Has visto {secret}! La próxima vez intenta ver también un plato más grande.",
+			],
+			"easing_off": [
+				"¿Un respiro? Me parece justo — hasta el rodillo necesitaba una siesta.",
+				"Aflojando pedales, veo. Tranquilo, el sofá tampoco se va a ningún lado.",
+				"Ah, modo paseo panorámico. Jugada inteligente — no dan premios por sufrir.",
+				"Soltando un minuto. Venga, llámalo «recuperación activa» — todos lo hacen.",
+			],
+			"steady": [
+				"{watts} W en {route}. No rompes la barrera del sonido, pero la rueda gira.",
+				"Salida n.º {rides} a {watts} W — casi tan emocionante como ver secar pintura.",
+				"{watts} W constantes un {day}. Mi tostadora tira más, pero tú sigue.",
+				"Sigues sumando en {route}. Sorprendentemente terco para un {day}.",
+			],
+		},
 	},
 }
 
@@ -573,14 +1362,17 @@ static func meta(id: String) -> Dictionary:
 
 
 static func lang_code(override_lang := "") -> String:
-	var l := override_lang if override_lang != "" else TranslationServer.get_locale()
-	return "de" if l.to_lower().begins_with("de") else "en"
+	var l := (override_lang if override_lang != "" else TranslationServer.get_locale()).to_lower()
+	for code: String in SUPPORTED_LANGS:
+		if l.begins_with(code):
+			return code
+	return "en"
 
 
 static func weekday_name(lang: String, weekday_idx := -1) -> String:
 	var idx := weekday_idx if weekday_idx >= 0 else int(Time.get_datetime_dict_from_system().get("weekday", 2))
-	var names := WEEKDAYS_DE if lang == "de" else WEEKDAYS_EN
-	return names[clampi(idx, 0, names.size() - 1)]
+	var names: Array = WEEKDAYS.get(lang, WEEKDAYS_EN)
+	return str(names[clampi(idx, 0, names.size() - 1)])
 
 
 ## All raw line templates for `character` and `lang` across every moment.
@@ -636,9 +1428,9 @@ static func format_line(template: String, lang: String, ctx: Dictionary) -> Stri
 	var watts := str(roundi(float(ctx.get("power_w", 150.0))))
 	var target := str(roundi(float(ctx.get("target_w", float(ctx.get("power_w", 180.0))))))
 	var grade := "%.1f" % absf(float(ctx.get("grade_pct", 5.0)))
-	var record := str(ctx.get("record_label", "Bestleistung" if lang == "de" else "personal best"))
+	var record := str(ctx.get("record_label", DEFAULT_RECORD_LABELS.get(lang, DEFAULT_RECORD_LABELS["en"])))
 	var rides := str(maxi(1, int(ctx.get("rides_total", 1))))
-	var secret := str(ctx.get("secret_name", "etwas Besonderes" if lang == "de" else "something special"))
+	var secret := str(ctx.get("secret_name", DEFAULT_SECRET_NAMES.get(lang, DEFAULT_SECRET_NAMES["en"])))
 	return template \
 		.replace("{day}", day) \
 		.replace("{route}", route) \
@@ -656,7 +1448,6 @@ static func build_offline_review(character: String, summary: Dictionary, lang: S
 	var ch := valid(character)
 	if ch == OFF:
 		return {}
-	var de := lang == "de"
 	var mins := maxi(1, roundi(float(summary.get("seconds", 0.0)) / 60.0))
 	var km := float(summary.get("distance_m", 0.0)) / 1000.0
 	var avg_w := roundi(float(summary.get("avg_power_w", 0.0)))
@@ -672,47 +1463,111 @@ static func build_offline_review(character: String, summary: Dictionary, lang: S
 	var suggestion := ""
 	match ch:
 		COMMENTATOR:
-			if de:
-				review = "Was für ein Finale auf %s: %d Minuten, %.1f km und starke %d W im Schnitt (%d Hm)!" % [route, mins, km, avg_w, climbed]
-				if recs > 0:
-					review += " Und gleich %d neue Bestleistung%s für die Geschichtsbücher!" % [recs, "en" if recs > 1 else ""]
-				suggestion = "Nächste Etappe: Nach diesem Kraftakt erst mal eine lockere Flachetappe zum Ausschütteln." if hard else ("Nächste Etappe: Morgen eine längere Bergankunft — das Publikum will eine Zugabe!" if short else "Nächste Etappe: Ein kurzes Intervall-Feuerwerk oder eine neue Bergwertung.")
-			else:
-				review = "What a stage on %s: %d minutes, %.1f km, and %d W average (%d m climbed)!" % [route, mins, km, avg_w, climbed]
-				if recs > 0:
-					review += " Plus %d brand-new personal record%s for the history books!" % [recs, "s" if recs > 1 else ""]
-				suggestion = "Next stage idea: a relaxed flat spin to let the legs recover from those fireworks." if hard else ("Next stage idea: come back for a longer summit finish — the crowd wants an encore!" if short else "Next stage idea: try a punchy climb or a crisp interval block next time.")
+			match lang:
+				"de":
+					review = "Was für ein Finale auf %s: %d Minuten, %.1f km und starke %d W im Schnitt (%d Hm)!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += " Und gleich %d neue Bestleistung%s für die Geschichtsbücher!" % [recs, "en" if recs > 1 else ""]
+					suggestion = "Nächste Etappe: Nach diesem Kraftakt erst mal eine lockere Flachetappe zum Ausschütteln." if hard else ("Nächste Etappe: Morgen eine längere Bergankunft — das Publikum will eine Zugabe!" if short else "Nächste Etappe: Ein kurzes Intervall-Feuerwerk oder eine neue Bergwertung.")
+				"fr":
+					review = "Quelle étape sur %s : %d minutes, %.1f km et %d W de moyenne (%d m D+) !" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += (" Et %d nouveaux records personnels pour les livres d'histoire !" % recs) if recs > 1 else " Et 1 nouveau record personnel pour les livres d'histoire !"
+					suggestion = "Prochaine étape : une sortie plate tranquille pour laisser les jambes récupérer après ce feu d'artifice." if hard else ("Prochaine étape : une arrivée au sommet plus longue — le public réclame un rappel !" if short else "Prochaine étape : une montée nerveuse ou un bloc d'intervalles bien rythmé.")
+				"it":
+					review = "Che tappa su %s: %d minuti, %.1f km e %d W di media (%d m di dislivello)!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += (" E ben %d nuovi record personali per i libri di storia!" % recs) if recs > 1 else " E 1 nuovo record personale per i libri di storia!"
+					suggestion = "Prossima tappa: un giro pianeggiante in agilità per recuperare dopo questi fuochi d'artificio." if hard else ("Prossima tappa: un arrivo in salita più lungo — il pubblico vuole il bis!" if short else "Prossima tappa: una salita decisa o un blocco di intervalli ben tirato.")
+				"es":
+					review = "¡Qué etapa en %s: %d minutos, %.1f km y %d W de media (%d m de desnivel)!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += (" ¡Y %d nuevos récords personales para los libros de historia!" % recs) if recs > 1 else " ¡Y 1 nuevo récord personal para los libros de historia!"
+					suggestion = "Próxima etapa: un rodaje llano y suave para soltar piernas tras estos fuegos artificiales." if hard else ("Próxima etapa: una llegada en alto más larga — ¡el público pide un bis!" if short else "Próxima etapa: un puerto exigente o un bloque de intervalos bien afilado.")
+				_:
+					review = "What a stage on %s: %d minutes, %.1f km, and %d W average (%d m climbed)!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += " Plus %d brand-new personal record%s for the history books!" % [recs, "s" if recs > 1 else ""]
+					suggestion = "Next stage idea: a relaxed flat spin to let the legs recover from those fireworks." if hard else ("Next stage idea: come back for a longer summit finish — the crowd wants an encore!" if short else "Next stage idea: try a punchy climb or a crisp interval block next time.")
 		FRIENDLY:
-			if de:
-				review = "Schöne Runde auf %s! %d Minuten, %.1f km und %d W im Schnitt — richtig gut gemacht." % [route, mins, km, avg_w]
-				if recs > 0:
-					review += " Und sogar %d neue Bestmarke%s dabei!" % [recs, "n" if recs > 1 else ""]
-				suggestion = "Tipp fürs nächste Mal: Eine entspannte, flache Genussrunde zum Erholen." if hard else "Tipp fürs nächste Mal: Probier doch mal eine neue Strecke oder ein paar sanfte Hügel."
-			else:
-				review = "Lovely ride on %s! %d minutes, %.1f km at %d W average — nicely done." % [route, mins, km, avg_w]
-				if recs > 0:
-					review += " Even grabbed %d new personal best%s along the way!" % [recs, "s" if recs > 1 else ""]
-				suggestion = "Next ride idea: keep it light with an easy flat cruise to freshen up." if hard else "Next ride idea: explore a different route or add a gentle climb next time."
+			match lang:
+				"de":
+					review = "Schöne Runde auf %s! %d Minuten, %.1f km und %d W im Schnitt — richtig gut gemacht." % [route, mins, km, avg_w]
+					if recs > 0:
+						review += " Und sogar %d neue Bestmarke%s dabei!" % [recs, "n" if recs > 1 else ""]
+					suggestion = "Tipp fürs nächste Mal: Eine entspannte, flache Genussrunde zum Erholen." if hard else "Tipp fürs nächste Mal: Probier doch mal eine neue Strecke oder ein paar sanfte Hügel."
+				"fr":
+					review = "Belle sortie sur %s ! %d minutes, %.1f km et %d W de moyenne — bien joué." % [route, mins, km, avg_w]
+					if recs > 0:
+						review += (" Tu as même décroché %d nouveaux records personnels en chemin !" % recs) if recs > 1 else " Tu as même décroché 1 nouveau record personnel en chemin !"
+					suggestion = "Idée pour la suite : une balade plate toute douce pour te rafraîchir les jambes." if hard else "Idée pour la suite : explore un autre parcours ou ajoute quelques douces collines."
+				"it":
+					review = "Bel giro su %s! %d minuti, %.1f km e %d W di media — davvero ben fatto." % [route, mins, km, avg_w]
+					if recs > 0:
+						review += (" Hai perfino centrato %d nuovi record personali lungo la strada!" % recs) if recs > 1 else " Hai perfino centrato 1 nuovo record personale lungo la strada!"
+					suggestion = "Idea per la prossima volta: un giro facile e pianeggiante per recuperare." if hard else "Idea per la prossima volta: esplora un percorso diverso o aggiungi qualche salita dolce."
+				"es":
+					review = "¡Qué buena salida en %s! %d minutos, %.1f km y %d W de media — muy bien hecho." % [route, mins, km, avg_w]
+					if recs > 0:
+						review += (" ¡Incluso has logrado %d nuevos récords personales por el camino!" % recs) if recs > 1 else " ¡Incluso has logrado 1 nuevo récord personal por el camino!"
+					suggestion = "Idea para la próxima: un paseo llano y ligero para soltar piernas." if hard else "Idea para la próxima: explora otra ruta o añade alguna subida suave."
+				_:
+					review = "Lovely ride on %s! %d minutes, %.1f km at %d W average — nicely done." % [route, mins, km, avg_w]
+					if recs > 0:
+						review += " Even grabbed %d new personal best%s along the way!" % [recs, "s" if recs > 1 else ""]
+					suggestion = "Next ride idea: keep it light with an easy flat cruise to freshen up." if hard else "Next ride idea: explore a different route or add a gentle climb next time."
 		ENCOURAGING:
-			if de:
-				review = "Starke Einheit auf %s: %d Min, %.1f km, %d W Schnitt und %d Hm — solide Arbeit!" % [route, mins, km, avg_w, climbed]
-				if recs > 0:
-					review += " %d neue Bestleistung%s bestätigen deinen Fortschritt." % [recs, "en" if recs > 1 else ""]
-				suggestion = "Nächste Einheit: Plane eine lockere Regenerationsfahrt ein, damit der Reiz wirkt." if hard else ("Nächste Einheit: Verlängere beim nächsten Mal um 15 Minuten ruhige Grundlage." if short else "Nächste Einheit: Bau ein strukturiertes Intervall-Workout oder einen Anstieg ein.")
-			else:
-				review = "Solid session on %s: %d min, %.1f km, %d W average, and %d m climbed — strong work!" % [route, mins, km, avg_w, climbed]
-				if recs > 0:
-					review += " %d new personal best%s prove your training is moving forward." % [recs, "s" if recs > 1 else ""]
-				suggestion = "Next session: schedule an easy recovery spin so your legs absorb this work." if hard else ("Next session: stretch it out by 15 minutes of steady endurance next time." if short else "Next session: step up with a structured interval workout or a sustained climb.")
+			match lang:
+				"de":
+					review = "Starke Einheit auf %s: %d Min, %.1f km, %d W Schnitt und %d Hm — solide Arbeit!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += " %d neue Bestleistung%s bestätigen deinen Fortschritt." % [recs, "en" if recs > 1 else ""]
+					suggestion = "Nächste Einheit: Plane eine lockere Regenerationsfahrt ein, damit der Reiz wirkt." if hard else ("Nächste Einheit: Verlängere beim nächsten Mal um 15 Minuten ruhige Grundlage." if short else "Nächste Einheit: Bau ein strukturiertes Intervall-Workout oder einen Anstieg ein.")
+				"fr":
+					review = "Séance solide sur %s : %d min, %.1f km, %d W de moyenne et %d m D+ — beau travail !" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += (" %d nouveaux records personnels confirment ta progression." % recs) if recs > 1 else " 1 nouveau record personnel confirme ta progression."
+					suggestion = "Prochaine séance : prévois une sortie de récupération facile pour assimiler l'effort." if hard else ("Prochaine séance : ajoute 15 minutes d'endurance régulière la prochaine fois." if short else "Prochaine séance : passe à une séance d'intervalles structurée ou une longue montée.")
+				"it":
+					review = "Sessione solida su %s: %d min, %.1f km, %d W di media e %d m di dislivello — gran lavoro!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += (" %d nuovi record personali confermano i tuoi progressi." % recs) if recs > 1 else " 1 nuovo record personale conferma i tuoi progressi."
+					suggestion = "Prossima sessione: programma un'uscita di recupero agile per assorbire questo lavoro." if hard else ("Prossima sessione: allunga di 15 minuti di fondo costante la prossima volta." if short else "Prossima sessione: inserisci un allenamento a intervalli strutturato o una salita sostenuta.")
+				"es":
+					review = "Sesión sólida en %s: %d min, %.1f km, %d W de media y %d m de desnivel — ¡gran trabajo!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += (" %d nuevos récords personales demuestran tu progreso." % recs) if recs > 1 else " 1 nuevo récord personal demuestra tu progreso."
+					suggestion = "Próxima sesión: programa un rodaje suave de recuperación para asimilar el esfuerzo." if hard else ("Próxima sesión: añade 15 minutos de resistencia constante la próxima vez." if short else "Próxima sesión: da el paso a una sesión de intervalos estructurada o un puerto sostenido.")
+				_:
+					review = "Solid session on %s: %d min, %.1f km, %d W average, and %d m climbed — strong work!" % [route, mins, km, avg_w, climbed]
+					if recs > 0:
+						review += " %d new personal best%s prove your training is moving forward." % [recs, "s" if recs > 1 else ""]
+					suggestion = "Next session: schedule an easy recovery spin so your legs absorb this work." if hard else ("Next session: stretch it out by 15 minutes of steady endurance next time." if short else "Next session: step up with a structured interval workout or a sustained climb.")
 		INSULTING:
-			if de:
-				review = "%d Minuten, %.1f km und %d W Schnitt auf %s. Nicht weltbewegend, aber immerhin warst du nicht auf dem Sofa." % [mins, km, avg_w, route]
-				if recs > 0:
-					review += " Und %d neue Bestmarke%s — okay, ich bin ganz minimal beeindruckt." % [recs, "n" if recs > 1 else ""]
-				suggestion = "Nächstes Mal: Ausnahmsweise locker ausrollen, damit du nicht wieder über den Berg jammerst." if hard else "Nächstes Mal: Such dir eine steilere Strecke, die Kassette soll auch mal arbeiten."
-			else:
-				review = "%d minutes, %.1f km, and %d W average on %s. Not breaking any physics laws, but at least you beat the sofa." % [mins, km, avg_w, route]
-				if recs > 0:
-					review += " And %d new record%s — fine, I'm mildly impressed." % [recs, "s" if recs > 1 else ""]
-				suggestion = "Next ride: take an easy spin so you can't blame tired legs next time." if hard else "Next ride: pick a hillier route so your smaller gears remember they exist."
+			match lang:
+				"de":
+					review = "%d Minuten, %.1f km und %d W Schnitt auf %s. Nicht weltbewegend, aber immerhin warst du nicht auf dem Sofa." % [mins, km, avg_w, route]
+					if recs > 0:
+						review += " Und %d neue Bestmarke%s — okay, ich bin ganz minimal beeindruckt." % [recs, "n" if recs > 1 else ""]
+					suggestion = "Nächstes Mal: Ausnahmsweise locker ausrollen, damit du nicht wieder über den Berg jammerst." if hard else "Nächstes Mal: Such dir eine steilere Strecke, die Kassette soll auch mal arbeiten."
+				"fr":
+					review = "%d minutes, %.1f km et %d W de moyenne sur %s. Pas de quoi défier la physique, mais tu as battu le canapé." % [mins, km, avg_w, route]
+					if recs > 0:
+						review += (" Et %d nouveaux records — bon, je suis très légèrement impressionné." % recs) if recs > 1 else " Et 1 nouveau record — bon, je suis très légèrement impressionné."
+					suggestion = "Prochaine sortie : tourne les jambes cool, histoire de ne pas mettre ça sur le compte de la fatigue la prochaine fois." if hard else "Prochaine sortie : choisis un parcours plus vallonné, ta cassette s'ennuie."
+				"it":
+					review = "%d minuti, %.1f km e %d W di media su %s. Nessuna legge fisica infranta, ma almeno hai battuto il divano." % [mins, km, avg_w, route]
+					if recs > 0:
+						review += (" E %d nuovi record — ok, sono vagamente impressionato." % recs) if recs > 1 else " E 1 nuovo record — ok, sono vagamente impressionato."
+					suggestion = "Prossimo giro: pedala facile, così la prossima volta non dai la colpa alle gambe stanche." if hard else "Prossimo giro: scegli un percorso più mosso, così i pignoni grandi si ricordano di esistere."
+				"es":
+					review = "%d minutos, %.1f km y %d W de media en %s. No rompes las leyes de la física, pero al menos le has ganado al sofá." % [mins, km, avg_w, route]
+					if recs > 0:
+						review += (" Y %d nuevos récords — vale, estoy ligeramente impresionado." % recs) if recs > 1 else " Y 1 nuevo récord — vale, estoy ligeramente impresionado."
+					suggestion = "Próxima salida: rueda suave para que no puedas culpar a las piernas cansadas." if hard else "Próxima salida: elige una ruta más dura para que tus piñones grandes recuerden que existen."
+				_:
+					review = "%d minutes, %.1f km, and %d W average on %s. Not breaking any physics laws, but at least you beat the sofa." % [mins, km, avg_w, route]
+					if recs > 0:
+						review += " And %d new record%s — fine, I'm mildly impressed." % [recs, "s" if recs > 1 else ""]
+					suggestion = "Next ride: take an easy spin so you can't blame tired legs next time." if hard else "Next ride: pick a hillier route so your smaller gears remember they exist."
 	return {character = ch, review = review, suggestion = suggestion, from_ai = false}

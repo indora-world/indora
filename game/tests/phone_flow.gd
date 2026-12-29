@@ -75,7 +75,7 @@ func _tabs(check: Callable) -> void:
 	check.call("settings: both have the rest", ["SET_TAB_RIDE", "SET_TAB_GRAPHICS", "SET_TAB_AUDIO", "SET_TAB_ONLINE"].all(func(t: String) -> bool: return phone.has(t) and pc.has(t)))
 	var missing := PackedStringArray()
 	var old := TranslationServer.get_locale()
-	for locale: String in ["en", "de"]:
+	for locale: String in Settings.LANGUAGES:
 		TranslationServer.set_locale(locale)
 		for key: String in ["SET_TAB_ABOUT", "SETUP_RIDE_SETTINGS", "SETUP_RIDE", "HUD_HINT_TOUCH"]:
 			if str(TranslationServer.translate(key)) == key:
@@ -426,7 +426,7 @@ func _rider_picture(tree: SceneTree, check: Callable) -> void:
 ## The health notice is read in one piece, without scrolling.
 func _health(tree: SceneTree, game: Node, check: Callable) -> void:
 	var locale := TranslationServer.get_locale()
-	for lang: String in ["en", "de"]:
+	for lang: String in Settings.LANGUAGES:
 		TranslationServer.set_locale(lang)
 		var notice := HealthNoticeScreen.new()
 		game.menu.open(notice)

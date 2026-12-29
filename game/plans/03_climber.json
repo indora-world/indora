@@ -1,11 +1,17 @@
 {
  "name": {
   "en": "Climber",
-  "de": "Bergziege"
+  "de": "Bergziege",
+  "fr": "Grimpeur",
+  "it": "Scalatore",
+  "es": "Escalador"
  },
  "description": {
   "en": "Three weeks of strength and long efforts for the mountains.",
-  "de": "Drei Wochen Kraft und lange Belastungen für die Berge."
+  "de": "Drei Wochen Kraft und lange Belastungen für die Berge.",
+  "fr": "Trois semaines de force et d'efforts longs pour la montagne.",
+  "it": "Tre settimane di forza e sforzi lunghi per la montagna.",
+  "es": "Tres semanas de fuerza y esfuerzos largos para la montaña."
  },
  "weeks": [
   [

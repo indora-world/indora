@@ -47,10 +47,10 @@ func build() -> void:
 	_form = scroller(cols, 16)
 	(_form.get_parent().get_parent().get_parent() as Control).size_flags_stretch_ratio = 1.35
 	if first_run:
-		var langs := ["en", "de"]
+		var langs := Settings.LANGUAGES
 		var units := ["metric", "imperial"]
 		_group([
-			Ui.option_row(tr("SET_LANGUAGE"), ["English", "Deutsch"], maxi(0, langs.find(TranslationServer.get_locale().substr(0, 2))), func(i: int) -> void:
+			Ui.option_row(tr("SET_LANGUAGE"), Settings.LANGUAGE_NAMES, maxi(0, langs.find(Settings.supported_lang())), func(i: int) -> void:
 				Settings.language = langs[i]
 				Settings.apply_language()
 				Settings.save_settings()

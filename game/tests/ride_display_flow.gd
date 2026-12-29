@@ -33,14 +33,14 @@ func run(tree: SceneTree, report: Callable) -> void:
 	_check = report
 	tree.root.size = Vector2i(1920, 1080)
 	_test_contrast()
-	for lang: String in ["en", "de"]:
+	for lang: String in Settings.LANGUAGES:
 		TranslationServer.set_locale(lang)
 		await _test_layout(lang)
 	TranslationServer.set_locale("en")
 	await _test_values()
 	await _test_essentials()
 	await _test_online_card()
-	check("every part ran to its end", _finished == 5)
+	check("every part ran to its end", _finished == Settings.LANGUAGES.size() + 3)
 
 
 func _display() -> RideHud:

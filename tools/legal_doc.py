@@ -23,6 +23,12 @@ LANGUAGES = [
      "The same texts are in the game under Settings → About & legal. The health notice is also shown each time the game starts."),
     ("de", "Deutsch",
      "Dieselben Texte stehen im Spiel unter Einstellungen → Info & Recht. Der Gesundheitshinweis erscheint außerdem bei jedem Start."),
+    ("fr", "Français",
+     "Les mêmes textes se trouvent dans le jeu sous Paramètres → À propos et mentions légales. L'avis de santé s'affiche également à chaque démarrage du jeu."),
+    ("it", "Italiano",
+     "Gli stessi testi si trovano nel gioco in Impostazioni → Informazioni e note legali. L'avviso sulla salute viene mostrato anche a ogni avvio del gioco."),
+    ("es", "Español",
+     "Los mismos textos se encuentran en el juego en Ajustes → Información y avisos legales. El aviso de salud también se muestra cada vez que se inicia el juego."),
 ]
 
 

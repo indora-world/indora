@@ -1,11 +1,17 @@
 {
  "name": {
   "en": "Easy return",
-  "de": "Sanfter Wiedereinstieg"
+  "de": "Sanfter Wiedereinstieg",
+  "fr": "Reprise en douceur",
+  "it": "Rientro graduale",
+  "es": "Vuelta progresiva"
  },
  "description": {
   "en": "Three gentle, seated weeks back into riding after a longer break, from 15-minute spins to steady endurance. If you stopped because of an illness, an injury or an operation, ask your doctor first.",
-  "de": "Drei sanfte Wochen im Sitzen zurück aufs Rad nach einer längeren Pause, von 15 Minuten bis zur ruhigen Ausdauer. War eine Krankheit, Verletzung oder Operation der Grund, frag zuerst deine Ärztin oder deinen Arzt."
+  "de": "Drei sanfte Wochen im Sitzen zurück aufs Rad nach einer längeren Pause, von 15 Minuten bis zur ruhigen Ausdauer. War eine Krankheit, Verletzung oder Operation der Grund, frag zuerst deine Ärztin oder deinen Arzt.",
+  "fr": "Trois semaines douces, assis, pour reprendre le vélo après une longue pause, de 15 minutes tranquilles jusqu'à l'endurance régulière. Si votre arrêt était dû à une maladie, une blessure ou une opération, demandez d'abord l'avis de votre médecin.",
+  "it": "Tre settimane dolci da seduto per tornare in sella dopo una lunga pausa, da 15 minuti leggeri fino all'endurance costante. Se ti sei fermato per malattia, infortunio o intervento, consulta prima il tuo medico.",
+  "es": "Tres semanas suaves y sentado para volver a pedalear tras un parón largo, desde rodajes de 15 minutos hasta resistencia constante. Si paraste por una enfermedad, una lesión o una operación, consulta antes a tu médico."
  },
  "weeks": [
   [

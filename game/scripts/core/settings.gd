@@ -13,6 +13,8 @@ const BUSES := ["Ride", "Ambience", "UI", "Cues"]
 const TRIM_DB := {"Ride": -4.0, "Ambience": -4.0, "UI": -5.0, "Cues": -3.0}
 const QUALITY_NAMES := ["QUALITY_LOW", "QUALITY_MEDIUM", "QUALITY_HIGH", "QUALITY_ULTRA"]
 const FPS_CAPS := [0, 60, 120]
+const LANGUAGES := ["en", "de", "fr", "it", "es"]
+const LANGUAGE_NAMES := ["English", "Deutsch", "Français", "Italiano", "Español"]
 const MUSIC_DUCK_MODES := ["off", "6db", "12db", "18db", "mute"]
 const MUSIC_DUCK_DB := {"off": 0.0, "6db": 6.0, "12db": 12.0, "18db": 18.0, "mute": 0.0}
 
@@ -584,6 +586,12 @@ func set_music_playing(playing: bool) -> void:
 func apply_language() -> void:
 	if language != "":
 		TranslationServer.set_locale(language)
+
+
+## Returns the 2-letter supported language code for `locale` (or the active locale), falling back to "en".
+static func supported_lang(locale := "") -> String:
+	var code := (locale if locale != "" else TranslationServer.get_locale()).substr(0, 2).to_lower()
+	return code if LANGUAGES.has(code) else "en"
 
 
 func apply_display() -> void:

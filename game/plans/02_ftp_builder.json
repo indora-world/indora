@@ -1,11 +1,17 @@
 {
  "name": {
   "en": "FTP builder",
-  "de": "FTP-Aufbau"
+  "de": "FTP-Aufbau",
+  "fr": "Développement FTP",
+  "it": "Costruzione FTP",
+  "es": "Desarrollo de FTP"
  },
  "description": {
   "en": "Four weeks of sweet spot and threshold work, finishing with a retest.",
-  "de": "Vier Wochen Sweet-Spot- und Schwellentraining, am Ende ein neuer Test."
+  "de": "Vier Wochen Sweet-Spot- und Schwellentraining, am Ende ein neuer Test.",
+  "fr": "Quatre semaines de travail au sweet spot et au seuil, conclues par un nouveau test.",
+  "it": "Quattro settimane di lavoro in sweet spot e soglia, concluse con un nuovo test.",
+  "es": "Cuatro semanas de trabajo en sweet spot y umbral, terminando con un nuevo test."
  },
  "weeks": [
   [

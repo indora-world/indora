@@ -352,7 +352,7 @@ func _consent_in_ride(tree: SceneTree, game: Node, check: Callable) -> void:
 ## at once on a computer, in both languages.
 func _first_page(tree: SceneTree, game: Node, check: Callable) -> void:
 	var lang := TranslationServer.get_locale()
-	for l: String in ["en", "de"]:
+	for l: String in Settings.LANGUAGES:
 		TranslationServer.set_locale(l)
 		var page := ProfileScreen.new()
 		page.first_run = true
@@ -425,8 +425,11 @@ func _licences(tree: SceneTree, game: Node, check: Callable) -> void:
 		var cells := csv.get_csv_line()
 		if cells.size() >= 3 and cells[0] == "HELP_CREDITS_TEXT":
 			credits = cells
-	check.call("licences: the CC BY credits carry the licence link, in both languages",
-		credits.size() == 3 and credits[1].contains("creativecommons.org/licenses/by/4.0") and credits[2].contains("creativecommons.org/licenses/by/4.0"))
+	var all_cc_by := credits.size() == Settings.LANGUAGES.size() + 1
+	for i in range(1, credits.size()):
+		if not credits[i].contains("creativecommons.org/licenses/by/4.0"):
+			all_cc_by = false
+	check.call("licences: the CC BY credits carry the licence link, in every language", all_cc_by)
 	var help := HelpScreen.new()
 	game.menu.open(help)
 	await tree.process_frame
@@ -467,7 +470,7 @@ func _legal(tree: SceneTree, game: Node, check: Callable) -> void:
 	var missing: Array[String] = []
 	var spoiled: Array[String] = []
 	var email := RegEx.create_from_string("[\\w.+-]+@[\\w-]+\\.[\\w.-]*\\w")
-	for loc: String in ["en", "de"]:
+	for loc: String in Settings.LANGUAGES:
 		var t := TranslationServer.get_translation_object(loc)
 		for key: String in LegalNotices.keys():
 			var text := str(t.get_message(key)).strip_edges()

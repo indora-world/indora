@@ -419,7 +419,7 @@ func _handle_http_request(p: StreamPeerTCP, method: String, path: String, query:
 		return false
 	if method == "GET" and path == "/api/info":
 		var lang := TranslationServer.get_locale().substr(0, 2).to_lower()
-		if lang != "de":
+		if not ["en", "de", "fr", "it", "es"].has(lang):
 			lang = "en"
 		var settings_node := get_node_or_null("/root/Settings")
 		var units := str(settings_node.get("units")) if settings_node != null else "metric"

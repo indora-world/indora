@@ -139,3 +139,207 @@ Brich sofort ab bei Schmerzen oder Enge in der Brust, Schwindel, Übelkeit, unge
 Wärme dich auf, trinke genug, lüfte den Raum und achte auf einen festen Stand deiner Geräte. Wo dein Gerät den Widerstand selbst bestimmt, etwa im ERG-Modus oder an Anstiegen, senke die Intensität oder höre auf, wenn er zu hoch ist.
 
 Leistung, Herzfrequenzzonen, Kalorien und andere Werte in Indora sind Schätzungen für das Training. Indora ist kein Medizinprodukt und gibt keine medizinische Beratung. Du entscheidest, wie hart du trainierst.
+
+## Français
+
+Les mêmes textes se trouvent dans le jeu sous Paramètres → À propos et mentions légales. L'avis de santé s'affiche également à chaque démarrage du jeu.
+
+### Mentions légales
+
+Fournisseur selon § 5 DDG : Indora GbR, Hauptstraße 57b, 63927 Bürgstadt, Allemagne.
+
+Associés habilités à représenter la société : Florian Fürst et Brendan Le Foll.
+
+Contact : info@indora.world
+
+### Politique de confidentialité
+
+**Responsable du traitement**
+
+Indora GbR, Hauptstraße 57b, 63927 Bürgstadt (voir les mentions légales). Questions sur vos données : privacy@indora.world.
+
+**Sur votre appareil**
+
+Votre profil, vos sorties, vos paramètres et les données de vos capteurs, y compris la fréquence cardiaque, restent sur votre appareil. Indora ne comporte ni analyse ni suivi. L'écran d'accueil demande à notre serveur combien de cyclistes sont en ligne. Comme pour toute connexion, le serveur voit votre adresse IP ; ce qui en est conservé est décrit sous « Hébergement et journal d'accès ». Pour désactiver cela, effacez l'adresse du serveur dans Paramètres → En ligne.
+
+**Rouler en ligne (facultatif)**
+
+Lorsque vous roulez en ligne, le jeu crée un compte sur le serveur Indora. Le serveur enregistre un identifiant de compte et un identifiant d'appareil aléatoires, votre nom affiché, la couleur de votre tenue et votre personnage, les dates de création et de dernière connexion du compte, ainsi qu'un secret d'appareil aléatoire et des jetons de connexion, le secret et les jetons uniquement sous forme de hachage. Pendant la sortie, votre position, vitesse, puissance et cadence sont transmises au serveur et aux autres cyclistes de votre sortie, qui voient aussi votre nom, votre tenue et votre personnage. Votre poids est envoyé au serveur pour chaque sortie afin de vérifier la plausibilité entre puissance et vitesse ; les autres cyclistes ne le voient pas. Les cyclistes dont les valeurs ne concordent pas sont marqués comme non vérifiés pour les autres. Les valeurs de sortie, le poids et les messages du chat n'existent qu'en mémoire pendant que vous roulez et ne sont pas enregistrés. La fréquence cardiaque n'est jamais envoyée. Votre compte ne contient ni adresse e-mail ni adresse IP, et le journal du serveur de jeu ne nomme aucun cycliste.
+
+**Finalité, base légale, durée de conservation**
+
+Nous traitons les données du compte pour fournir le mode en ligne que vous demandez (art. 6, par. 1, point b du RGPD). La puissance, la cadence et le poids peuvent révéler des informations sur votre santé. Nous ne les traitons qu'avec votre consentement explicite (art. 6, par. 1, point a et art. 9, par. 2, point a du RGPD), demandé par le jeu avant votre première sortie avec d'autres ; si vous avez moins de 16 ans, un parent ou tuteur légal doit donner son accord. Afficher le nombre de cyclistes, détecter les pannes et protéger le service contre les abus constituent nos intérêts légitimes (art. 6, par. 1, point f du RGPD). C'est l'objet du journal d'accès ; pour bloquer les afflux de requêtes, elles sont aussi comptées par adresse IP, uniquement en mémoire. Les données du compte sont conservées jusqu'à leur suppression par vos soins (Paramètres → En ligne → Supprimer le compte en ligne) ou après 12 mois sans connexion. Les jetons de connexion expirent après 30 jours. Les données supprimées peuvent subsister jusqu'à sept semaines dans les sauvegardes de notre hébergeur.
+
+**Hébergement et journal d'accès**
+
+Le serveur est hébergé par un prestataire établi en Allemagne, qui traite les données pour notre compte et gère les données de connexion telles que les adresses IP pour exploiter son réseau. Pour chaque requête du jeu, un journal d'accès enregistre l'heure, l'adresse demandée, le résultat, sa taille et sa durée, la version du moteur de jeu, votre système d'exploitation et votre adresse IP sous forme raccourcie (pour IPv4 uniquement les deux premiers des quatre segments, pour IPv6 les deux premiers sur huit). Les entrées sont supprimées au plus tard après 8 jours. Nous ne vendons aucune donnée et ne les transmettons pas à des tiers.
+
+**Si vous nous écrivez**
+
+Si vous écrivez à l'une de nos adresses, nous utilisons votre adresse e-mail et votre message pour vous répondre (art. 6, par. 1, point f du RGPD ; demandes relatives à vos droits : art. 6, par. 1, point c du RGPD). Notre fournisseur de messagerie les traite pour notre compte. Nous les supprimons une fois la demande réglée, sauf obligation légale de conservation.
+
+**Services que vous connectez**
+
+Home Assistant, MQTT, les liens de calendrier, Microsoft Teams et les commandes multimédias du système connectent directement votre appareil aux services que vous configurez. Les pochettes d'album sont chargées depuis l'adresse web indiquée par votre lecteur audio, par exemple auprès du service musical qui voit alors votre adresse IP. Si vous associez un téléphone comme télécommande, vos valeurs de sortie, y compris la fréquence cardiaque, lui sont envoyées directement et sans chiffrement sur votre propre réseau. Indora ne reçoit rien de tout cela ; les politiques de confidentialité de ces services s'appliquent. Si vous saisissez l'adresse d'un autre serveur de jeu, son exploitant est responsable des données qui y transitent.
+
+**Vos droits**
+
+Vous pouvez demander l'accès, la rectification, l'effacement, la limitation et la portabilité de vos données (art. 15–20 du RGPD). Vous pouvez retirer votre consentement à tout moment dans Paramètres → En ligne ; le traitement effectué jusqu'alors reste licite. Cette même page affiche les données enregistrées à votre sujet et permet de supprimer votre compte. Pour toute autre demande, écrivez à privacy@indora.world en indiquant l'identifiant de compte affiché sur cette page : nous n'avons aucun autre moyen de retrouver votre compte. Vous pouvez introduire une réclamation auprès d'une autorité de contrôle, par exemple le Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach. Rouler en ligne est facultatif : cela ne fonctionne pas sans ces données, mais tout le reste du jeu oui.
+
+**Droit d'opposition (art. 21 RGPD)**
+
+Vous pouvez vous opposer à tout moment, pour des raisons tenant à votre situation particulière, au traitement fondé sur notre intérêt légitime (art. 6, par. 1, point f du RGPD). Écrivez à privacy@indora.world.
+
+### Règles pour rouler ensemble
+
+Les autres voient votre nom et vos messages dans le chat. Sont interdits : insultes, haine, menaces et harcèlement, contenus sexuels ou illégaux, publicité, données personnelles d'autrui et valeurs de puissance falsifiées.
+
+Signalez un nom ou un message à conduct@indora.world, en anglais ou en allemand : ce que vous avez vu, quand et sur quelle carte. Une personne lit chaque signalement et y répond. Vous pouvez masquer le chat dans Paramètres → En ligne.
+
+En cas d'infraction à ces règles, vous pouvez perdre votre nom ou votre compte en ligne. Si cela vous arrive et que vous n'êtes pas d'accord, écrivez à la même adresse et nous réexaminerons la décision.
+
+### Avis de santé
+
+Le sport en intérieur est exigeant. Consultez un médecin avant de commencer, surtout en cas de trouble cardiaque ou vasculaire, hypertension, diabète, asthme, blessure, maladie, grossesse, traitement ou longue pause.
+
+Arrêtez aussitôt en cas de douleur ou d’oppression thoracique, vertiges, nausées, essoufflement anormal ou autre douleur, et consultez un médecin si cela persiste.
+
+Échauffez-vous, buvez assez, aérez la pièce et vérifiez la stabilité du matériel. Quand il règle la résistance (ERG, côtes), baissez l’intensité ou arrêtez si c’est trop dur.
+
+Puissance, zones cardiaques, calories et autres valeurs dans Indora sont des estimations d’entraînement. Indora n’est pas un dispositif médical et ne donne aucun avis médical : vous décidez de l’effort.
+
+## Italiano
+
+Gli stessi testi si trovano nel gioco in Impostazioni → Informazioni e note legali. L'avviso sulla salute viene mostrato anche a ogni avvio del gioco.
+
+### Note legali
+
+Fornitore ai sensi del § 5 DDG: Indora GbR, Hauptstraße 57b, 63927 Bürgstadt, Germania.
+
+Soci autorizzati a rappresentare la società: Florian Fürst e Brendan Le Foll.
+
+Contatto: info@indora.world
+
+### Informativa sulla privacy
+
+**Titolare del trattamento**
+
+Indora GbR, Hauptstraße 57b, 63927 Bürgstadt (vedi note legali). Domande sui tuoi dati: privacy@indora.world.
+
+**Sul tuo dispositivo**
+
+Il tuo profilo, le uscite, le impostazioni e i dati dei sensori, inclusa la frequenza cardiaca, restano sul tuo dispositivo. Indora non contiene analisi né tracciamento. La schermata iniziale chiede al nostro server quanti ciclisti sono online. Come per ogni connessione, il server vede il tuo indirizzo IP; ciò che ne viene conservato è descritto in «Hosting e registro di accesso». Per disattivarlo, cancella l'indirizzo del server in Impostazioni → Online.
+
+**Pedalare online (facoltativo)**
+
+Quando pedali online, il gioco crea un account sul server Indora. Il server memorizza un ID account e un ID dispositivo casuali, il tuo nome visualizzato, il colore della divisa e la figura del ciclista, quando l'account è stato creato e l'ultimo accesso, oltre a un segreto dispositivo casuale e token di accesso, segreto e token solo in forma di hash. Mentre pedali, posizione, velocità, potenza e cadenza vengono inviati al server e agli altri ciclisti della tua uscita, che vedono anche il tuo nome, divisa e figura. Il tuo peso viene inviato al server per ogni uscita per verificare che potenza e velocità siano plausibili; gli altri ciclisti non lo vedono. I ciclisti i cui valori non corrispondono vengono contrassegnati come non verificati per gli altri. I dati dell'uscita, il peso e i messaggi di chat esistono solo in memoria mentre pedali e non vengono memorizzati. La frequenza cardiaca non viene mai inviata. Il tuo account non contiene alcun indirizzo e-mail né indirizzo IP, e il registro del server di gioco non nomina alcun ciclista.
+
+**Finalità, base giuridica, conservazione**
+
+Trattiamo i dati dell'account per fornire la pedalata online che richiedi (art. 6, par. 1, lett. b GDPR). Potenza, cadenza e peso possono fornire indicazioni sulla tua salute. Li trattiamo solo con il tuo consenso esplicito (art. 6, par. 1, lett. a e art. 9, par. 2, lett. a GDPR), richiesto dal gioco prima della tua prima uscita con altri; se hai meno di 16 anni, deve acconsentire un genitore o tutore. Mostrare il numero di ciclisti, individuare guasti e proteggere il servizio dagli abusi costituiscono i nostri legittimi interessi (art. 6, par. 1, lett. f GDPR). A questo serve il registro di accesso; per fermare picchi di richieste, queste vengono anche contate per indirizzo IP, solo in memoria. I dati dell'account sono conservati finché non li elimini (Impostazioni → Online → Elimina account online) o finché non trascorrono 12 mesi senza accessi. I token di accesso scadono dopo 30 giorni. I dati eliminati possono rimanere nei backup del nostro provider di hosting fino a sette settimane.
+
+**Hosting e registro di accesso**
+
+Il server è ospitato presso un provider di hosting con sede in Germania, che tratta i dati per nostro conto e gestisce i dati di connessione come gli indirizzi IP per far funzionare la propria rete. Per ogni richiesta del gioco, un registro di accesso annota l'orario, l'indirizzo richiesto, l'esito, la dimensione e la durata, la versione del motore di gioco, il sistema operativo e il tuo indirizzo IP in forma abbreviata (per IPv4 solo le prime due delle quattro parti, per IPv6 le prime due di otto). Le voci vengono eliminate al massimo dopo 8 giorni. Non vendiamo dati né li cediamo a terzi.
+
+**Se ci scrivi**
+
+Se scrivi a uno dei nostri indirizzi, usiamo il tuo indirizzo e-mail e il tuo messaggio per risponderti (art. 6, par. 1, lett. f GDPR; richieste sui tuoi diritti: art. 6, par. 1, lett. c GDPR). Il nostro provider di posta elettronica li tratta per nostro conto. Li eliminiamo una volta risolta la questione, salvo obblighi di legge di conservazione.
+
+**Servizi che colleghi**
+
+Home Assistant, MQTT, i link di calendario, Microsoft Teams e i controlli multimediali di sistema collegano il tuo dispositivo direttamente ai servizi che configuri. Le copertine degli album vengono caricate dall'indirizzo web indicato dal tuo lettore musicale, ad esempio dal servizio musicale, che vede il tuo indirizzo IP. Se abbini un telefono come telecomando, i dati della tua uscita, inclusa la frequenza cardiaca, gli vengono inviati direttamente e in chiaro nella tua rete locale. Indora non riceve nulla di tutto questo; si applicano le informative sulla privacy di tali servizi. Se inserisci l'indirizzo di un altro server di gioco, il suo gestore è responsabile dei dati trattati lì.
+
+**I tuoi diritti**
+
+Puoi richiedere accesso, rettifica, cancellazione, limitazione e portabilità dei dati (art. 15–20 GDPR). Puoi revocare il consenso in qualsiasi momento in Impostazioni → Online; il trattamento svolto fino a quel momento resta lecito. La stessa pagina mostra i dati memorizzati su di te ed elimina il tuo account. Per qualsiasi altra richiesta scrivi a privacy@indora.world indicando l'ID account mostrato lì: non abbiamo altro modo per trovare il tuo account. Puoi presentare reclamo a un'autorità di controllo, ad esempio il Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach. Pedalare online è facoltativo: senza questi dati non funziona, ma tutto il resto del gioco sì.
+
+**Diritto di opposizione (art. 21 GDPR)**
+
+Puoi opporti in qualsiasi momento, per motivi connessi alla tua situazione particolare, al trattamento basato sul nostro legittimo interesse (art. 6, par. 1, lett. f GDPR). Scrivi a privacy@indora.world.
+
+### Regole per pedalare insieme
+
+Gli altri vedono il tuo nome e i tuoi messaggi in chat. Non sono ammessi: insulti, odio, minacce e molestie, contenuti sessuali o illeciti, pubblicità, dati personali altrui e valori di potenza falsi.
+
+Segnala un nome o un messaggio a conduct@indora.world, in inglese o tedesco: cosa hai visto, quando e su quale mappa. Una persona legge ogni segnalazione e risponde. Puoi nascondere la chat in Impostazioni → Online.
+
+Chi viola queste regole può perdere il nome o l'account online. Se dovesse capitarti e non sei d'accordo, scrivi allo stesso indirizzo e ricontrolleremo.
+
+### Avviso sulla salute
+
+L’allenamento indoor è intenso. Consulta un medico prima di iniziare, specie con problemi cardiaci o circolatori, ipertensione, diabete, asma, infortuni, malattie, gravidanza, farmaci o dopo una lunga pausa.
+
+Fermati subito in caso di dolore o oppressione al petto, vertigini, nausea, fiato corto anomalo o altri dolori, e chiedi aiuto medico se non passa.
+
+Riscaldati, bevi, arieggia la stanza e verifica che l’attrezzatura sia stabile. Quando regola da sola la resistenza (ERG o salite), riduci l’intensità o fermati se è troppo dura.
+
+Potenza, zone cardiache, calorie e altri valori in Indora sono stime per l’allenamento. Indora non è un dispositivo medico né dà pareri medici: decidi tu quanto spingere.
+
+## Español
+
+Los mismos textos se encuentran en el juego en Ajustes → Información y avisos legales. El aviso de salud también se muestra cada vez que se inicia el juego.
+
+### Aviso legal
+
+Proveedor según § 5 DDG: Indora GbR, Hauptstraße 57b, 63927 Bürgstadt, Alemania.
+
+Socios autorizados para representar a la sociedad: Florian Fürst y Brendan Le Foll.
+
+Contacto: info@indora.world
+
+### Política de privacidad
+
+**Responsable del tratamiento**
+
+Indora GbR, Hauptstraße 57b, 63927 Bürgstadt (ver el aviso legal). Preguntas sobre tus datos: privacy@indora.world.
+
+**En tu dispositivo**
+
+Tu perfil, salidas, ajustes y datos de sensores, incluida la frecuencia cardíaca, permanecen en tu dispositivo. Indora no tiene herramientas de análisis ni rastreo. La pantalla de inicio consulta a nuestro servidor cuántos ciclistas hay en línea. Como en cualquier conexión, el servidor ve tu dirección IP; lo que se conserva se describe en «Alojamiento y registro de acceso». Para desactivarlo, borra la dirección del servidor en Ajustes → En línea.
+
+**Rodar en línea (opcional)**
+
+Cuando ruedas en línea, el juego crea una cuenta en el servidor de Indora. El servidor guarda un ID de cuenta y un ID de dispositivo aleatorios, tu nombre visible, el color de tu equipación y tu figura de ciclista, cuándo se creó la cuenta y cuándo inició sesión por última vez, además de un secreto de dispositivo aleatorio y tokens de inicio de sesión, guardando el secreto y los tokens solo como hash. Mientras pedaleas, tu posición, velocidad, potencia y cadencia se envían al servidor y a los demás ciclistas de tu salida, que también ven tu nombre, equipación y figura. Tu peso se envía al servidor en cada salida para comprobar que potencia y velocidad sean plausibles; los demás ciclistas no lo ven. Los ciclistas cuyos valores no encajan aparecen marcados como no verificados para los demás. Los valores de la salida, el peso y las líneas del chat solo existen en memoria mientras ruedas y no se guardan. La frecuencia cardíaca nunca se envía. Tu cuenta no contiene correo electrónico ni dirección IP, y el registro del servidor de juego no nombra a ningún ciclista.
+
+**Finalidad, base legal y conservación**
+
+Tratamos los datos de la cuenta para ofrecer el modo en línea que solicitas (art. 6.1.b del RGPD). La potencia, la cadencia y el peso pueden revelar información sobre tu salud. Solo los tratamos con tu consentimiento explícito (art. 6.1.a y art. 9.2.a del RGPD), que el juego solicita antes de tu primera salida con otros; si tienes menos de 16 años, debe dar su consentimiento un progenitor o tutor legal. Mostrar el número de ciclistas, detectar fallos y proteger el servicio contra abusos son nuestros intereses legítimos (art. 6.1.f del RGPD). Para ello existe el registro de acceso; para frenar avalanchas de solicitudes, también se cuentan por dirección IP, solo en memoria. Los datos de la cuenta se conservan hasta que los elimines (Ajustes → En línea → Eliminar cuenta en línea) o hasta que pasen 12 meses sin iniciar sesión. Los tokens de inicio de sesión caducan a los 30 días. Los datos eliminados pueden permanecer en las copias de seguridad de nuestro proveedor de alojamiento hasta siete semanas.
+
+**Alojamiento y registro de acceso**
+
+El servidor funciona en un proveedor de alojamiento con sede en Alemania, que trata los datos por cuenta nuestra y gestiona datos de conexión como las direcciones IP para operar su red. Para cada solicitud del juego, un registro de acceso guarda la hora, la dirección solicitada, el resultado, su tamaño y duración, la versión del motor del juego, tu sistema operativo y tu dirección IP de forma acortada (para IPv4 solo las dos primeras de sus cuatro partes, para IPv6 las dos primeras de ocho). Las entradas se eliminan en un plazo máximo de 8 días. No vendemos datos ni los cedemos a terceros.
+
+**Si nos escribes**
+
+Si escribes a alguna de nuestras direcciones, usamos tu dirección de correo electrónico y tu mensaje para responderte (art. 6.1.f del RGPD; solicitudes sobre tus derechos: art. 6.1.c del RGPD). Nuestro proveedor de correo los trata por cuenta nuestra. Los eliminamos una vez resuelto el asunto, salvo que la ley nos obligue a conservarlos.
+
+**Servicios que conectas**
+
+Home Assistant, MQTT, los enlaces de calendario, Microsoft Teams y los controles multimedia del sistema conectan tu dispositivo directamente con los servicios que configures. Las carátulas de álbumes se cargan desde la dirección web que indica tu reproductor de música, por ejemplo en el servicio musical, que ve tu dirección IP. Si emparejas un móvil como mando a distancia, tus valores de salida, incluida la frecuencia cardíaca, se envían directamente y sin cifrar dentro de tu propia red. Indora no recibe nada de esto; se aplican las políticas de privacidad de esos servicios. Si introduces la dirección de otro servidor de juego, su operador es responsable de los datos allí tratados.
+
+**Tus derechos**
+
+Puedes solicitar acceso, rectificación, supresión, limitación y portabilidad de tus datos (art. 15–20 del RGPD). Puedes retirar tu consentimiento en cualquier momento en Ajustes → En línea; el tratamiento previo sigue siendo lícito. Esa misma página muestra los datos guardados sobre ti y permite eliminar tu cuenta. Para cualquier otra consulta, escribe a privacy@indora.world indicando el ID de cuenta que aparece allí: no tenemos otra forma de localizar tu cuenta. Puedes presentar una reclamación ante una autoridad de control, por ejemplo el Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach. Rodar en línea es opcional: no funciona sin estos datos, pero todo lo demás del juego sí.
+
+**Derecho de oposición (art. 21 RGPD)**
+
+Puedes oponerte en cualquier momento, por motivos relacionados con tu situación particular, al tratamiento basado en nuestro interés legítimo (art. 6.1.f del RGPD). Escribe a privacy@indora.world.
+
+### Normas para rodar juntos
+
+Los demás ven tu nombre y tus mensajes del chat. No está permitido: insultos, odio, amenazas y acoso, contenido sexual o ilícito, publicidad, datos personales de terceros y valores de potencia falsos.
+
+Denuncia un nombre o un mensaje en conduct@indora.world, en inglés o alemán: qué viste, cuándo y en qué mapa. Una persona lee cada denuncia y responde. Puedes ocultar el chat en Ajustes → En línea.
+
+Quien incumpla estas normas puede perder su nombre o su cuenta en línea. Si te ocurre y no estás de acuerdo, escribe a la misma dirección y lo revisaremos de nuevo.
+
+### Aviso de salud
+
+El entrenamiento indoor es exigente. Consulta a un médico antes de empezar, sobre todo ante problemas cardíacos o circulatorios, hipertensión, diabetes, asma, lesión, enfermedad, embarazo, medicación o una larga pausa.
+
+Detente al instante si sientes dolor u opresión en el pecho, mareos, náuseas, falta de aire inusual u otro dolor, y busca ayuda médica si no remite.
+
+Calienta, hidrátate, ventila la sala y asegura la estabilidad del equipo. Si regula la resistencia solo (ERG o subidas), baja la intensidad o detente si es demasiado duro.
+
+Potencia, zonas cardíacas, calorías y demás datos de Indora son estimaciones de entrenamiento. Indora no es un dispositivo médico ni da consejo médico: tú decides el esfuerzo.

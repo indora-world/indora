@@ -99,7 +99,7 @@ func _test_defaults_and_line_banks() -> void:
 	_check.call("commentator: at least 60 distinct DE lines", comm_de.size() >= 60 and _unique_count(comm_de) == comm_de.size(),
 		"(%d lines)" % comm_de.size())
 
-	var forbidden := ["fat", "overweight", "weakling", "pathetic", "loser", "fett", "übergewicht", "schwächling", "versager"]
+	var forbidden := RegEx.create_from_string("\\b(fat|overweight|weakling|pathetic|loser|fett|übergewicht|schwächling|versager)\\b")
 	var clean := true
 	var unformatted_ok := true
 	var sample_ctx := {
@@ -107,7 +107,7 @@ func _test_defaults_and_line_banks() -> void:
 		grade_pct = 6.5, record_label = "5-min record", rides_total = 14, secret_name = "Yeti",
 	}
 	for ch: String in CoachLines.ACTIVE_CHARACTERS:
-		for lang: String in ["en", "de"]:
+		for lang: String in Settings.LANGUAGES:
 			var lines := CoachLines.all_lines(ch, lang)
 			_check.call("bank: %s (%s) covers every moment" % [ch, lang],
 				CoachLines.MOMENTS.all(func(m: String) -> bool: return not CoachLines.moment_lines(ch, m, lang).is_empty()),
@@ -116,10 +116,8 @@ func _test_defaults_and_line_banks() -> void:
 				var formatted := CoachLines.format_line(raw, lang, sample_ctx)
 				if formatted.contains("{") or formatted.contains("}") or formatted.strip_edges() == "":
 					unformatted_ok = false
-				var low := formatted.to_lower()
-				for bad: String in forbidden:
-					if low.contains(bad):
-						clean = false
+				if forbidden.search(formatted.to_lower()) != null:
+					clean = false
 	_check.call("bank: all placeholders resolve cleanly", unformatted_ok)
 	_check.call("bank: no weight/body/personal insults", clean)
 
@@ -235,7 +233,7 @@ func _test_offline_reviews_and_cards() -> void:
 		avg_power_w = 195.0, ftp_w = 220.0, climbed_m = 320.0, new_records = 2,
 	}
 	for ch: String in CoachLines.ACTIVE_CHARACTERS:
-		for lang: String in ["en", "de"]:
+		for lang: String in Settings.LANGUAGES:
 			var rev := CoachLines.build_offline_review(ch, summary, lang)
 			_check.call("review: %s (%s) has review & suggestion" % [ch, lang],
 				str(rev.get("review", "")).length() > 15 and str(rev.get("suggestion", "")).length() > 10 and not bool(rev.get("from_ai", true)))
