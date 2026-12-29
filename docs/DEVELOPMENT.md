@@ -411,7 +411,7 @@ deletes results after three days, so keep a copy); only game-ready files go to
   `./test.sh` plus the `server/` cargo checks on Linux, and
   `cargo deny check` in `server/` when dependencies change).
 - Every commit author in a pull request must have signed [CLA.md](../CLA.md),
-  checked automatically by `.github/workflows/cla.yml` (signatures are stored on
-  the `cla-signatures` branch).
+  checked automatically by `.github/workflows/cla.yml` with `tools/cla.py`
+  (signatures are stored on the `cla-signatures` branch).
 - Binary assets are committed directly, without Git LFS. Keep them small, and do
   not commit raw downloads or work in progress.

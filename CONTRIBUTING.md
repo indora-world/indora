@@ -16,8 +16,8 @@ copyright (or, where assignment is not permitted—such as under German law,
 the Indora GbR.
 
 When you open a pull request, the automated **CLA Assistant** workflow checks
-all commit authors. If you have not signed yet, it will prompt you to reply on
-the pull request with:
+you and all commit authors. If you have not signed yet, the check fails; reply on
+the pull request with this sentence and nothing else, and it runs again:
 
 ```text
 I have read the Indora GbR CLA and I agree to it.
