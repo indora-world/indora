@@ -938,6 +938,38 @@ func _coach() -> void:
 			if coach != null:
 				coach.sync_from_settings(), tr("SET_COACH_MAX_REQ_HINT"), W)
 
+	var no_cap_tog := Ui.toggle_row(tr("SET_COACH_NO_TOKEN_CAP"), Settings.coach_ai_no_token_cap, func(on: bool) -> void:
+		Settings.coach_ai_no_token_cap = on
+		Settings.save_settings()
+		if ai != null:
+			ai.no_token_cap = on
+		if coach != null:
+			coach.sync_from_settings(), tr("SET_COACH_NO_TOKEN_CAP_HINT"))
+
+	var match_style_tog := Ui.toggle_row(tr("SET_COACH_MATCH_STYLE"), Settings.coach_ai_match_style, func(on: bool) -> void:
+		Settings.coach_ai_match_style = on
+		Settings.save_settings()
+		if ai != null:
+			ai.match_builtin_style = on
+		if coach != null:
+			coach.sync_from_settings(), tr("SET_COACH_MATCH_STYLE_HINT"))
+
+	var prompt_box := Ui.vbox(4)
+	var prompt_row := HBoxContainer.new()
+	prompt_row.add_theme_constant_override("separation", 12)
+	var prompt_l := Ui.label(tr("SET_COACH_PROMPT"), 18)
+	prompt_l.custom_minimum_size = Vector2(240, 0)
+	prompt_row.add_child(prompt_l)
+	var prompt_e := LineEdit.new()
+	prompt_e.text = Settings.coach_ai_custom_prompt
+	prompt_e.placeholder_text = tr("SET_COACH_PROMPT_PLACEHOLDER")
+	prompt_e.max_length = CoachAi.MAX_CUSTOM_PROMPT_CHARS
+	prompt_e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prompt_e.custom_minimum_size = Vector2(280, 40)
+	prompt_row.add_child(prompt_e)
+	prompt_box.add_child(prompt_row)
+	prompt_box.add_child(Ui.wrapped(tr("SET_COACH_PROMPT_HINT"), 15))
+
 	var act_row := Ui.hbox(12)
 	var test_b := Ui.button(tr("SET_COACH_TEST"), 200, 16)
 	test_b.custom_minimum_size = Vector2(200, 40)
@@ -950,7 +982,7 @@ func _coach() -> void:
 	var ai_reply := Ui.wrapped("", 15, Ui.SOFT)
 	ai_reply.visible = false
 
-	_group(tr("SET_COACH_AI_CAP"), [ai_tog, url_row, model_row, key_row, max_req_row, act_row, ai_status, ai_reply], tr("SET_COACH_AI_ABOUT"))
+	_group(tr("SET_COACH_AI_CAP"), [ai_tog, url_row, model_row, key_row, max_req_row, no_cap_tog, match_style_tog, prompt_box, act_row, ai_status, ai_reply], tr("SET_COACH_AI_ABOUT"))
 
 	var refresh_ai := func() -> void:
 		if not is_instance_valid(ai_status):
@@ -988,12 +1020,19 @@ func _coach() -> void:
 			ai.api_key = t.strip_edges()
 			ai.save_secrets()
 		refresh_ai.call())
+	prompt_e.text_changed.connect(func(t: String) -> void:
+		Settings.coach_ai_custom_prompt = CoachAi.sanitize_custom_prompt(t)
+		if ai != null:
+			ai.custom_prompt = Settings.coach_ai_custom_prompt)
 	test_b.pressed.connect(func() -> void:
 		Settings.save_settings()
 		if ai == null:
 			return
 		ai.base_url = Settings.coach_ai_url
 		ai.model = Settings.coach_ai_model
+		ai.no_token_cap = Settings.coach_ai_no_token_cap
+		ai.match_builtin_style = Settings.coach_ai_match_style
+		ai.custom_prompt = Settings.coach_ai_custom_prompt
 		ai.save_secrets()
 		test_b.disabled = true
 		ai_reply.visible = false

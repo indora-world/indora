@@ -16,9 +16,13 @@ const PATH := "user://coach.cfg"
 const LIVE_TIMEOUT := 6.0
 const REVIEW_TIMEOUT := 10.0
 const TEST_TIMEOUT := 8.0
+const LIVE_TIMEOUT_UNCAPPED := 30.0
+const REVIEW_TIMEOUT_UNCAPPED := 45.0
+const TEST_TIMEOUT_UNCAPPED := 30.0
 const MAX_LINE_CHARS := 180
 const MAX_REVIEW_CHARS := 340
 const MAX_SUGGESTION_CHARS := 180
+const MAX_CUSTOM_PROMPT_CHARS := 500
 
 var base_url := "":
 	set(v):
@@ -31,6 +35,9 @@ var base_url := "":
 			connected = false
 			last_error = ""
 var model := ""
+var no_token_cap := false
+var match_builtin_style := false
+var custom_prompt := ""
 var api_key := "":
 	get:
 		return _api_key
@@ -201,8 +208,68 @@ static func build_ride_facts(moment: String, ctx: Dictionary, prefs: Dictionary)
 	return facts
 
 
+## Cleans and caps a user-provided extra style prompt to a single concise line.
+static func sanitize_custom_prompt(raw: String) -> String:
+	var s := raw.replace("\r", " ").replace("\n", " ").strip_edges()
+	while s.contains("  "):
+		s = s.replace("  ", " ")
+	if s.length() > MAX_CUSTOM_PROMPT_CHARS:
+		s = s.substr(0, MAX_CUSTOM_PROMPT_CHARS).strip_edges()
+	return s
+
+
+## Returns formatted example lines from the built-in coach bank so the AI
+## mirrors the selected character's exact voice, humor, and pacing.
+static func style_examples(character: String, lang: String, moment := "", for_review := false) -> Array[String]:
+	var ch := CoachLines.valid(character)
+	if ch == CoachLines.OFF:
+		return []
+	var sample_ctx := {
+		day = "Dienstag" if lang == "de" else "Tuesday",
+		route = "Lake loop",
+		power_w = 215.0,
+		avg_power_w = 205.0,
+		target_w = 220.0,
+		ftp_w = 230.0,
+		grade_pct = 6.2,
+		seconds = 1800.0,
+		distance_m = 16500.0,
+		climbed_m = 240.0,
+		new_records = 1,
+		rides_total = 14,
+		record_label = "5-Min-Leistungsrekord" if lang == "de" else "5-min power record",
+		secret_name = "Seeungeheuer" if lang == "de" else "Lake Monster",
+	}
+	var out: Array[String] = []
+	if for_review:
+		var rev := CoachLines.build_offline_review(ch, sample_ctx, lang)
+		if not rev.is_empty():
+			out.append(JSON.stringify({review = str(rev.review), suggestion = str(rev.suggestion)}))
+		for m: String in ["start", "climb", "record"]:
+			var lines := CoachLines.moment_lines(ch, m, lang)
+			if not lines.is_empty():
+				out.append(CoachLines.format_line(lines[0], lang, sample_ctx))
+		return out
+	var max_lines := 6
+	if moment != "":
+		var same := CoachLines.moment_lines(ch, moment, lang)
+		for i in mini(4, same.size()):
+			out.append(CoachLines.format_line(same[i], lang, sample_ctx))
+	for m: String in ["start", "climb", "record", "steady"]:
+		if out.size() >= max_lines:
+			break
+		if m == moment:
+			continue
+		var lines := CoachLines.moment_lines(ch, m, lang)
+		if not lines.is_empty():
+			out.append(CoachLines.format_line(lines[0], lang, sample_ctx))
+	return out
+
+
 ## System instructions enforcing character, language, safety, and brevity.
-static func system_prompt(character: String, lang: String, for_review := false) -> String:
+## When `use_style_examples` is true, formatted lines from the built-in coach
+## are included so the AI keeps that character's exact voice and humor.
+static func system_prompt(character: String, lang: String, for_review := false, moment := "", use_style_examples := false, extra_prompt := "") -> String:
 	var lang_name := "German" if lang == "de" else "English"
 	var persona := ""
 	match CoachLines.valid(character):
@@ -216,14 +283,36 @@ static func system_prompt(character: String, lang: String, for_review := false) 
 			persona = "You are an overly dramatic sports broadcast commentator treating a lonely indoor ride like a grand world championship final. Never mention real-world places or races."
 		_:
 			persona = "You are an indoor cycling coach."
+	var parts := PackedStringArray([persona])
+	if use_style_examples:
+		var examples := style_examples(character, lang, moment, for_review)
+		if not examples.is_empty():
+			var bullets := PackedStringArray()
+			for ex: String in examples:
+				bullets.append("- " + ex)
+			parts.append(
+				"Match the exact personality, tone, humor, and brevity of these example lines from this coach"
+				+ " (write a fresh response for the ride JSON; do not copy them verbatim or reuse their numbers):\n"
+				+ "\n".join(bullets)
+			)
+	var custom := sanitize_custom_prompt(extra_prompt)
+	if custom != "":
+		parts.append("Additional style instructions from the rider (still follow all safety, language, and output format rules): " + custom)
 	var rules := (
-		" Speak ONLY in %s. Use ONLY the numbers provided in the JSON; never invent metrics. "
+		"Speak ONLY in %s. Use ONLY the numbers provided in the JSON; never invent metrics. "
 		+ "Never give medical advice. Never push the rider harder when moment is 'easing_off' or when they ease off or stop. "
 		+ "You cannot control the trainer or change FTP, plans, or workouts."
 	) % lang_name
+	parts.append(rules)
 	if for_review:
-		return persona + rules + " Reply with compact JSON only: {\"review\": \"<2 short sentences summarizing the ride>\", \"suggestion\": \"<1 concrete next-ride idea>\"}."
-	return persona + rules + " Reply with ONE punchy line (1-2 short sentences, max 140 characters), plain text only, no markdown, no surrounding quotes."
+		parts.append("Reply with compact JSON only: {\"review\": \"<2 short sentences summarizing the ride>\", \"suggestion\": \"<1 concrete next-ride idea>\"}.")
+	else:
+		parts.append("Reply with ONE punchy line (1-2 short sentences, max 140 characters), plain text only, no markdown, no surrounding quotes.")
+	return "\n".join(parts)
+
+
+func _timeout_for(base_s: float, uncapped_s: float) -> float:
+	return uncapped_s if no_token_cap else base_s
 
 
 ## Tests connectivity and model response with a tiny request.
@@ -233,13 +322,14 @@ func test_connection(character := CoachLines.ENCOURAGING, lang := "") -> Diction
 	var body := {
 		model = model.strip_edges(),
 		messages = [
-			{role = "system", content = system_prompt(character, l, false)},
+			{role = "system", content = system_prompt(character, l, false, "start", match_builtin_style, custom_prompt)},
 			{role = "user", content = "Say one short test greeting for this ride JSON: " + JSON.stringify(facts)},
 		],
-		max_tokens = 60,
 		temperature = 0.7,
 	}
-	var r := await _post(body, TEST_TIMEOUT)
+	if not no_token_cap:
+		body["max_tokens"] = 60
+	var r := await _post(body, _timeout_for(TEST_TIMEOUT, TEST_TIMEOUT_UNCAPPED))
 	if not bool(r.ok):
 		connected = false
 		last_error = str(r.error)
@@ -263,13 +353,14 @@ func request_line(character: String, moment: String, facts: Dictionary, lang := 
 	var body := {
 		model = model.strip_edges(),
 		messages = [
-			{role = "system", content = system_prompt(character, l, false)},
+			{role = "system", content = system_prompt(character, l, false, moment, match_builtin_style, custom_prompt)},
 			{role = "user", content = JSON.stringify(facts)},
 		],
-		max_tokens = 80,
 		temperature = 0.85,
 	}
-	var r := await _post(body, LIVE_TIMEOUT)
+	if not no_token_cap:
+		body["max_tokens"] = 80
+	var r := await _post(body, _timeout_for(LIVE_TIMEOUT, LIVE_TIMEOUT_UNCAPPED))
 	if not bool(r.ok):
 		return {ok = false, text = "", error = str(r.error)}
 	var text := _clean_line(_extract_content(r.body), MAX_LINE_CHARS)
@@ -284,13 +375,14 @@ func request_review(character: String, facts: Dictionary, lang := "") -> Diction
 	var body := {
 		model = model.strip_edges(),
 		messages = [
-			{role = "system", content = system_prompt(character, l, true)},
+			{role = "system", content = system_prompt(character, l, true, "finish", match_builtin_style, custom_prompt)},
 			{role = "user", content = JSON.stringify(facts)},
 		],
-		max_tokens = 180,
 		temperature = 0.7,
 	}
-	var r := await _post(body, REVIEW_TIMEOUT)
+	if not no_token_cap:
+		body["max_tokens"] = 180
+	var r := await _post(body, _timeout_for(REVIEW_TIMEOUT, REVIEW_TIMEOUT_UNCAPPED))
 	if not bool(r.ok):
 		return {ok = false, review = "", suggestion = "", error = str(r.error)}
 	var raw := _extract_content(r.body).strip_edges()
@@ -353,6 +445,33 @@ static func _text_of(v: Variant) -> String:
 	return out
 
 
+## Strips `<think>...</think>` reasoning blocks emitted by thinking models so
+## internal reasoning never appears on the HUD or breaks JSON parsing. An
+## unclosed `<think>` block is dropped to the end of the string.
+static func _strip_thinking(raw: String) -> String:
+	var s := raw
+	while true:
+		var open := s.findn("<think>")
+		var close := s.findn("</think>")
+		if open >= 0 and (close < 0 or open < close):
+			var match_close := s.findn("</think>", open + 7)
+			if match_close < 0:
+				s = s.substr(0, open)
+				break
+			var before := s.substr(0, open)
+			var after := s.substr(match_close + 8)
+			var sep := " " if before != "" and after != "" \
+				and not before.ends_with(" ") and not before.ends_with("\n") \
+				and not after.begins_with(" ") and not after.begins_with("\n") else ""
+			s = before + sep + after
+		elif close >= 0:
+			# Some chat templates inject `<think>` in the prompt so the reply starts mid-thought.
+			s = s.substr(close + 8)
+		else:
+			break
+	return s.strip_edges()
+
+
 static func _extract_content(body: Variant) -> String:
 	if not (body is Dictionary):
 		return ""
@@ -363,11 +482,11 @@ static func _extract_content(body: Variant) -> String:
 		if first is Dictionary:
 			var msg: Variant = (first as Dictionary).get("message")
 			if msg is Dictionary:
-				return _text_of((msg as Dictionary).get("content"))
+				return _strip_thinking(_text_of((msg as Dictionary).get("content")))
 			if (first as Dictionary).has("text"):
-				return _text_of((first as Dictionary).get("text"))
+				return _strip_thinking(_text_of((first as Dictionary).get("text")))
 	if d.has("message") and d.message is Dictionary:
-		return _text_of((d.message as Dictionary).get("content"))
+		return _strip_thinking(_text_of((d.message as Dictionary).get("content")))
 	return ""
 
 

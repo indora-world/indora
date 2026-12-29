@@ -40,11 +40,53 @@ func _test_answers_without_text() -> void:
 	var none := CoachAi._parse_review('{"review":null,"suggestion":"Rest."}')
 	_check.call("AI review without a review is no answer", none.review == "", str(none))
 
+	# Thinking models may emit <think>...</think> blocks or start mid-thought before </think>.
+	var thought_line := CoachAi._extract_content({choices = [{message = {content = "<think>Analyzing 210 W climb...</think>\nKeep spinning smoothly!"}}]})
+	_check.call("thinking: strips <think>...</think> block", thought_line == "Keep spinning smoothly!", thought_line)
+	var mid_thought := CoachAi._extract_content({choices = [{message = {content = "Prompt injected think tag...\n</think>\nHold that cadence!"}}]})
+	_check.call("thinking: strips leading text before stray </think>", mid_thought == "Hold that cadence!", mid_thought)
+	var unclosed := CoachAi._extract_content({choices = [{message = {content = "<think>ran out of room before closing"}}]})
+	_check.call("thinking: unclosed <think> yields empty answer", unclosed == "", unclosed)
+	var multi_thought := CoachAi._extract_content({choices = [{message = {content = "<THINK>a</THINK>Great<think>b</think>climb!"}}]})
+	_check.call("thinking: strips multiple/uppercase think blocks", multi_thought == "Great climb!", multi_thought)
+	var thought_rev_raw := CoachAi._extract_content({choices = [{message = {content = "<think>checking numbers</think>\n{\"review\":\"Strong climb.\",\"suggestion\":\"Easy spin.\"}"}}]})
+	var thought_rev := CoachAi._parse_review(thought_rev_raw)
+	_check.call("thinking: review JSON parses after stripping <think>",
+		thought_rev.review == "Strong climb." and thought_rev.suggestion == "Easy spin.", str(thought_rev))
+
+	# Style examples & custom prompt behavior.
+	var ex_en := CoachAi.style_examples(CoachLines.INSULTING, "en", "climb", false)
+	var ex_de := CoachAi.style_examples(CoachLines.COMMENTATOR, "de", "record", false)
+	var ex_rev := CoachAi.style_examples(CoachLines.FRIENDLY, "en", "finish", true)
+	_check.call("style examples: insulting EN climb has formatted examples without placeholders",
+		ex_en.size() >= 4 and ex_en.all(func(line: String) -> bool: return not line.contains("{") and not line.contains("}")),
+		"(%d lines)" % ex_en.size())
+	_check.call("style examples: commentator DE record has German examples",
+		ex_de.size() >= 4 and ex_de[0].contains("Rekord") or (ex_de.size() >= 4 and ex_de[0].contains("UHREN")),
+		ex_de[0] if not ex_de.is_empty() else "")
+	_check.call("style examples: review mode includes example JSON",
+		not ex_rev.is_empty() and ex_rev[0].contains("\"review\"") and ex_rev[0].contains("\"suggestion\""),
+		ex_rev[0] if not ex_rev.is_empty() else "")
+	var plain_prompt := CoachAi.system_prompt(CoachLines.INSULTING, "en", false, "climb", false, "")
+	var styled_prompt := CoachAi.system_prompt(CoachLines.INSULTING, "en", false, "climb", true, "Mention cadence often.")
+	_check.call("system prompt: default omits style examples and custom prompt",
+		not plain_prompt.contains("example lines from this coach") and not plain_prompt.contains("Additional style instructions"))
+	_check.call("system prompt: match style + custom prompt injects examples, custom text, and keeps rules",
+		styled_prompt.contains("example lines from this coach")
+		and styled_prompt.contains(ex_en[0])
+		and styled_prompt.contains("Mention cadence often.")
+		and styled_prompt.contains("Speak ONLY in English")
+		and styled_prompt.contains("Never give medical advice"))
+	var long_custom := CoachAi.sanitize_custom_prompt("a".repeat(CoachAi.MAX_CUSTOM_PROMPT_CHARS + 80))
+	_check.call("custom prompt: clamped to max length", long_custom.length() == CoachAi.MAX_CUSTOM_PROMPT_CHARS)
+
 
 func _test_defaults_and_line_banks() -> void:
 	var SettingsScript: GDScript = load("res://scripts/core/settings.gd")
 	var s: Node = SettingsScript.new()
-	_check.call("default: coach is off by default", s.coach_character == CoachLines.OFF and not s.coach_ai_enabled)
+	_check.call("default: coach is off by default",
+		s.coach_character == CoachLines.OFF and not s.coach_ai_enabled
+		and not s.coach_ai_no_token_cap and not s.coach_ai_match_style and s.coach_ai_custom_prompt == "")
 	_check.call("default: all privacy opt-ins are off by default",
 		not s.coach_share_name and not s.coach_share_weight
 		and not s.coach_share_hr and not s.coach_share_history)
@@ -92,6 +134,9 @@ func _test_settings_roundtrip() -> void:
 	s.coach_ai_url = "http://127.0.0.1:11434/v1"
 	s.coach_ai_model = "llama3.2"
 	s.coach_ai_max_requests = 18
+	s.coach_ai_no_token_cap = true
+	s.coach_ai_match_style = true
+	s.coach_ai_custom_prompt = "Keep it dry and mention cadence."
 	s.coach_share_hr = true
 	s.save_settings(tmp)
 	s.free()
@@ -102,7 +147,9 @@ func _test_settings_roundtrip() -> void:
 	_check.call("settings: coach fields round-trip cleanly",
 		s2.coach_character == CoachLines.COMMENTATOR and s2.coach_ai_enabled
 		and s2.coach_ai_url == "http://127.0.0.1:11434/v1" and s2.coach_ai_model == "llama3.2"
-		and s2.coach_ai_max_requests == 18 and s2.coach_share_hr and not s2.coach_share_name)
+		and s2.coach_ai_max_requests == 18 and s2.coach_ai_no_token_cap
+		and s2.coach_ai_match_style and s2.coach_ai_custom_prompt == "Keep it dry and mention cadence."
+		and s2.coach_share_hr and not s2.coach_share_name)
 	var raw_cfg := FileAccess.get_file_as_string(tmp)
 	_check.call("settings: settings.cfg never stores api_key", not raw_cfg.contains("api_key"))
 	s2.free()
@@ -306,7 +353,55 @@ func _test_fake_ai_server() -> void:
 	_check.call("fake AI: sent Bearer auth header and model",
 		not received.is_empty()
 		and str(received[-1].headers.get("authorization", "")) == "Bearer sk-local-test-secret"
-		and str((received[-1].json as Dictionary).get("model", "")) == "test-model")
+		and str((received[-1].json as Dictionary).get("model", "")) == "test-model"
+		and int((received[-1].json as Dictionary).get("max_tokens", 0)) == 60)
+
+	# 1b. No token cap omits max_tokens and uses longer timeouts on test, live line, and review requests.
+	_check.call("timeouts: capped uses short live timeout",
+		is_equal_approx(ai._timeout_for(CoachAi.LIVE_TIMEOUT, CoachAi.LIVE_TIMEOUT_UNCAPPED), CoachAi.LIVE_TIMEOUT))
+	ai.no_token_cap = true
+	_check.call("timeouts: no_token_cap uses extended live timeout",
+		is_equal_approx(ai._timeout_for(CoachAi.LIVE_TIMEOUT, CoachAi.LIVE_TIMEOUT_UNCAPPED), CoachAi.LIVE_TIMEOUT_UNCAPPED)
+		and CoachAi.LIVE_TIMEOUT_UNCAPPED > CoachAi.LIVE_TIMEOUT)
+	var uncapped_test := await ai.test_connection(CoachLines.ENCOURAGING, "en")
+	_check.call("fake AI: no_token_cap omits max_tokens on test_connection",
+		bool(uncapped_test.ok) and not (received[-1].json as Dictionary).has("max_tokens"))
+	var uncapped_line := await ai.request_line(CoachLines.ENCOURAGING, "climb", {power_w = 210}, "en")
+	_check.call("fake AI: no_token_cap omits max_tokens on request_line",
+		bool(uncapped_line.ok) and not (received[-1].json as Dictionary).has("max_tokens"))
+	server_mode[0] = "review"
+	var uncapped_rev := await ai.request_review(CoachLines.ENCOURAGING, {avg_power_w = 210}, "en")
+	_check.call("fake AI: no_token_cap omits max_tokens on request_review",
+		bool(uncapped_rev.ok) and not (received[-1].json as Dictionary).has("max_tokens"))
+
+	# 1c. Thinking-model replies (<think>...</think>) strip reasoning cleanly for lines and reviews.
+	server_mode[0] = "thinking"
+	var think_line := await ai.request_line(CoachLines.ENCOURAGING, "climb", {power_w = 210}, "en")
+	_check.call("fake AI: strips <think> block from live reply",
+		bool(think_line.ok) and str(think_line.text) == "Keep driving up that hill!", str(think_line))
+	server_mode[0] = "thinking_review"
+	var think_rev := await ai.request_review(CoachLines.ENCOURAGING, {avg_power_w = 210}, "en")
+	_check.call("fake AI: strips <think> block from review JSON reply",
+		bool(think_rev.ok) and str(think_rev.review) == "Great climbing effort." and str(think_rev.suggestion) == "Spin easy tomorrow.", str(think_rev))
+
+	# 1d. Style-match mode + custom prompt inject built-in coach lines and extra instructions into requests.
+	server_mode[0] = "ok"
+	ai.match_builtin_style = true
+	ai.custom_prompt = "Mention cadence often."
+	var styled_line := await ai.request_line(CoachLines.INSULTING, "climb", {power_w = 210, grade_pct = 6.5}, "en")
+	var styled_sys := str((((received[-1].json as Dictionary).get("messages", []) as Array)[0] as Dictionary).get("content", ""))
+	var insulting_climb := CoachAi.style_examples(CoachLines.INSULTING, "en", "climb", false)
+	_check.call("fake AI: match_builtin_style + custom_prompt sent on request_line",
+		bool(styled_line.ok) and styled_sys.contains(insulting_climb[0]) and styled_sys.contains("Mention cadence often."))
+	server_mode[0] = "review"
+	var styled_rev := await ai.request_review(CoachLines.INSULTING, {avg_power_w = 210}, "en")
+	var styled_rev_sys := str((((received[-1].json as Dictionary).get("messages", []) as Array)[0] as Dictionary).get("content", ""))
+	_check.call("fake AI: match_builtin_style + custom_prompt sent on request_review",
+		bool(styled_rev.ok) and styled_rev_sys.contains("example lines from this coach") and styled_rev_sys.contains("Mention cadence often."))
+	server_mode[0] = "ok"
+	ai.match_builtin_style = false
+	ai.custom_prompt = ""
+	ai.no_token_cap = false
 
 	# 2. RideCoach live AI line (EN) + inspect exact payload sent.
 	var coach := RideCoach.new()
@@ -482,6 +577,10 @@ class _MockServerPump extends Node:
 					body_str = JSON.stringify({choices = [{message = {content = "Noch zwei Minuten und du liegst 10 W über deinem Bestwert!"}}]})
 				elif mode == "review":
 					body_str = JSON.stringify({choices = [{message = {content = "{\"review\": \"Strong 30-minute ride at 210 W.\", \"suggestion\": \"Try an easy spin tomorrow.\"}"}}]})
+				elif mode == "thinking":
+					body_str = JSON.stringify({choices = [{message = {content = "<think>The rider is holding 210 W on a climb.</think>\nKeep driving up that hill!"}}]})
+				elif mode == "thinking_review":
+					body_str = JSON.stringify({choices = [{message = {content = "<think>Summarizing ride stats.</think>\n{\"review\": \"Great climbing effort.\", \"suggestion\": \"Spin easy tomorrow.\"}"}}]})
 				elif mode == "fail_500":
 					status = "500 Internal Server Error"
 					body_str = "{\"error\": \"boom\"}"

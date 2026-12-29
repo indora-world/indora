@@ -340,6 +340,9 @@ func _ready() -> void:
 	coach_ai.transient = test_mode or sim_mode
 	coach_ai.base_url = Settings.coach_ai_url
 	coach_ai.model = Settings.coach_ai_model
+	coach_ai.no_token_cap = Settings.coach_ai_no_token_cap
+	coach_ai.match_builtin_style = Settings.coach_ai_match_style
+	coach_ai.custom_prompt = Settings.coach_ai_custom_prompt
 	add_child(coach_ai)
 	coach = RideCoach.new()
 	coach.name = "RideCoach"
