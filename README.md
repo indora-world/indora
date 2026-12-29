@@ -10,6 +10,8 @@
 
 **Winter outside. Golden evening light in here.**
 
+**[Download](https://github.com/indora-world/indora/releases/latest)** · [indora.world](https://indora.world) · [website source](https://github.com/indora-world/website)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero_night.jpg">
   <img src="docs/images/hero_day.jpg" alt="A rider on a valley road below snowy peaks: in evening sun on a light page, with the bike light on under the stars on a dark one" width="100%">
@@ -80,11 +82,26 @@ with a pace partner, or chase the ghost of your own best lap.
 - **Your screen:** Windows 10/11, Linux or [Android](docs/ANDROID.md), in every format up to
   32:9, in English or German, kilometres or miles.
 
-Indora is in active development, and there is no packaged download yet: the steps below
-build and start it from source. What is done and what is missing:
+Indora is in active development. What is done and what is missing:
 **[docs/STATUS.md](docs/STATUS.md)**. All pictures are taken in the game.
 
-## Quick start
+## Download
+
+Ready-made packages are attached to the **[latest release](https://github.com/indora-world/indora/releases/latest)**:
+
+| Your system | File |
+|---|---|
+| Windows 10/11 | `…-windows-x64-setup.exe` (installer) or `…-windows-x64-portable.zip` |
+| Debian, Ubuntu, Mint | `.deb` |
+| Fedora, openSUSE | `.rpm` |
+| Arch, Manjaro | `.pkg.tar.zst` |
+| Any other Linux | `.AppImage` |
+
+`SHA256SUMS.txt` lists their checksums. The packages are not signed yet, so Windows shows a
+SmartScreen warning: choose "More info", then "Run anyway". For Android, build the app
+yourself as [described here](docs/ANDROID.md).
+
+## Build from source
 
 Install [Godot 4.7.2](https://godotengine.org) (standard build, not .NET) and Rust, as
 described in the [first-time setup](docs/DEVELOPMENT.md#first-time-setup).
