@@ -10,7 +10,12 @@
 
 **Winter outside. Golden evening light in here.**
 
-**[Download](https://github.com/indora-world/indora/releases/latest)** · [indora.world](https://indora.world) · [website source](https://github.com/indora-world/website)
+<p>
+  <a href="https://indora.world/#windows"><img src="docs/images/download/button_windows.svg" alt="Download for Windows" height="60"></a>
+  <a href="https://indora.world/#linux"><img src="docs/images/download/button_linux.svg" alt="Download for Linux" height="60"></a>
+</p>
+
+[Website](https://indora.world) · [All files](https://github.com/indora-world/indora/releases/latest) · [What works today](docs/STATUS.md) · [For developers](#for-developers)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero_night.jpg">
@@ -79,52 +84,42 @@ with a pace partner, or chase the ghost of your own best lap.
   [OpenBikeControl](docs/OPENBIKECONTROL.md) controllers for shifting and navigation.
 - **Your rider:** a man or a woman, with your own colours, patterns and SVG prints for kit
   and bike.
-- **Your screen:** Windows 10/11, Linux or [Android](docs/ANDROID.md), in every format up to
-  32:9, in English or German, kilometres or miles.
+- **Your screen:** Windows 10/11 or Linux, in every format up to 32:9, in English or German,
+  kilometres or miles.
 
 Indora is in active development. What is done and what is missing:
 **[docs/STATUS.md](docs/STATUS.md)**. All pictures are taken in the game.
 
 ## Download
 
-Ready-made packages are attached to the **[latest release](https://github.com/indora-world/indora/releases/latest)**:
+| | Your system | Package |
+|:---:|---|---|
+| <img src="docs/images/download/windows.svg" alt="" width="24"> | **Windows 10, 11** | [Installer or portable ZIP](https://indora.world/#windows) |
+| <img src="docs/images/download/linux.svg" alt="" width="24"> | **Linux** | [`.deb`, `.rpm`, `.pkg.tar.zst` or AppImage](https://indora.world/#linux) |
+| <img src="docs/images/download/apple.svg" alt="" width="24"> | **macOS, iPhone, iPad** | Planned |
+| <img src="docs/images/download/android.svg" alt="" width="24"> | **Android** | Planned; developers can [build the app](docs/ANDROID.md) already |
 
-| Your system | File |
-|---|---|
-| Windows 10/11 | `…-windows-x64-setup.exe` (installer) or `…-windows-x64-portable.zip` |
-| Debian, Ubuntu, Mint | `.deb` |
-| Fedora, openSUSE | `.rpm` |
-| Arch, Manjaro | `.pkg.tar.zst` |
-| Any other Linux | `.AppImage` |
-
-`SHA256SUMS.txt` lists their checksums. The packages are not signed yet, so Windows shows a
-SmartScreen warning: choose "More info", then "Run anyway". For Android, build the app
-yourself as [described here](docs/ANDROID.md).
-
-## Build from source
-
-Install [Godot 4.7.2](https://godotengine.org) (standard build, not .NET) and Rust, as
-described in the [first-time setup](docs/DEVELOPMENT.md#first-time-setup).
-
-Windows (PowerShell):
-
-```powershell
-.\run.ps1            # build the native extension, start the game
-.\run.ps1 -Sim       # play without a trainer: power with ↑/↓, nothing is saved
-.\run.ps1 -Editor    # build, open the Godot editor
-.\test.ps1           # all checks: sources, Rust tests, server, game test suites
-```
-
-Linux (bash):
-
-```bash
-./run.sh             # build the native extension, start the game
-./run.sh --sim       # play without a trainer
-./run.sh --editor    # build, open the Godot editor
-./test.sh            # all checks: sources, Rust tests, game test suites
-```
+All files and their checksums (`SHA256SUMS.txt`) are attached to the
+[latest release](https://github.com/indora-world/indora/releases/latest). The Windows installer is
+not signed yet, so Windows shows a warning when you open it: choose "More info", then
+"Run anyway".
 
 In the game, F1 shows all controls.
+
+## For developers
+
+Install [Godot 4.7.2](https://godotengine.org) (standard build, not .NET) and Rust, as
+described in the [first-time setup](docs/DEVELOPMENT.md#first-time-setup). Then one command
+builds the native extension and starts the game:
+
+| | Windows (PowerShell) | Linux (bash) |
+|---|---|---|
+| Build and start | `.\run.ps1` | `./run.sh` |
+| Without a trainer: power with ↑/↓, nothing is saved | `.\run.ps1 -Sim` | `./run.sh --sim` |
+| Open the Godot editor | `.\run.ps1 -Editor` | `./run.sh --editor` |
+| All checks: sources, Rust tests, game test suites | `.\test.ps1` | `./test.sh` |
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to take part.
 
 ## Documentation
 
