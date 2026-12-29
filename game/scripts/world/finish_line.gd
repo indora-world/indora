@@ -118,7 +118,9 @@ func setup(route: Route) -> void:
 	_fw_light_t = 0.0
 
 	var half := route.half_width_at(0.0)
-	_add_line(route, half)
+	# Only the paved part is painted: up to the edge lines, never the gravel shoulders.
+	var paved := 3.85 if route.world and route.world.map == "fantasy" else 3.24   # flagstones, asphalt
+	_add_line(route, half * paved / WorldGen.ROAD_HALF_W)
 
 	var fr := route.road_frame(0.0)
 	_arch_pos = fr[0]
@@ -771,8 +773,8 @@ func _add_line(route: Route, half: float) -> void:
 	var across := int(ceil(half * 2.0 / SQUARE))
 	var w := half * 2.0 / float(across)
 	var rows := int(DEPTH / SQUARE)
-	var white := Color(0.58, 0.58, 0.56)
-	var black := Color(0.04, 0.04, 0.05)
+	var white := Color(0.4, 0.4, 0.38)     # vertex colours are linear
+	var black := Color(0.012, 0.012, 0.014)
 	for r in rows:
 		var s0 := -DEPTH * 0.5 + float(r) * SQUARE
 		for i in across:
@@ -785,14 +787,43 @@ func _add_line(route: Route, half: float) -> void:
 		for i in across:
 			var x0 := -half + float(i) * w
 			_emit_road_quad(st, route, end_s, end_s + border, x0, x0 + w, white)
-	var mat := _material(Color.WHITE, 0.95)
-	mat.vertex_color_use_as_albedo = true
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var line := MeshInstance3D.new()
 	line.mesh = st.commit()
-	line.material_override = mat
+	line.material_override = _paint_material()
 	line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(line)
+
+
+## Worn road paint: thinner on the grain of the asphalt and chipped here and there,
+## so the road shows through and the line lies on it, not over it.
+static func _paint_material() -> StandardMaterial3D:
+	var m := _material(Color.WHITE, 0.85)
+	m.vertex_color_use_as_albedo = true
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.render_priority = -1       # under the other see-through things
+	var chips := FastNoiseLite.new()
+	chips.seed = 7
+	chips.frequency = 0.05
+	var grain := FastNoiseLite.new()
+	grain.seed = 8
+	grain.frequency = 0.45
+	var c := chips.get_seamless_image(256, 256)
+	var g := grain.get_seamless_image(256, 256)
+	var img := Image.create(256, 256, false, Image.FORMAT_RGBA8)
+	for y in 256:
+		for x in 256:
+			var stone := g.get_pixel(x, y).r
+			var shade := 0.8 + 0.4 * stone
+			var cover := 0.93 - 0.5 * smoothstep(0.62, 0.8, stone) - 0.6 * smoothstep(0.66, 0.78, c.get_pixel(x, y).r)
+			img.set_pixel(x, y, Color(shade, shade, shade, clampf(cover, 0.0, 1.0)))
+	img.generate_mipmaps()
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	m.uv1_triplanar = true
+	m.uv1_world_triplanar = true
+	m.uv1_scale = Vector3.ONE * 0.4       # the pattern repeats every 2.5 m
+	return m
 
 
 static func _emit_road_quad(st: SurfaceTool, route: Route, s0: float, s1: float, x0: float, x1: float, col: Color) -> void:
@@ -803,7 +834,7 @@ static func _emit_road_quad(st: SurfaceTool, route: Route, s0: float, s1: float,
 	for k: int in [0, 3, 1, 1, 3, 2]:
 		st.set_color(col)
 		st.set_normal(Vector3.UP)
-		st.add_vertex(quad[k] + Vector3.UP * 0.024)
+		st.add_vertex(quad[k] + Vector3.UP * 0.012)
 
 
 # --- Gantry mesh helpers -------------------------------------------------------------
