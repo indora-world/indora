@@ -1391,6 +1391,13 @@ SET_COACH_KEY,API key (optional),API-Schlüssel (optional)
 SET_COACH_KEY_HINT,Leave empty for a local server,Für lokale Server leer lassen
 SET_COACH_MAX_REQ,Max AI requests / ride,Max. KI-Anfragen / Fahrt
 SET_COACH_MAX_REQ_HINT,"Caps requests per ride so costs stay small and predictable; written lines cover the rest.","Begrenzt Anfragen pro Fahrt, damit Kosten klein bleiben; den Rest übernehmen geschriebene Sprüche."
+SET_COACH_NO_TOKEN_CAP,No token cap,Kein Token-Limit
+SET_COACH_NO_TOKEN_CAP_HINT,"Leave response length uncapped and allow longer timeouts so thinking models can finish reasoning before answering. May increase response time or cloud cost.","Begrenzt die Antwortlänge nicht und erlaubt längere Wartezeiten, damit Denkmodelle vor der Antwort zu Ende denken können. Kann Antwortzeit oder Cloud-Kosten erhöhen."
+SET_COACH_MATCH_STYLE,Keep built-in personality,Charakter-Stil übernehmen
+SET_COACH_MATCH_STYLE_HINT,"Feed sample lines from the chosen built-in coach into the prompt so the AI keeps its voice and humor.","Gibt Beispielsprüche des gewählten Coaches mit in den Prompt, damit die KI Tonfall und Humor beibehält."
+SET_COACH_PROMPT,Custom prompt (optional),Eigener Prompt (optional)
+SET_COACH_PROMPT_PLACEHOLDER,"e.g. Short dry wit, mention cadence often","z. B. Kurz und trocken, oft die Trittfrequenz erwähnen"
+SET_COACH_PROMPT_HINT,"Extra instructions added to the AI coach prompt. Leave empty to use only the chosen character.","Zusätzliche Hinweise für den KI-Coach-Prompt. Leer lassen für den reinen Standard-Charakter."
 SET_COACH_TEST,Test connection,Verbindung testen
 SET_COACH_CLEAR_KEY,Clear key,Schlüssel löschen
 SET_COACH_TESTING,Testing connection…,Teste Verbindung…

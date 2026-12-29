@@ -106,6 +106,9 @@ var coach_ai_enabled := false     # optional local or cloud OpenAI-compatible AI
 var coach_ai_url := ""            # e.g. http://localhost:11434/v1
 var coach_ai_model := ""          # model id on the chosen server
 var coach_ai_max_requests := 12   # per-ride cap on AI requests
+var coach_ai_no_token_cap := false  # omit max_tokens for thinking models
+var coach_ai_match_style := false   # feed built-in coach lines as style examples
+var coach_ai_custom_prompt := ""    # optional extra style prompt for the AI coach
 var coach_share_name := false     # opt-in: send rider name to AI
 var coach_share_weight := false   # opt-in: send rider weight to AI
 var coach_share_hr := false       # opt-in: send heart rate to AI
@@ -354,6 +357,9 @@ func load_settings(cfg_path := PATH) -> void:
 	coach_ai_url = str(cfg.get_value("coach", "ai_url", coach_ai_url))
 	coach_ai_model = str(cfg.get_value("coach", "ai_model", coach_ai_model))
 	coach_ai_max_requests = clampi(int(cfg.get_value("coach", "ai_max_requests", coach_ai_max_requests)), 1, 60)
+	coach_ai_no_token_cap = bool(cfg.get_value("coach", "ai_uncapped", coach_ai_no_token_cap))
+	coach_ai_match_style = bool(cfg.get_value("coach", "ai_match_style", coach_ai_match_style))
+	coach_ai_custom_prompt = CoachAi.sanitize_custom_prompt(str(cfg.get_value("coach", "ai_custom_prompt", coach_ai_custom_prompt)))
 	coach_share_name = bool(cfg.get_value("coach", "share_name", coach_share_name))
 	coach_share_weight = bool(cfg.get_value("coach", "share_weight", coach_share_weight))
 	coach_share_hr = bool(cfg.get_value("coach", "share_hr", coach_share_hr))
@@ -460,6 +466,9 @@ func save_settings(cfg_path := PATH) -> void:
 	cfg.set_value("coach", "ai_url", coach_ai_url.strip_edges())
 	cfg.set_value("coach", "ai_model", coach_ai_model.strip_edges())
 	cfg.set_value("coach", "ai_max_requests", clampi(coach_ai_max_requests, 1, 60))
+	cfg.set_value("coach", "ai_uncapped", coach_ai_no_token_cap)
+	cfg.set_value("coach", "ai_match_style", coach_ai_match_style)
+	cfg.set_value("coach", "ai_custom_prompt", CoachAi.sanitize_custom_prompt(coach_ai_custom_prompt))
 	cfg.set_value("coach", "share_name", coach_share_name)
 	cfg.set_value("coach", "share_weight", coach_share_weight)
 	cfg.set_value("coach", "share_hr", coach_share_hr)

@@ -888,11 +888,14 @@ func _coach() -> void:
 	show_sample.call()
 
 	# Optional AI server connection (local or cloud OpenAI-compatible API).
+	var set_ai_visible: Array[Callable] = [Callable()]
 	var ai_tog := Ui.toggle_row(tr("SET_COACH_AI_ENABLE"), Settings.coach_ai_enabled, func(on: bool) -> void:
 		Settings.coach_ai_enabled = on
 		Settings.save_settings()
 		if coach != null:
-			coach.sync_from_settings(), tr("SET_COACH_AI_HINT"))
+			coach.sync_from_settings()
+		if set_ai_visible[0].is_valid():
+			set_ai_visible[0].call(on), tr("SET_COACH_AI_HINT"))
 
 	var url_row := HBoxContainer.new()
 	url_row.add_theme_constant_override("separation", 12)
@@ -938,6 +941,38 @@ func _coach() -> void:
 			if coach != null:
 				coach.sync_from_settings(), tr("SET_COACH_MAX_REQ_HINT"), W)
 
+	var no_cap_tog := Ui.toggle_row(tr("SET_COACH_NO_TOKEN_CAP"), Settings.coach_ai_no_token_cap, func(on: bool) -> void:
+		Settings.coach_ai_no_token_cap = on
+		Settings.save_settings()
+		if ai != null:
+			ai.no_token_cap = on
+		if coach != null:
+			coach.sync_from_settings(), tr("SET_COACH_NO_TOKEN_CAP_HINT"))
+
+	var match_style_tog := Ui.toggle_row(tr("SET_COACH_MATCH_STYLE"), Settings.coach_ai_match_style, func(on: bool) -> void:
+		Settings.coach_ai_match_style = on
+		Settings.save_settings()
+		if ai != null:
+			ai.match_builtin_style = on
+		if coach != null:
+			coach.sync_from_settings(), tr("SET_COACH_MATCH_STYLE_HINT"))
+
+	var prompt_box := Ui.vbox(4)
+	var prompt_row := HBoxContainer.new()
+	prompt_row.add_theme_constant_override("separation", 12)
+	var prompt_l := Ui.label(tr("SET_COACH_PROMPT"), 18)
+	prompt_l.custom_minimum_size = Vector2(240, 0)
+	prompt_row.add_child(prompt_l)
+	var prompt_e := LineEdit.new()
+	prompt_e.text = Settings.coach_ai_custom_prompt
+	prompt_e.placeholder_text = tr("SET_COACH_PROMPT_PLACEHOLDER")
+	prompt_e.max_length = CoachAi.MAX_CUSTOM_PROMPT_CHARS
+	prompt_e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prompt_e.custom_minimum_size = Vector2(280, 40)
+	prompt_row.add_child(prompt_e)
+	prompt_box.add_child(prompt_row)
+	prompt_box.add_child(Ui.wrapped(tr("SET_COACH_PROMPT_HINT"), 15))
+
 	var act_row := Ui.hbox(12)
 	var test_b := Ui.button(tr("SET_COACH_TEST"), 200, 16)
 	test_b.custom_minimum_size = Vector2(200, 40)
@@ -950,7 +985,16 @@ func _coach() -> void:
 	var ai_reply := Ui.wrapped("", 15, Ui.SOFT)
 	ai_reply.visible = false
 
-	_group(tr("SET_COACH_AI_CAP"), [ai_tog, url_row, model_row, key_row, max_req_row, act_row, ai_status, ai_reply], tr("SET_COACH_AI_ABOUT"))
+	var ai_details := Ui.vbox(12)
+	ai_details.add_child(Ui.hsep(0.06))
+	var detail_rows: Array[Control] = [url_row, model_row, key_row, max_req_row, no_cap_tog, match_style_tog, prompt_box, act_row, ai_status, ai_reply]
+	for i in detail_rows.size():
+		if i > 0 and detail_rows[i] != ai_reply:
+			ai_details.add_child(Ui.hsep(0.06))
+		ai_details.add_child(detail_rows[i])
+
+	_group(tr("SET_COACH_AI_CAP"), [ai_tog], tr("SET_COACH_AI_ABOUT"))
+	ai_tog.get_parent().add_child(ai_details)
 
 	var refresh_ai := func() -> void:
 		if not is_instance_valid(ai_status):
@@ -988,12 +1032,19 @@ func _coach() -> void:
 			ai.api_key = t.strip_edges()
 			ai.save_secrets()
 		refresh_ai.call())
+	prompt_e.text_changed.connect(func(t: String) -> void:
+		Settings.coach_ai_custom_prompt = CoachAi.sanitize_custom_prompt(t)
+		if ai != null:
+			ai.custom_prompt = Settings.coach_ai_custom_prompt)
 	test_b.pressed.connect(func() -> void:
 		Settings.save_settings()
 		if ai == null:
 			return
 		ai.base_url = Settings.coach_ai_url
 		ai.model = Settings.coach_ai_model
+		ai.no_token_cap = Settings.coach_ai_no_token_cap
+		ai.match_builtin_style = Settings.coach_ai_match_style
+		ai.custom_prompt = Settings.coach_ai_custom_prompt
 		ai.save_secrets()
 		test_b.disabled = true
 		ai_reply.visible = false
@@ -1042,6 +1093,13 @@ func _coach() -> void:
 		Ui.wrapped(tr("SET_COACH_KEY_LOCAL_NOTE"), 14, Ui.MUTED),
 	]
 	_group(tr("SET_COACH_PRIVACY_CAP"), priv_rows, tr("SET_COACH_PRIVACY_ABOUT"))
+	var priv_card := _body.get_child(-1) as Control
+	var priv_gap := _body.get_child(-2) as Control
+	set_ai_visible[0] = func(on: bool) -> void:
+		ai_details.visible = on
+		priv_card.visible = on
+		priv_gap.visible = on
+	set_ai_visible[0].call(Settings.coach_ai_enabled)
 
 
 func _pct(v: float) -> String:

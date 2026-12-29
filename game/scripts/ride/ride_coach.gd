@@ -84,6 +84,9 @@ func sync_from_settings(override_char := "") -> void:
 	if ai != null:
 		ai.base_url = Settings.coach_ai_url
 		ai.model = Settings.coach_ai_model
+		ai.no_token_cap = Settings.coach_ai_no_token_cap
+		ai.match_builtin_style = Settings.coach_ai_match_style
+		ai.custom_prompt = Settings.coach_ai_custom_prompt
 
 
 func is_active() -> bool:
