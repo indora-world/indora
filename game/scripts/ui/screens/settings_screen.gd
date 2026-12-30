@@ -934,6 +934,22 @@ func _coach() -> void:
 	key_e.custom_minimum_size = Vector2(280, 40)
 	key_row.add_child(key_e)
 
+	var headers_box := Ui.vbox(4)
+	var headers_row := HBoxContainer.new()
+	headers_row.add_theme_constant_override("separation", 12)
+	var headers_l := Ui.label(tr("SET_COACH_HEADERS"), 18)
+	headers_l.custom_minimum_size = Vector2(240, 0)
+	headers_row.add_child(headers_l)
+	var headers_e := LineEdit.new()
+	headers_e.text = Settings.coach_ai_headers
+	headers_e.placeholder_text = tr("SET_COACH_HEADERS_PLACEHOLDER")
+	headers_e.max_length = CoachAi.MAX_CUSTOM_HEADERS_CHARS
+	headers_e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	headers_e.custom_minimum_size = Vector2(280, 40)
+	headers_row.add_child(headers_e)
+	headers_box.add_child(headers_row)
+	headers_box.add_child(Ui.wrapped(tr("SET_COACH_HEADERS_HINT"), 15))
+
 	var max_req_row := Ui.slider_row(tr("SET_COACH_MAX_REQ"), float(Settings.coach_ai_max_requests), 3.0, 40.0, 1.0,
 		func(v: float) -> String: return "%d" % roundi(v),
 		func(v: float) -> void:
@@ -987,7 +1003,7 @@ func _coach() -> void:
 
 	var ai_details := Ui.vbox(12)
 	ai_details.add_child(Ui.hsep(0.06))
-	var detail_rows: Array[Control] = [url_row, model_row, key_row, max_req_row, no_cap_tog, match_style_tog, prompt_box, act_row, ai_status, ai_reply]
+	var detail_rows: Array[Control] = [url_row, model_row, key_row, headers_box, max_req_row, no_cap_tog, match_style_tog, prompt_box, act_row, ai_status, ai_reply]
 	for i in detail_rows.size():
 		if i > 0 and detail_rows[i] != ai_reply:
 			ai_details.add_child(Ui.hsep(0.06))
@@ -1032,10 +1048,17 @@ func _coach() -> void:
 			ai.api_key = t.strip_edges()
 			ai.save_secrets()
 		refresh_ai.call())
+	headers_e.text_changed.connect(func(t: String) -> void:
+		Settings.coach_ai_headers = CoachAi.sanitize_custom_headers(t)
+		if ai != null:
+			ai.custom_headers = Settings.coach_ai_headers
+			ai.connected = false
+		refresh_ai.call())
 	prompt_e.text_changed.connect(func(t: String) -> void:
 		Settings.coach_ai_custom_prompt = CoachAi.sanitize_custom_prompt(t)
 		if ai != null:
-			ai.custom_prompt = Settings.coach_ai_custom_prompt)
+			ai.custom_prompt = Settings.coach_ai_custom_prompt
+		ai.custom_headers = Settings.coach_ai_headers)
 	test_b.pressed.connect(func() -> void:
 		Settings.save_settings()
 		if ai == null:
@@ -1045,6 +1068,7 @@ func _coach() -> void:
 		ai.no_token_cap = Settings.coach_ai_no_token_cap
 		ai.match_builtin_style = Settings.coach_ai_match_style
 		ai.custom_prompt = Settings.coach_ai_custom_prompt
+		ai.custom_headers = Settings.coach_ai_headers
 		ai.save_secrets()
 		test_b.disabled = true
 		ai_reply.visible = false

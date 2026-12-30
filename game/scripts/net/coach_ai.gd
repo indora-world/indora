@@ -23,6 +23,13 @@ const MAX_LINE_CHARS := 180
 const MAX_REVIEW_CHARS := 340
 const MAX_SUGGESTION_CHARS := 180
 const MAX_CUSTOM_PROMPT_CHARS := 500
+const MAX_CUSTOM_HEADERS_CHARS := 500
+const MAX_CUSTOM_HEADERS := 10
+const _RESERVED_HEADERS := [
+	"authorization", "content-type", "accept", "host",
+	"content-length", "transfer-encoding", "connection", "upgrade",
+]
+const _HEADER_TOKEN_FORBIDDEN := "()<>@,;:\\\"/[]?={}"
 
 var base_url := "":
 	set(v):
@@ -38,6 +45,7 @@ var model := ""
 var no_token_cap := false
 var match_builtin_style := false
 var custom_prompt := ""
+var custom_headers := ""
 var api_key := "":
 	get:
 		return _api_key
@@ -216,6 +224,63 @@ static func sanitize_custom_prompt(raw: String) -> String:
 	if s.length() > MAX_CUSTOM_PROMPT_CHARS:
 		s = s.substr(0, MAX_CUSTOM_PROMPT_CHARS).strip_edges()
 	return s
+
+
+## Cleans and caps user-provided custom HTTP headers for single-line storage.
+static func sanitize_custom_headers(raw: String) -> String:
+	var s := raw.replace("\r\n", "; ").replace("\r", "; ").replace("\n", "; ").strip_edges()
+	if s.length() > MAX_CUSTOM_HEADERS_CHARS:
+		s = s.substr(0, MAX_CUSTOM_HEADERS_CHARS).strip_edges()
+	return s
+
+
+static func _is_valid_header_name(name: String) -> bool:
+	if name.is_empty():
+		return false
+	for i in name.length():
+		var c := name.unicode_at(i)
+		if c < 33 or c > 126:
+			return false
+		if _HEADER_TOKEN_FORBIDDEN.contains(name.substr(i, 1)):
+			return false
+	return true
+
+
+static func _is_valid_header_value(value: String) -> bool:
+	if value.is_empty():
+		return false
+	for i in value.length():
+		var c := value.unicode_at(i)
+		if c < 32 or c == 127:
+			return false
+	return true
+
+
+## Parses optional `Name: value` HTTP headers separated by `;` or newlines.
+## Malformed entries and reserved/framing headers are silently ignored.
+static func parse_custom_headers(raw: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	var seen: Dictionary = {}
+	var normalized := raw.replace("\r\n", ";").replace("\r", ";").replace("\n", ";")
+	for seg: String in normalized.split(";", false):
+		var part := seg.strip_edges()
+		var colon := part.find(":")
+		if colon <= 0:
+			continue
+		var name := part.substr(0, colon).strip_edges()
+		var value := part.substr(colon + 1).strip_edges()
+		if not _is_valid_header_name(name) or not _is_valid_header_value(value):
+			continue
+		var lower := name.to_lower()
+		if lower in _RESERVED_HEADERS:
+			continue
+		var formatted := "%s: %s" % [name, value]
+		if seen.has(lower):
+			out[int(seen[lower])] = formatted
+		elif out.size() < MAX_CUSTOM_HEADERS:
+			seen[lower] = out.size()
+			out.append(formatted)
+	return out
 
 
 ## Returns formatted example lines from the built-in coach bank so the AI
@@ -420,6 +485,8 @@ func _post(body: Dictionary, timeout_s: float) -> Dictionary:
 	var key := api_key.strip_edges()
 	if key != "":
 		headers.append("Authorization: Bearer " + key)
+	for h: String in parse_custom_headers(custom_headers):
+		headers.append(h)
 	var req := HTTPRequest.new()
 	req.timeout = timeout_s
 	req.max_redirects = 0

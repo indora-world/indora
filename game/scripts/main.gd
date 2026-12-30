@@ -343,6 +343,7 @@ func _ready() -> void:
 	coach_ai.no_token_cap = Settings.coach_ai_no_token_cap
 	coach_ai.match_builtin_style = Settings.coach_ai_match_style
 	coach_ai.custom_prompt = Settings.coach_ai_custom_prompt
+	coach_ai.custom_headers = Settings.coach_ai_headers
 	add_child(coach_ai)
 	coach = RideCoach.new()
 	coach.name = "RideCoach"

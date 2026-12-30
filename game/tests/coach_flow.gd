@@ -79,6 +79,16 @@ func _test_answers_without_text() -> void:
 		and styled_prompt.contains("Never give medical advice"))
 	var long_custom := CoachAi.sanitize_custom_prompt("a".repeat(CoachAi.MAX_CUSTOM_PROMPT_CHARS + 80))
 	_check.call("custom prompt: clamped to max length", long_custom.length() == CoachAi.MAX_CUSTOM_PROMPT_CHARS)
+	var parsed_hdrs := CoachAi.parse_custom_headers(
+		"x-session-id: indora-session-1; X-Title: Indora\nAuthorization: Bearer evil; Host: bad.example; Bad Name: x; :empty; X-Title: Indora 2"
+	)
+	_check.call("custom headers: parses valid entries, deduplicates, and ignores malformed/reserved headers",
+		parsed_hdrs.size() == 2
+		and parsed_hdrs[0] == "x-session-id: indora-session-1"
+		and parsed_hdrs[1] == "X-Title: Indora 2",
+		str(parsed_hdrs))
+	var long_hdrs := CoachAi.sanitize_custom_headers("x-h: " + "a".repeat(CoachAi.MAX_CUSTOM_HEADERS_CHARS + 80))
+	_check.call("custom headers: clamped to max length", long_hdrs.length() == CoachAi.MAX_CUSTOM_HEADERS_CHARS)
 
 
 func _test_defaults_and_line_banks() -> void:
@@ -86,7 +96,8 @@ func _test_defaults_and_line_banks() -> void:
 	var s: Node = SettingsScript.new()
 	_check.call("default: coach is off by default",
 		s.coach_character == CoachLines.OFF and not s.coach_ai_enabled
-		and not s.coach_ai_no_token_cap and not s.coach_ai_match_style and s.coach_ai_custom_prompt == "")
+		and not s.coach_ai_no_token_cap and not s.coach_ai_match_style and s.coach_ai_custom_prompt == ""
+		and s.coach_ai_headers == "")
 	_check.call("default: all privacy opt-ins are off by default",
 		not s.coach_share_name and not s.coach_share_weight
 		and not s.coach_share_hr and not s.coach_share_history)
@@ -135,6 +146,7 @@ func _test_settings_roundtrip() -> void:
 	s.coach_ai_no_token_cap = true
 	s.coach_ai_match_style = true
 	s.coach_ai_custom_prompt = "Keep it dry and mention cadence."
+	s.coach_ai_headers = "x-session-id: indora-session-1; X-Title: Indora"
 	s.coach_share_hr = true
 	s.save_settings(tmp)
 	s.free()
@@ -147,6 +159,7 @@ func _test_settings_roundtrip() -> void:
 		and s2.coach_ai_url == "http://127.0.0.1:11434/v1" and s2.coach_ai_model == "llama3.2"
 		and s2.coach_ai_max_requests == 18 and s2.coach_ai_no_token_cap
 		and s2.coach_ai_match_style and s2.coach_ai_custom_prompt == "Keep it dry and mention cadence."
+		and s2.coach_ai_headers == "x-session-id: indora-session-1; X-Title: Indora"
 		and s2.coach_share_hr and not s2.coach_share_name)
 	var raw_cfg := FileAccess.get_file_as_string(tmp)
 	_check.call("settings: settings.cfg never stores api_key", not raw_cfg.contains("api_key"))
@@ -417,6 +430,7 @@ func _test_fake_ai_server() -> void:
 	ai.base_url = "http://127.0.0.1:%d/v1" % port
 	ai.model = "test-model"
 	ai.api_key = "sk-local-test-secret"
+	ai.custom_headers = "x-session-id: indora-session-1; X-Title: Indora; Authorization: Bearer override"
 	_tree.root.add_child(ai)
 
 	# 1. Test connection button path.
@@ -426,6 +440,8 @@ func _test_fake_ai_server() -> void:
 	_check.call("fake AI: sent Bearer auth header and model",
 		not received.is_empty()
 		and str(received[-1].headers.get("authorization", "")) == "Bearer sk-local-test-secret"
+		and str(received[-1].headers.get("x-session-id", "")) == "indora-session-1"
+		and str(received[-1].headers.get("x-title", "")) == "Indora"
 		and str((received[-1].json as Dictionary).get("model", "")) == "test-model"
 		and int((received[-1].json as Dictionary).get("max_tokens", 0)) == 60)
 
