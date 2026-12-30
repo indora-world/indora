@@ -11,8 +11,14 @@
 **Winter outside. Golden evening light in here.**
 
 <p>
-  <a href="https://indora.world/#windows"><img src="docs/images/download/button_windows.svg" alt="Download for Windows" height="60"></a>
-  <a href="https://indora.world/#linux"><img src="docs/images/download/button_linux.svg" alt="Download for Linux" height="60"></a>
+  <a href="https://github.com/indora-world/indora/releases/latest/download/Indora-windows-x64-setup.exe"><img src="docs/images/download/button_windows.svg" alt="Download for Windows" height="60"></a>
+  <a href="https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.AppImage"><img src="docs/images/download/button_linux.svg" alt="Download for Linux" height="60"></a>
+</p>
+<p>
+  <a href="https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.deb"><img src="docs/images/download/button_deb.svg" alt="Download for Debian, Ubuntu and Mint" height="44"></a>
+  <a href="https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.rpm"><img src="docs/images/download/button_rpm.svg" alt="Download for Fedora and openSUSE" height="44"></a>
+  <a href="https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.pkg.tar.zst"><img src="docs/images/download/button_arch.svg" alt="Download for Arch and Manjaro" height="44"></a>
+  <a href="https://github.com/indora-world/indora/releases/latest/download/Indora-windows-x64-portable.zip"><img src="docs/images/download/button_portable.svg" alt="Download the portable version for Windows" height="44"></a>
 </p>
 
 [Website](https://indora.world) · [All files](https://github.com/indora-world/indora/releases/latest) · [What works today](docs/STATUS.md) · [For developers](#for-developers)
@@ -94,15 +100,17 @@ Indora is in active development. What is done and what is missing:
 
 | | Your system | Package |
 |:---:|---|---|
-| <img src="docs/images/download/windows.svg" alt="" width="24"> | **Windows 10, 11** | [Installer or portable ZIP](https://indora.world/#windows) |
-| <img src="docs/images/download/linux.svg" alt="" width="24"> | **Linux** | [`.deb`, `.rpm`, `.pkg.tar.zst` or AppImage](https://indora.world/#linux) |
-| <img src="docs/images/download/apple.svg" alt="" width="24"> | **macOS, iPhone, iPad** | Planned |
-| <img src="docs/images/download/android.svg" alt="" width="24"> | **Android** | Planned; developers can [build the app](docs/ANDROID.md) already |
+| <img src="docs/images/download/windows.svg" alt="" width="24"> | **Windows 10, 11** | [Installer](https://github.com/indora-world/indora/releases/latest/download/Indora-windows-x64-setup.exe) or [portable ZIP](https://github.com/indora-world/indora/releases/latest/download/Indora-windows-x64-portable.zip) |
+| <img src="docs/images/download/linux.svg" alt="" width="24"> | **Linux** | [`.deb`](https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.deb) for Debian, Ubuntu and Mint, [`.rpm`](https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.rpm) for Fedora and openSUSE, [`.pkg.tar.zst`](https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.pkg.tar.zst) for Arch and Manjaro, or the [AppImage](https://github.com/indora-world/indora/releases/latest/download/Indora-linux-x86_64.AppImage) for any other |
+| <img src="docs/images/download/apple.svg" alt="" width="24"> | **macOS** | No package yet; developers can [build from source](docs/DEVELOPMENT.md), not tested so far |
+| <img src="docs/images/download/apple.svg" alt="" width="24"> | **iPhone, iPad** | Planned |
+| <img src="docs/images/download/android.svg" alt="" width="24"> | **Android** | No package yet; developers can [build from source](docs/ANDROID.md) |
 
 All files and their checksums (`SHA256SUMS.txt`) are attached to the
 [latest release](https://github.com/indora-world/indora/releases/latest). The Windows installer is
 not signed yet, so Windows shows a warning when you open it: choose "More info", then
-"Run anyway".
+"Run anyway". Linux: the packages need glibc 2.35 or newer, such as Ubuntu 22.04, and the AppImage
+has to be made executable before you start it.
 
 In the game, F1 shows all controls.
 

@@ -25,8 +25,9 @@ GitHub release. Nothing is public until someone publishes that draft.
 4. Play it. Install on a real machine and ride a few minutes with a real
    trainer; the automated tests only use the simulator and draw nothing.
 5. Edit the draft's notes and publish it.
-6. Bring the download section of [indora.world](https://indora.world/#download) up to
-   date: the buttons in the README lead there.
+6. Try the download buttons in the README and on [indora.world](https://indora.world/#download).
+   They lead to the files of the latest release, which GitHub finds by name, so a file must
+   keep its name from release to release. Drafts and pre-releases don't count.
 
 To try the workflow without a release, start it by hand
 (`gh workflow run release.yml -f version=0.1.0-dev`). The packages are then at the
@@ -43,11 +44,11 @@ says "Development build".
 
 | Platform | Files |
 |---|---|
-| Windows x64 | `…-windows-x64-setup.exe` (English and German, per user or for everyone, with uninstaller) and a portable `.zip` |
-| Debian, Ubuntu, Mint | `.deb` |
-| Fedora, openSUSE | `.rpm` |
-| Arch, SteamOS | `.pkg.tar.zst` |
-| Any Linux | `.AppImage` |
+| Windows x64 | `Indora-windows-x64-setup.exe` (English and German, per user or for everyone, with uninstaller) and `Indora-windows-x64-portable.zip` |
+| Debian, Ubuntu, Mint | `Indora-linux-x86_64.deb` |
+| Fedora, openSUSE | `Indora-linux-x86_64.rpm` |
+| Arch, SteamOS | `Indora-linux-x86_64.pkg.tar.zst` |
+| Any Linux | `Indora-linux-x86_64.AppImage` |
 
 `SHA256SUMS.txt` lists all of them, and the build provenance is attested.
 Linux packages need glibc 2.35 or newer.
