@@ -18,6 +18,8 @@ extends Control
 signal visibility_toggled(shown: bool)
 signal texture_changed(tex: Texture2D)
 
+const EDGE := 24.0       # as the ride's cards
+const TOP := 132.0       # below the ride's numbers
 const SIZES := [
 	Vector2(480, 270),
 	Vector2(768, 432),
@@ -287,7 +289,7 @@ func _build_ui() -> void:
 	_dimmer = ColorRect.new()
 	_dimmer.color = Color(0.03, 0.04, 0.06, 0.72)
 	_dimmer.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_dimmer.offset_top = 108.0   # keep top telemetry strip uncovered in Focus mode
+	_dimmer.offset_top = TOP   # keep top telemetry strip uncovered in Focus mode
 	_dimmer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dimmer.visible = false
 	add_child(_dimmer)
@@ -405,16 +407,16 @@ func _apply_layout() -> void:
 	if vp.x < 100.0:
 		vp = Vector2(1920, 1080)
 	var content_sz: Vector2 = SIZES[size_idx]
-	var total := Vector2(minf(content_sz.x + 20.0, vp.x - 48.0), minf(content_sz.y + 44.0, vp.y - 136.0))
+	var total := Vector2(minf(content_sz.x + 20.0, vp.x - 48.0), minf(content_sz.y + 44.0, vp.y - TOP - EDGE))
 	_frame.custom_minimum_size = total
 	_frame.size = total
 	if size_idx == 3:
 		# Focus mode: centred below the top metrics strip.
-		_frame.position = Vector2((vp.x - total.x) * 0.5, maxf(118.0, (vp.y - total.y) * 0.5 + 36.0))
+		_frame.position = Vector2((vp.x - total.x) * 0.5, maxf(TOP, (vp.y - total.y) * 0.5 + 36.0))
 		return
-	var margin_x := 24.0
+	var margin_x := EDGE
 	var top_y := 152.0
-	var bot_y := vp.y - total.y - 24.0
+	var bot_y := vp.y - total.y - EDGE
 	var right_x := vp.x - total.x - margin_x
 	if phone_open and corner in ["top_right", "bottom_right"]:
 		right_x = maxf(margin_x, right_x - 414.0)

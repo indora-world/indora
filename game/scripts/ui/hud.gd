@@ -5,11 +5,21 @@ class_name RideHud
 extends CanvasLayer
 ## Ride HUD. Top: the numbers (RideBar), below them what your power would run and
 ## the meeting. Top left: trainer, mode, gear, fan. Top right: route map, whole lap
-## and, online, who rides along. Bottom left: route, lap and the height profile
-## ahead. Bottom right: segment, partner and ghost. Bottom centre: the workout panel.
+## and, online, who rides along. The bottom row, all of one height: left the route
+## and the height profile ahead, in the middle the workout, right the lap with
+## segment, partner and ghost. The song, the chat and the directions stand on it.
 
+const EDGE := 24.0           # from every card to the edge of the screen
+const GAP := 12.0            # between two cards
+const ROW_HEIGHT := 168.0    # the bottom row: three events fit under the lap
+const ROW_HEIGHT_PHONE := 120.0
+const COLUMN := 250.0        # the cards in the upper corners
+const SIDE := 394.0          # the cards beside the workout on a 16:9 screen: as wide as each other
+const SIDE_LEAST := 300.0
+const PROFILE_WIDEST := 660.0
+const PROFILE_WIDEST_PHONE := 480.0
 const EVENT_ROWS := 5
-const EVENTS_WIDTH := 340.0
+const EVENTS_WIDTH := 340.0  # a phone's card of events
 
 var game: Node
 var workout_panel: WorkoutPanel
@@ -61,7 +71,7 @@ var _profile_box: PanelContainer
 var _route_head: BoxContainer
 var _route_name: Label
 var _route_at: Label
-var _lap_row: HBoxContainer
+var _lap_row: HBoxContainer      # a phone has no card for the lap: it stands with the route
 var _lap: Label
 var _lap_time: Label
 var _best_lap: Label
@@ -76,6 +86,7 @@ var _waiting := false
 var _wait: Label          # "start pedalling" until the first stroke
 var _wait_t := 0.0
 var _hint_t := 12.0
+var _above_row := EDGE + ROW_HEIGHT + GAP      # from the lower edge to what stands on the bottom row
 var _tick := 0.0
 var _map_pts := PackedVector2Array()
 var _map_rect := Rect2()
@@ -105,9 +116,9 @@ func _ready() -> void:
 	_make_status_card(root)
 
 	# Route map, top right.
-	var mp := _glass(Vector2(250, 250))
+	var mp := _glass(Vector2(COLUMN, COLUMN))
 	mp.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	mp.position = Vector2(-274, 18)
+	mp.position = Vector2(-EDGE - COLUMN, EDGE)
 	root.add_child(mp)
 	_map = Control.new()
 	_map.custom_minimum_size = Vector2(226, 226)
@@ -116,9 +127,9 @@ func _ready() -> void:
 	mp.add_child(_map)
 
 	# The whole lap under the map, and below that who is around.
-	var lap := _glass(Vector2(250, 84))
+	var lap := _glass(Vector2(COLUMN, 84))
 	lap.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	lap.position = Vector2(-274, 276)
+	lap.position = Vector2(-EDGE - COLUMN, EDGE + COLUMN + GAP)
 	root.add_child(lap)
 	_loop_box = lap
 	_loop = Control.new()
@@ -127,68 +138,66 @@ func _ready() -> void:
 	lap.add_child(_loop)
 	online_card = OnlineCard.new()
 	online_card.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	online_card.position = Vector2(-274, 370)
+	online_card.position = Vector2(-EDGE - COLUMN, EDGE + COLUMN + GAP + 84.0 + GAP)
 	online_card.visible = false
 	root.add_child(online_card)
 
 	# Height profile, bottom left.
-	var pp := _glass(Vector2(300, 120 if Mobile.active else 160))
+	var pp := _glass(Vector2(SIDE_LEAST, 0))
 	_profile_box = pp
 	pp.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	pp.position = Vector2(24, -144 if Mobile.active else -184)
+	pp.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	root.add_child(pp)
 	var pv := VBoxContainer.new()
 	pv.add_theme_constant_override("separation", 4)
 	pp.add_child(pv)
 	pv.add_child(_make_route_head())
 	_profile = Control.new()
+	_profile.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_profile.draw.connect(_draw_profile)
 	pv.add_child(_profile)
 
-	# Segment / partner / ghost, bottom right.
-	var ip := _glass(Vector2(EVENTS_WIDTH, 0))
+	# The lap, and segment / partner / ghost, bottom right.
+	var ip := _glass(Vector2(EVENTS_WIDTH if Mobile.active else 0.0, 0))
 	_lap_card = ip
 	ip.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	ip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	ip.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	ip.offset_left = -24 - EVENTS_WIDTH
-	ip.offset_right = -24
-	ip.offset_top = -24
-	ip.offset_bottom = -24
-	ip.visible = false
+	ip.offset_left = -EDGE - EVENTS_WIDTH
+	ip.offset_right = -EDGE
+	ip.visible = not Mobile.active
 	root.add_child(ip)
-	var events := Ui.vbox(6)
+	var events := Ui.vbox(4)
 	ip.add_child(events)
+	if not Mobile.active:
+		events.add_child(_make_lap_head())
 	for i in EVENT_ROWS:
 		events.add_child(_make_event_row())
 
 	online_panel = OnlinePanel.new()
 	online_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	online_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	online_panel.offset_left = 156 if Mobile.active else 24     # phone: beside the ride buttons
-	online_panel.offset_top = -OnlinePanel.BOTTOM_GAP
-	online_panel.offset_bottom = -OnlinePanel.BOTTOM_GAP
+	online_panel.offset_left = 156.0 if Mobile.active else EDGE     # phone: beside the ride buttons
 	root.add_child(online_panel)
 
 	workout_panel = WorkoutPanel.new()
 	workout_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	workout_panel.position = Vector2(-530, -200)
+	workout_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	workout_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	workout_panel.visible = false
 	root.add_child(workout_panel)
-	workout_panel.visibility_changed.connect(_fit_profile)
-	root.resized.connect(_fit_profile)
-	_fit_profile()
 
 	_banner = _label(36, Color.WHITE)
 	_banner.add_theme_font_override("font", Ui.bold())
 	_banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_banner.position = Vector2(-700, 172)
+	_banner.position = Vector2(-700, 178)
 	_banner.custom_minimum_size = Vector2(1400, 0)
 	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_banner.visible = false
 	root.add_child(_banner)
 	_banner_sub = _label(22, Color(1.0, 0.85, 0.6))
 	_banner_sub.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_banner_sub.position = Vector2(-700, 222)
+	_banner_sub.position = Vector2(-700, 228)
 	_banner_sub.custom_minimum_size = Vector2(1400, 0)
 	_banner_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_banner_sub.visible = false
@@ -196,7 +205,7 @@ func _ready() -> void:
 	# A question for the group stands below the banner, where no thumb rests on a phone.
 	var ask := CenterContainer.new()
 	ask.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	ask.offset_top = 268
+	ask.offset_top = 274
 	ask.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(ask)
 	offer = RouteOffer.new()
@@ -213,7 +222,9 @@ func _ready() -> void:
 	_coach_wrap.add_child(coach_card)
 	_hint = _label(17, Ui.TEXT)
 	_hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_hint.position = Vector2(-400, -40)
+	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint.offset_left = -400
+	_hint.offset_right = 400
 	_hint.custom_minimum_size = Vector2(800, 0)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.text = tr(Mobile.text_key("HUD_HINT"))
@@ -242,7 +253,6 @@ func _ready() -> void:
 	# Semi-transparent junction turn-choice prompt (bottom-centre above workout panel).
 	var turn_wrap := CenterContainer.new()
 	turn_wrap.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	turn_wrap.offset_bottom = -TURN_BOTTOM
 	turn_wrap.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	turn_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(turn_wrap)
@@ -277,6 +287,12 @@ func _ready() -> void:
 	_turn_hint.visible = not Mobile.active      # no keys there: the directions are buttons
 	tv.add_child(_turn_hint)
 	turn_wrap.add_child(_turn_box)
+
+	workout_panel.visibility_changed.connect(_place_bottom)
+	root.resized.connect(_place_bottom)
+	for card: Control in [workout_panel, _lap_card]:      # one that needs more room raises the whole row
+		card.minimum_size_changed.connect(_place_bottom)
+	_place_bottom()
 
 
 ## The keys belong to the ride: a button that was clicked on the display gives them back.
@@ -365,7 +381,7 @@ func _process(delta: float) -> void:
 	if _hint_t > 0.0:
 		_hint_t -= delta
 		_hint.modulate.a = clampf(_hint_t, 0.0, 1.0)
-		_hint.visible = _hint_t > 0.0 and not (Mobile.active and _turn_box.visible)
+		_hint.visible = _hint_t > 0.0 and not (_turn_box.visible and (Mobile.active or workout_panel.visible))
 	if _wait.visible:
 		_wait_t += delta
 		_wait.modulate.a = 0.0 if in_menu else 0.8 + 0.2 * cos(_wait_t * 3.0)
@@ -447,16 +463,13 @@ func set_mode(text: String) -> void:
 	_mode.text = text
 
 
-const TURN_BOTTOM := 218.0     # the directions above the lower edge: clear of the workout panel
-
-
 ## On a phone the directions stand on free road below the rider, between the height
 ## profile and the keys. What does not fit there goes above them, or above the workout panel.
 func _place_turn_box() -> void:
 	var middle := _root.size.x * 0.5
 	var half := _turn_box.size.x * 0.5 + 10.0
 	var fits := middle - half > _profile_box.position.x + _profile_box.size.x and middle + half < _root.size.x + _lap_card.offset_right
-	_turn_wrap.offset_bottom = -TURN_BOTTOM if workout_panel.visible else (-24.0 if fits else _profile_box.offset_top - 10.0)
+	_turn_wrap.offset_bottom = -EDGE if fits and not workout_panel.visible else -_above_row
 
 
 ## Shows the directions at the next junction, from left to right. Each is a button.
@@ -639,12 +652,10 @@ func _draw_map() -> void:
 ## `top` is how high on the screen the keys reach while they are out.
 func keep_right(taken: float, top := INF) -> void:
 	var off := taken / float(get_meta("ui_scale", 1.0))
-	online_card.offset_left = -274.0 - off
-	online_card.offset_right = -24.0 - off
-	_lap_card.offset_left = -24.0 - EVENTS_WIDTH - off
-	_lap_card.offset_right = -24.0 - off
-	_lap_card.offset_top = -216.0 if workout_panel.visible else -24.0
-	_lap_card.offset_bottom = _lap_card.offset_top
+	online_card.offset_left = -EDGE - COLUMN - off
+	online_card.offset_right = -EDGE - off
+	_lap_card.offset_left = -EDGE - EVENTS_WIDTH - off
+	_lap_card.offset_right = -EDGE - off
 	if top < INF:      # the keys are out, and the lap card stands where the hint is
 		_hint_t = 0.0
 		_hint.visible = false
@@ -660,17 +671,44 @@ func set_touch_keys(on: bool) -> void:
 	_hint.text = tr("HUD_HINT_TOUCH" if on else "HUD_HINT_TOUCH_BARE")
 
 
-## The height profile makes room for the workout panel in the middle.
-func _fit_profile() -> void:
-	var widest := 480.0 if Mobile.active else 660.0
-	var width := widest
-	if workout_panel.visible:
-		width = clampf(workout_panel.position.x - 24.0 - 16.0, 300.0, widest)
-	_profile.custom_minimum_size.x = width - 24.0
-	_route_head.vertical = width < 470.0      # beside a workout: the lap below the route
-	_profile.custom_minimum_size.y = (72.0 if Mobile.active else 112.0) - (24.0 if _route_head.vertical else 0.0)
-	_profile_box.size = Vector2(width, 0)
-	_lap_row.alignment = BoxContainer.ALIGNMENT_BEGIN if _route_head.vertical else BoxContainer.ALIGNMENT_END
+## The cards along the lower edge are one row: the same height, the same gaps. The
+## height profile makes room for the workout in the middle, and what stands on the
+## row (song, chat, directions, the key hint) starts at one height.
+func _place_bottom() -> void:
+	var phone := Mobile.active
+	var beside := workout_panel.visible
+	var middle := clampf(_root.size.x - 2.0 * (EDGE + SIDE_LEAST + GAP), WorkoutPanel.LEAST_WIDTH, WorkoutPanel.WIDTH)
+	var width := PROFILE_WIDEST_PHONE if phone else PROFILE_WIDEST
+	if beside:
+		width = clampf((_root.size.x - middle) * 0.5 - GAP - EDGE, SIDE_LEAST, width)
+	if phone:
+		_route_head.vertical = width < 470.0      # beside a workout: the lap below the route
+		_lap_row.alignment = BoxContainer.ALIGNMENT_BEGIN if _route_head.vertical else BoxContainer.ALIGNMENT_END
+	var row := ROW_HEIGHT_PHONE if phone else maxf(ROW_HEIGHT, _lap_card.get_combined_minimum_size().y)
+	if beside:
+		row = maxf(row, workout_panel.get_combined_minimum_size().y)
+	_above_row = EDGE + row + GAP
+
+	_span(_profile_box, EDGE, EDGE + width, row)
+	_span(workout_panel, -middle * 0.5, middle * 0.5, row)
+	if phone:      # keep_right() says how far from the edge
+		_lap_card.offset_bottom = -_above_row if beside else -EDGE
+		_lap_card.offset_top = _lap_card.offset_bottom
+	else:
+		_span(_lap_card, -EDGE - SIDE, -EDGE, row)
+		_turn_wrap.offset_bottom = -_above_row
+	_hint.offset_bottom = -_above_row if beside else -EDGE
+	_hint.offset_top = _hint.offset_bottom
+	online_panel.stand_above(_above_row)
+	if ride_phone != null:
+		ride_phone.place_pill(EDGE, SIDE, _above_row)
+
+
+func _span(card: Control, left: float, right: float, height: float) -> void:
+	card.offset_left = left
+	card.offset_right = right
+	card.offset_top = -EDGE - height
+	card.offset_bottom = -EDGE
 
 
 func _draw_profile() -> void:
@@ -705,7 +743,7 @@ func _update_info() -> void:
 	_best_lap.text = head.best
 	_best_lap.visible = head.best != "" and not Mobile.active
 	var rows: Array = game.event_rows()
-	_lap_card.visible = not rows.is_empty()
+	_lap_card.visible = not (Mobile.active and rows.is_empty())      # with the lap on it, it always stands there
 	for i in _events.size():
 		var w: Dictionary = _events[i]
 		(w.row as Control).visible = i < rows.size()
@@ -724,7 +762,7 @@ func _update_info() -> void:
 func _make_top(root: Control) -> void:
 	var strip := Ui.vbox(8)
 	strip.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	strip.offset_top = 18
+	strip.offset_top = EDGE
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(strip)
 	bar = RideBar.new()
@@ -768,12 +806,15 @@ func _pill_box(bg: Color, edge: Color) -> StyleBoxFlat:
 
 ## Top left: what the trainer does and what is connected to it, a row for each.
 func _make_status_card(root: Control) -> void:
-	var tp := _glass(Vector2(250, 0))
+	var tp := _glass(Vector2(COLUMN, 0))
 	# A phone: under the ride buttons at the top and beside the one below them, so that it may grow.
 	var k := float(get_meta("ui_scale", 1.0))
-	tp.position = Vector2(maxf(156.0, (TouchControls.SIZE + 2.0 * TouchControls.EDGE) / k), maxf(132.0, (TouchControls.SIZE + 16.0) / k)) if Mobile.active else Vector2(24, 18)
+	tp.position = Vector2(maxf(156.0, (TouchControls.SIZE + 2.0 * TouchControls.EDGE) / k), maxf(132.0, (TouchControls.SIZE + 16.0) / k)) if Mobile.active else Vector2(EDGE, EDGE)
 	root.add_child(tp)
+	if not Mobile.active:      # beside the numbers, and as high as they are
+		bar.resized.connect(func() -> void: tp.custom_minimum_size.y = bar.size.y)
 	var tl := Ui.vbox(6)
+	tl.alignment = BoxContainer.ALIGNMENT_CENTER
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tp.add_child(tl)
 	var trainer_row := Ui.hbox(9)
@@ -838,18 +879,25 @@ func _status_row(icon_name: String) -> HBoxContainer:
 	return row
 
 
-## Over the height profile: the route and how far it is, the lap and its time.
+## Over the height profile: the route and how far it is, on a phone the lap and its time too.
 func _make_route_head() -> Control:
 	_route_head = BoxContainer.new()
 	_route_head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_route_head.add_theme_constant_override("separation", 2)
 	var on := Ui.hbox(10)
-	_route_name = _label(18, Ui.TEXT)
+	_route_name = _label(17, Ui.TEXT)
 	_route_name.add_theme_font_override("font", Ui.bold())
 	on.add_child(_route_name)
+	if not Mobile.active:      # from edge to edge of the profile under it
+		on.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_route_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_route_name.clip_text = true
+		_route_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_route_at = _label(17, Ui.SOFT)
 	on.add_child(_route_at)
 	_route_head.add_child(on)
+	if not Mobile.active:
+		return _route_head
 	_lap_row = Ui.hbox(10)
 	_lap_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_lap = _label(17, Ui.SOFT)
@@ -861,6 +909,27 @@ func _make_route_head() -> Control:
 	_lap_row.add_child(_best_lap)
 	_route_head.add_child(_lap_row)
 	return _route_head
+
+
+## The top of the card bottom right: which lap, the best one, and large how long this one takes.
+func _make_lap_head() -> Control:
+	var head := Ui.vbox(-2)
+	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.size_flags_vertical = Control.SIZE_EXPAND_FILL      # the events stand at the lower edge
+	var on := Ui.hbox(10)
+	on.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lap = _label(17, Ui.SOFT)
+	_lap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	on.add_child(_lap)
+	_best_lap = _label(17, Ui.SOFT)
+	on.add_child(_best_lap)
+	head.add_child(on)
+	_lap_time = _label(36, Color.WHITE)
+	_lap_time.add_theme_font_override("font", Ui.bold())
+	_lap_time.size_flags_vertical = Control.SIZE_EXPAND_FILL      # in the middle of the free room, as the workout's target
+	_lap_time.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(_lap_time)
+	return head
 
 
 ## A row of the card bottom right: whose colour it is, what, and how it stands.

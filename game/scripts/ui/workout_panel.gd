@@ -5,6 +5,11 @@ class_name WorkoutPanel
 extends PanelContainer
 ## In-ride workout display: current target (zone colour), time left in the
 ## step, the workout profile with progress, the next step, bias and cadence cue.
+## Its columns reach from the upper to the lower edge, whatever height the HUD gives it.
+
+const WIDTH := 1060.0
+const LEAST_WIDTH := 860.0
+const COLUMN := 200.0      # left and right of the profile: as wide as each other, so it stands in the middle
 
 var player: WorkoutPlayer
 var _step_lbl: Label
@@ -15,23 +20,26 @@ var _info_lbl: Label
 var _cue_lbl: Label
 var _graph: Control
 var _total_lbl: Label
+var _ftp_lbl: Label
 
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", Ui.ride_box(14))
-	custom_minimum_size = Vector2(1060, 0)
+	add_theme_stylebox_override("panel", Ui.ride_box())
+	custom_minimum_size = Vector2(LEAST_WIDTH, 0)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 22)
 	add_child(row)
 
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(190, 0)
+	left.custom_minimum_size = Vector2(COLUMN, 0)
 	left.add_theme_constant_override("separation", -2)
 	row.add_child(left)
 	_step_lbl = Ui.ride_label(17)
 	left.add_child(_step_lbl)
 	_target_lbl = Ui.ride_label(44, Color.WHITE)
 	_target_lbl.add_theme_font_override("font", Ui.bold())
+	_target_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_target_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	left.add_child(_target_lbl)
 	_left_lbl = Ui.ride_label(28, Color.WHITE)
 	left.add_child(_left_lbl)
@@ -40,10 +48,11 @@ func _ready() -> void:
 	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(mid)
 	_graph = Control.new()
-	_graph.custom_minimum_size = Vector2(560, 92)
+	_graph.custom_minimum_size = Vector2(0, 56)      # a cue below it takes its room, not more of the road
+	_graph.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_graph.draw.connect(_draw_graph)
 	mid.add_child(_graph)
-	_total_lbl = Ui.ride_label(16)
+	_total_lbl = Ui.ride_label(17)
 	_total_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mid.add_child(_total_lbl)
 	_cue_lbl = Ui.ride_label(17, Color(1.0, 0.82, 0.55))
@@ -53,7 +62,7 @@ func _ready() -> void:
 	mid.add_child(_cue_lbl)
 
 	var right := VBoxContainer.new()
-	right.custom_minimum_size = Vector2(200, 0)
+	right.custom_minimum_size = Vector2(COLUMN, 0)
 	row.add_child(right)
 	var nt := Ui.ride_label(17)
 	nt.text = tr("WO_NEXT")
@@ -62,7 +71,10 @@ func _ready() -> void:
 	right.add_child(_next_lbl)
 	_info_lbl = Ui.ride_label(17, Color(1.0, 0.82, 0.55))
 	_info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right.add_child(_info_lbl)
+	_ftp_lbl = Ui.ride_label(17)
+	right.add_child(_ftp_lbl)
 
 
 static func fmt_time(sec: float) -> String:
@@ -115,7 +127,8 @@ func refresh(cadence: float) -> void:
 	if w.is_ramp_test:
 		info.append(tr("WO_RAMP_HINT"))
 	_info_lbl.text = "\n".join(info)
-	_total_lbl.text = "%s / %s · FTP %d W" % [fmt_time(player.t), fmt_time(w.total_duration()), player.ftp]
+	_total_lbl.text = "%s / %s" % [fmt_time(player.t), fmt_time(w.total_duration())]
+	_ftp_lbl.text = "FTP %d W" % player.ftp
 	_graph.queue_redraw()
 
 

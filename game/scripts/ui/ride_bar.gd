@@ -165,7 +165,7 @@ func _effort() -> Control:
 	var box := Ui.vbox(4)
 	box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	box.custom_minimum_size.x = EFFORT_WIDTH
-	var top := Ui.hbox(18)
+	var top := Ui.hbox(12)
 	box.add_child(top)
 	top.add_child(_number("power", 56, 88, 21))
 	_units.power.text = "W"

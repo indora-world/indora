@@ -6,8 +6,8 @@ extends PanelContainer
 ## Frosted-glass HUD broadcast card for live coach and commentator lines, plus
 ## the matching review card shown on SummaryScreen and ResultsScreen.
 
-const BASE_TOP := 172.0
-const BELOW_BANNER_TOP := 272.0
+const BASE_TOP := 178.0
+const BELOW_BANNER_TOP := 278.0
 const FADE_IN := 0.28
 const FADE_OUT := 0.65
 

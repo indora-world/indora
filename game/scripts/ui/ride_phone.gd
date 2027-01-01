@@ -315,21 +315,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _build_pill() -> void:
 	_pill = PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.07, 0.08, 0.72)
-	sb.border_color = Color(ACCENT.r, ACCENT.g, ACCENT.b, 0.55)
+	var sb := StyleBoxFlat.new()      # looks like the ride's cards (Ui.ride_box, which needs the whole game)
+	sb.bg_color = Color(0.04, 0.047, 0.075, 0.8)
+	sb.border_color = Color(1, 1, 1, 0.1)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(14)
-	sb.content_margin_left = 14
-	sb.content_margin_right = 14
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
 	sb.content_margin_top = 7
 	sb.content_margin_bottom = 7
 	_pill.add_theme_stylebox_override("panel", sb)
 	_pill.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_pill.offset_left = -404
-	_pill.offset_right = -24
-	_pill.offset_top = -232
-	_pill.offset_bottom = -194
+	_pill.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_pill.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_pill.visible = false
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
@@ -1044,6 +1042,15 @@ func _update_mini_bar() -> void:
 	if _mini_bar.visible:
 		_mini_title.text = "%s · %s" % [str(trk.get("name", "")), str(trk.get("artist", ""))]
 		_mini_play.text = "⏸" if bool(_playback.get("is_playing", false)) else "▶"
+
+
+## The song stands on the card bottom right: as wide, as far from the right `edge`, and
+## `above` units over the lower one.
+func place_pill(edge: float, width: float, above: float) -> void:
+	_pill.offset_left = -edge - width
+	_pill.offset_right = -edge
+	_pill.offset_top = -above
+	_pill.offset_bottom = -above
 
 
 func _update_pill() -> void:
