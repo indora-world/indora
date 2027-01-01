@@ -13,6 +13,8 @@ var _go: Button
 var _wkg: Label
 var _form: VBoxContainer
 var _rider: RiderPreview
+var _figure: Stepper
+var _kit: Stepper          # not in the first-run setup
 var _weight_lbl: Label
 var _hr_threshold: Control
 var _hr_hand: VBoxContainer
@@ -70,6 +72,8 @@ func build() -> void:
 		p.jersey_color = RiderProfile.kit_color(i)
 		_rider.show_profile(p)
 		game.apply_kit(), "", _w)
+	_figure = figure.get_child(1)
+	_kit = kit.get_child(1)
 	var customise := Ui.button(tr("RIDER_CUSTOMISE"), _w, 18, false, "user")
 	customise.pressed.connect(func() -> void: menu.open(RiderCustomiseScreen.new()))
 	var look := [name_row, figure, kit, Ui.setting(tr("PROF_CUSTOMISE"), customise)]
@@ -98,6 +102,7 @@ func build() -> void:
 		_group(rows)      # first what the speed and every workout depend on
 		look.erase(kit)   # one of the choices behind the button below it
 		kit.free()
+		_kit = null
 		_group(look)
 	else:
 		_group(look)
@@ -209,6 +214,15 @@ func _show_hr_zones() -> void:
 	if not limits.is_empty():
 		for i in HrZones.COUNT:
 			(_hr_zones.get_child(i) as Label).text = "Z%d  %s" % [i + 1, HrZones.range_text(i, limits)]
+
+
+## Back from the customiser, which changes the same rider.
+func refresh() -> void:
+	var p: RiderProfile = game.profile
+	_figure.show_index(p.figure)
+	if _kit != null:
+		_kit.show_index(p.kit)
+	_rider.show_profile(p)
 
 
 func can_go_back() -> bool:
