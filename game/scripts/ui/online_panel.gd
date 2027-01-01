@@ -12,8 +12,8 @@ signal chat_sent(text: String)
 const LINES := 6
 const WIDTH := 620.0          # of the longest line
 const LINE_SECONDS := 15.0
-const BOTTOM_GAP := 200.0     # the panel's distance from the bottom edge, as the HUD places it
 
+var _above := 200.0            # the panel's distance from the bottom edge, as the HUD places it
 var _box: PanelContainer       # behind the lines
 var _lines: Array[Label] = []
 var _ages: Array[float] = []
@@ -86,12 +86,21 @@ func close_chat() -> void:
 
 func _process(delta: float) -> void:
 	if Mobile.active:       # a phone's keyboard covers the lower half: the chat stands above it
-		var edge := -maxf(BOTTOM_GAP, Mobile.keyboard_units(self) + 16.0) if _input.visible else -BOTTOM_GAP
-		offset_top = edge
-		offset_bottom = edge
+		_stand(maxf(_above, Mobile.keyboard_units(self) + 16.0) if _input.visible else _above)
 	for i in LINES:
 		_ages[i] += delta
 	_show_lines()
+
+
+## The chat stands on the cards along the lower edge, `above` units over it.
+func stand_above(above: float) -> void:
+	_above = above
+	_stand(above)
+
+
+func _stand(above: float) -> void:
+	offset_top = -above
+	offset_bottom = -above
 
 
 func _show_lines() -> void:

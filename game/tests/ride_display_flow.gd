@@ -40,7 +40,11 @@ func run(tree: SceneTree, report: Callable) -> void:
 	await _test_values()
 	await _test_essentials()
 	await _test_online_card()
-	check("every part ran to its end", _finished == Settings.LANGUAGES.size() + 3)
+	for size: Vector2i in [Vector2i(1920, 1080), Vector2i(3840, 1080), Vector2i(1920, 1440)]:
+		tree.root.size = size
+		await _test_rows(size)
+	tree.root.size = Vector2i(1920, 1080)
+	check("every part ran to its end", _finished == Settings.LANGUAGES.size() + 6)
 
 
 func _display() -> RideHud:
@@ -155,7 +159,7 @@ func _test_values() -> void:
 	check("water: no climbing there", not bar._boxes.climbed.visible)
 	hud.game.events = []
 	hud._update_info()
-	check("events: no empty card", not hud._lap_card.visible)
+	check("events: without one the lap still stands there", hud._lap_card.visible and hud._lap_time.is_visible_in_tree() and hud._events.all(func(w: Dictionary) -> bool: return not w.row.visible))
 	hud.game.queue_free()
 	await _tree.process_frame
 	_finished += 1
@@ -199,6 +203,67 @@ func _test_online_card() -> void:
 	check("online: and how many more", card._more.visible and "5" in card._more.text, card._more.text)
 	check("online: no code row in a public ride", not card._code_row.visible and not card._note.visible)
 	check("online: the card keeps its width", is_equal_approx(card.size.x, OnlineCard.WIDTH), str(card.size.x))
+	hud.game.queue_free()
+	await _tree.process_frame
+	_finished += 1
+
+
+## The cards along the lower edge are one row: one height, equal gaps, and everything
+## that stands on them starts at one height, whatever the cards say.
+func _test_rows(size: Vector2i) -> void:
+	var hud := await _display()
+	var panel := hud.workout_panel
+	var event := {what = "Sprint am schwarzen Strand", value = "12:04  ·  0.40 km", color = Ui.SPRINT, live = true}
+	hud.ride_phone._pill_label.text = "A long name of a song · and of the people who play it"
+	hud.ride_phone._pill.visible = true
+	hud.online_panel.add_line("Anna", "Hello")
+	hud._turn_box.visible = true
+	var usual := 0.0
+	for workout: bool in [false, true]:
+		panel.visible = workout
+		for state: Array in [[0, "", ""], [1, "Cadence 95", "Breathe out"], [5, "", ""], [0, "1\n2\n3\n4\n5", "Breathe out"], [0, "", ""]]:
+			hud.game.events = range(state[0]).map(func(_i: int) -> Dictionary: return event)
+			hud._update_info()
+			panel._info_lbl.text = state[1]
+			panel._cue_lbl.text = state[2]
+			panel._cue_lbl.visible = state[2] != ""
+			for i in 4:
+				await _tree.process_frame
+			var what := "row %s, workout %s, %d events, %d lines" % [size, workout, state[0], str(state[1]).count("\n") + 1]
+			var left := hud._profile_box.get_global_rect()
+			var right := hud._lap_card.get_global_rect()
+			var row: Array[Rect2] = [left, right]
+			if workout:
+				row.insert(1, panel.get_global_rect())
+			check("%s: one upper and one lower edge" % what, row.all(func(r: Rect2) -> bool: return absf(r.position.y - left.position.y) < 0.6 and absf(r.end.y - (size.y - RideHud.EDGE)) < 0.6), str(row))
+			check("%s: the same margin left and right" % what, absf(left.position.x - RideHud.EDGE) < 0.6 and absf(right.end.x - (size.x - RideHud.EDGE)) < 0.6, str(row))
+			if workout:
+				var gaps := [row[1].position.x - left.end.x, right.position.x - row[1].end.x]
+				check("%s: nothing overlaps" % what, gaps.min() >= RideHud.GAP - 0.6, str(gaps))
+				check("%s: the workout stands in the middle" % what, absf(row[1].get_center().x - size.x * 0.5) < 0.6, str(row[1]))
+				if size.x == 1920:
+					check("%s: the gaps are equal" % what, absf(gaps[0] - gaps[1]) < 0.6 and absf(gaps[0] - RideHud.GAP) < 0.6, str(gaps))
+			if state[0] <= 1 and not str(state[1]).contains("\n"):      # a cue or an event moves nothing
+				usual = left.size.y if usual == 0.0 else usual
+				check("%s: the usual height" % what, is_equal_approx(left.size.y, usual), "%.1f %.1f" % [left.size.y, usual])
+			var on_it := {song = hud.ride_phone._pill, chat = hud.online_panel, directions = hud._turn_box}
+			if workout:
+				on_it.hint = hud._hint
+			for key: String in on_it:
+				var end := (on_it[key] as Control).get_global_rect().end.y
+				check("%s: %s stands on the row" % [what, key], absf(left.position.y - RideHud.GAP - end) < 1.1, "%.1f %.1f" % [end, left.position.y])
+	# The upper edge: the numbers and the card beside them are as high, and the right column has one gap.
+	var status: Control = hud._status_dot.get_parent().get_parent().get_parent().get_parent()
+	var numbers := hud.bar.get_global_rect()
+	var map: Rect2 = (hud._map.get_parent() as Control).get_global_rect()
+	var loop := hud._loop_box.get_global_rect()
+	hud.online_card.visible = true
+	await _tree.process_frame
+	var riders := hud.online_card.get_global_rect()
+	check("top %s: one upper edge" % size, [status.get_global_rect(), numbers, map].all(func(r: Rect2) -> bool: return absf(r.position.y - RideHud.EDGE) < 0.6))
+	check("top %s: the first card is as high as the numbers" % size, absf(status.size.y - numbers.size.y) < 0.6, "%.1f %.1f" % [status.size.y, numbers.size.y])
+	check("right %s: equal gaps, one edge" % size, absf(loop.position.y - map.end.y - RideHud.GAP) < 0.6 and absf(riders.position.y - loop.end.y - RideHud.GAP) < 0.6
+		and absf(loop.end.x - map.end.x) < 0.6 and absf(riders.end.x - map.end.x) < 0.6, "%s %s %s" % [map, loop, riders])
 	hud.game.queue_free()
 	await _tree.process_frame
 	_finished += 1
