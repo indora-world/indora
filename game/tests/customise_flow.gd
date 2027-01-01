@@ -109,8 +109,33 @@ func run(tree: SceneTree, check: Callable) -> void:
 		if again != null:
 			again.close()
 			await tree.process_frame
+	await _profile_follows(tree, game, check)
 	game.queue_free()
 	await tree.process_frame
+
+
+## The profile page lies under the customiser and is not built again when that closes:
+## its rider and its choices have to take over what was chosen.
+func _profile_follows(tree: SceneTree, game: Node, check: Callable) -> void:
+	var p: RiderProfile = game.profile
+	game.menu.go("profile")
+	await tree.process_frame
+	var page := game.menu.top() as ProfileScreen
+	var shown: RiderAvatar = page._rider._rider
+	var figure := (p.figure + 1) % RiderProfile.FIGURES.size()
+	var s := game.menu.open(RiderCustomiseScreen.new()) as RiderCustomiseScreen
+	await tree.process_frame
+	s._on_figure(figure)
+	s._on_color("jersey", false, RiderProfile.kit_color((p.kit + 1) % RiderProfile.KITS.size()))
+	s._on_color("bike", false, Color(0.1, 0.7, 0.3, 1))
+	s.close()
+	await tree.process_frame
+	check.call("ui: back on the profile page", game.menu.top() == page)
+	check.call("ui: its rider wears the new jersey", (shown._rider_mats[0].get_shader_parameter("kit_tint") as Color).is_equal_approx(p.jersey_color), str(shown._rider_mats[0].get_shader_parameter("kit_tint")))
+	check.call("ui: and rides the new bike", (shown.bike._mats.paint.get_shader_parameter("albedo") as Color).is_equal_approx(p.bike_frame))
+	check.call("ui: and is the new figure", shown.person == RiderProfile.PERSONS[figure], shown.person)
+	var choices := page._form.find_children("*", "Stepper", true, false)      # the rider, then the jersey
+	check.call("ui: its choices show both", choices[0].index == figure and choices[1].index == p.kit, "%d %d" % [choices[0].index, choices[1].index])
 
 
 ## Up and down choose another row of colours, and past the last one they go on to the
