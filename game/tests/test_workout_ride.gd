@@ -44,6 +44,7 @@ func _run() -> void:
 	_test_free_ride_after_a_workout()
 	_test_panel_of_a_stopped_workout()
 	_test_ftp_of_one_ride()
+	await _test_length_from_the_page()
 	_test_erg_by_hand_and_a_pause()
 	_test_commands_for_the_trainer()
 	_test_asked_watts()
@@ -132,6 +133,45 @@ func _test_ftp_of_one_ride() -> void:
 	check("another FTP counts for the workout", game.wplayer.ftp == 180)
 	check("... and the profile keeps its own", game.profile.ftp == 260, "%d W" % game.profile.ftp)
 	game.go_home()
+
+
+## The two sliders of the workout page: what they show is what is ridden.
+func _test_length_from_the_page() -> void:
+	game.menu.go("workouts")
+	await process_frame
+	var page: Node = game.menu.top()      # no class names of the menu here: they need the autoloads
+	var i := 0
+	while page._workouts[i].id != "sweet_spot_3x10":
+		i += 1
+	page._select(i)
+	var sliders: Array = page._detail.find_children("*", "HSlider", true, false)
+	check("page: a slider for the length and one for the FTP", sliders.size() == 2)
+	(sliders[0] as HSlider).value = 72
+	(sliders[1] as HSlider).value = 300
+	var shown: String = page._steps.get_parsed_text().replace("\u00a0", " ")
+	check("page: the steps in minutes and watts", shown.contains("4 × (10 min 270 W + 4 min 165 W)"), shown)
+	check("page: the graph shows the same", absf(page._graph.workout.total_duration() - 72 * 60.0) < 1.0 and page._graph.ftp == 300)
+	check("page: and so do the figures", (page._stats.get_child(0).get_child(0) as Label).text == "1:12:00" and (page._stats.get_child(3).get_child(0) as Label).text == "270 W")
+	page._select(0)
+	check("page: the ramp test has no length to choose", page._detail.find_children("*", "HSlider", true, false).size() == 1)
+	page._select(i)
+	check("page: a choice is kept while looking at others", absf(page._graph.workout.total_duration() - 72 * 60.0) < 1.0)
+	page._go.pressed.emit()
+	await process_frame
+	var setup: Node = game.menu.top()
+	check("page: on to the route with it", setup.workout != null and absf(setup.workout.total_duration() - 72 * 60.0) < 1.0 and setup.workout_ftp == 300)
+	game.start_workout_now(setup.workout, setup.workout_ftp)
+	var player: WorkoutPlayer = game.wplayer
+	check("page: this is what is ridden", player.running and absf(player.workout.total_duration() - 72 * 60.0) < 1.0 and player.ftp == 300, str(player.workout.total_duration()))
+	player.t = 30.0 * 60.0
+	var target := player.target_watts()
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(player.snapshot()))
+	var again: Workout = game._saved_workout(saved)
+	check("page: an interrupted ride goes on with it", str(again.steps) == str(player.workout.steps) and again.name == player.workout.name)
+	saved.erase("minutes")
+	check("page: one saved before lengths could be chosen, too", absf(game._saved_workout(saved).total_duration() - 58 * 60.0) < 1.0 and target > 0)
+	game.stop_workout()
+	player.clear()
 
 
 func _test_erg_by_hand_and_a_pause() -> void:

@@ -2446,13 +2446,14 @@ func continue_recovered(ride: Dictionary) -> void:
 		opts.online = "off"
 	opts.resume = ride
 	var saved: Dictionary = ride.state.get("workout", {})
-	start_ride(opts, _workout_by_id(str(saved.get("id", ""))), int(saved.get("ftp", 0)))
+	start_ride(opts, _saved_workout(saved), int(saved.get("ftp", 0)))
 
 
-func _workout_by_id(id: String) -> Workout:
+## The workout of a WorkoutPlayer.snapshot(), in the length it was ridden in.
+func _saved_workout(saved: Dictionary) -> Workout:
 	for w in workout_library():
-		if w.id == id:
-			return w
+		if w.id == str(saved.get("id", "")):
+			return w.resized(int(saved.get("minutes", 0)))
 	return null
 
 
@@ -2535,7 +2536,7 @@ func save_recovered(ride: Dictionary) -> Dictionary:
 		for other: String in others:
 			if other != id and not (others[other] as Array).is_empty():
 				info.other_laps[other] = others[other]
-		var workout := _workout_by_id(str(saved.get("id", "")))
+		var workout := _saved_workout(saved)
 		if workout:
 			var player := WorkoutPlayer.new()
 			player.start(workout, int(saved.ftp))

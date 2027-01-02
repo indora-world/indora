@@ -138,9 +138,17 @@ func _draw_graph() -> void:
 
 
 ## Workout profile as zone-coloured blocks; elapsed part dimmed, marker at t.
+const FREE_FRAC := 0.6        # a step without a target is drawn this high
+
+
+## The top edge of the graph as a share of FTP.
+static func top_frac(w: Workout) -> float:
+	return maxf(w.peak_frac() * 1.08, 1.2)
+
+
 static func draw_profile(ci: CanvasItem, r: Rect2, w: Workout, ftp: int, t := -1.0) -> void:
 	var total := maxf(w.total_duration(), 1.0)
-	var peak := maxf(w.peak_frac() * 1.08, 1.2)
+	var peak := top_frac(w)
 	ci.draw_rect(r, Color(1, 1, 1, 0.06))
 	var ftp_y := r.end.y - r.size.y / peak
 	ci.draw_line(Vector2(r.position.x, ftp_y), Vector2(r.end.x, ftp_y), Color(1, 1, 1, 0.25), 1.0)
@@ -149,7 +157,7 @@ static func draw_profile(ci: CanvasItem, r: Rect2, w: Workout, ftp: int, t := -1
 		var d := float(s.duration)
 		var xa := r.position.x + r.size.x * x0 / total
 		var xb := r.position.x + r.size.x * (x0 + d) / total
-		var lo := float(s.lo) if s.kind != "free" else 0.6
+		var lo := float(s.lo) if s.kind != "free" else FREE_FRAC
 		var hi := float(s.hi) if s.kind == "ramp" else lo
 		var col: Color = RideStats.zone_color(float(ftp) * maxf(lo, hi), ftp)
 		if s.kind == "free":

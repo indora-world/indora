@@ -18,7 +18,11 @@ var _actions: HBoxContainer      # a phone: the buttons below the detail
 var _workouts: Array[Workout] = []
 var _sel := 0
 var _ftp := 200
-var _graph: Control
+var _minutes := {}               # workout id -> the length chosen for it on this page
+var _name: Label
+var _graph: WorkoutChart
+var _stats: HBoxContainer
+var _steps: RichTextLabel
 var _hint: Label
 var _first: Control
 var _go: Button
@@ -110,8 +114,13 @@ func _build_library() -> void:
 		scroll.add_child(p)
 		_actions = Ui.hbox(16)
 		right.add_child(_actions)
-	else:
-		cols.add_child(p)
+	else:                   # an imported file may say a lot: the card scrolls then, and the page keeps its height
+		var room := ScrollContainer.new()
+		room.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		room.follow_focus = true
+		room.add_child(p)
+		cols.add_child(room)
 	_select(clampi(_sel, 0, _workouts.size() - 1))
 	_first = _rows[_sel]
 
@@ -163,39 +172,48 @@ func _select(i: int) -> void:
 		_detail.remove_child(c)
 		c.queue_free()
 	var w := _workouts[i]
-	_detail.add_child(Ui.title(w.name, 34))
+	_name = Ui.title(w.name, 34)
+	_detail.add_child(_name)
 	_detail.add_child(Ui.wrapped(w.description, 18, Ui.SOFT))
-	_graph = Control.new()
-	_graph.custom_minimum_size = Vector2(0, 100 if Mobile.active else 230)
-	_graph.draw.connect(func() -> void: WorkoutPanel.draw_profile(_graph, Rect2(Vector2.ZERO, _graph.size), w, _ftp))
+	_graph = WorkoutChart.new(150 if Mobile.active else 250)
 	_detail.add_child(_graph)
-	var stats := Ui.hbox(22 if Mobile.active else 52)
-	var load := _estimate_load(w)
-	stats.add_child(Ui.stat(tr("WO_OPEN_END") if w.is_ramp_test else Ui.fmt_duration(w.total_duration()), tr("WO_DURATION")))
-	var peak: VBoxContainer = null
-	if not w.is_ramp_test:
-		stats.add_child(Ui.stat("%d" % roundi(load.load), tr("SUM_LOAD")))
-		stats.add_child(Ui.stat("%.2f" % load.intensity, tr("SUM_INT")))
-		peak = Ui.stat("%d W" % roundi(w.peak_frac() * _ftp), tr("WO_PEAK"))
-		stats.add_child(peak)
-	var done := _times_done(w.id)
-	if done > 0:
-		stats.add_child(Ui.stat("%d×" % done, tr("WO_DONE_COUNT")))
-	_detail.add_child(stats)
+	_stats = Ui.hbox(22 if Mobile.active else 52)
+	_detail.add_child(_stats)
 	_detail.add_child(Ui.hsep())
+	var control := 330 if Mobile.active else 420
+	var label := 160 if Mobile.active else 200
+	var span := w.minutes_range()
+	if span.x < span.y:
+		_detail.add_child(Ui.slider_row(tr("WO_DURATION"), _chosen().total_duration() / 60.0, span.x, span.y, 1,
+			func(v: float) -> String: return Ui.fmt_hours(roundf(w.resized(roundi(v)).total_duration() / 60.0) * 60.0),
+			func(v: float) -> void:
+				_minutes[w.id] = roundi(v)
+				_preview(), tr(Mobile.text_key("WO_LENGTH_HINT")) % roundi(w.total_duration() / 60.0), control, label))
 	_detail.add_child(Ui.slider_row(tr("WO_YOUR_FTP"), _ftp, 80, 500, 5, func(v: float) -> String: return "%d W" % roundi(v),
 		func(v: float) -> void:
 			_ftp = roundi(v)
-			if peak:
-				(peak.get_child(0) as Label).text = "%d W" % roundi(w.peak_frac() * _ftp)
-			_graph.queue_redraw(), tr("WO_FTP_HINT"), 330 if Mobile.active else 420, 160 if Mobile.active else 200))
+			_preview(), tr("WO_FTP_HINT"), control, label))
+	_steps = RichTextLabel.new()      # below the sliders, which must not move while they are dragged
+	_steps.bbcode_enabled = true
+	_steps.fit_content = true
+	_steps.scroll_active = false
+	_steps.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_steps.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_steps.add_theme_font_size_override("normal_font_size", 18)
+	_steps.add_theme_color_override("default_color", Ui.SOFT)
+	if w.is_ramp_test:         # a minute for every step, as the graph shows
+		_steps.hide()
+	else:
+		_detail.add_child(Ui.hsep())
+	_detail.add_child(_steps)
+	_preview()
 	var row := _actions if _actions != null else Ui.hbox(16)
 	for c in row.get_children():
 		row.remove_child(c)
 		c.queue_free()
 	_go = Ui.button(tr("WO_START") if game.is_riding() else tr("WO_CHOOSE_ROUTE"), 250 if Mobile.active else 340, 21, true, "play" if game.is_riding() else "route")
 	_go.custom_minimum_size.y = 58
-	_go.pressed.connect(_choose.bind(i))
+	_go.pressed.connect(_choose)
 	row.add_child(_go)
 	var folder := Ui.button(tr(Mobile.text_key("WO_OPEN_FOLDER")), 0, 18, false, "folder")
 	folder.custom_minimum_size.y = 58
@@ -213,6 +231,32 @@ func _select(i: int) -> void:
 	_detail.add_child(_hint)
 
 
+## The selected workout in the length chosen for it.
+func _chosen() -> Workout:
+	var w := _workouts[_sel]
+	return w.resized(int(_minutes.get(w.id, 0)))
+
+
+## Shows what the two sliders make of the selected workout.
+func _preview() -> void:
+	var w := _chosen()
+	_name.text = w.name
+	_graph.show_workout(w, _ftp)
+	_steps.text = WorkoutChart.in_words(w, _ftp)
+	for c in _stats.get_children():
+		_stats.remove_child(c)
+		c.queue_free()
+	_stats.add_child(Ui.stat(tr("WO_OPEN_END") if w.is_ramp_test else Ui.fmt_duration(roundf(w.total_duration())), tr("WO_DURATION")))
+	if not w.is_ramp_test:
+		var load := _estimate_load(w)
+		_stats.add_child(Ui.stat("%d" % roundi(load.load), tr("SUM_LOAD")))
+		_stats.add_child(Ui.stat("%.2f" % load.intensity, tr("SUM_INT")))
+		_stats.add_child(Ui.stat("%d W" % roundi(w.peak_frac() * _ftp), tr("WO_PEAK")))
+	var done := _times_done(w.id)
+	if done > 0:
+		_stats.add_child(Ui.stat("%d×" % done, tr("WO_DONE_COUNT")))
+
+
 ## A workout file chosen with Android's picker, copied into the app's folder.
 func _import(path: String) -> void:
 	if Workout.import_file(path, Workout.user_dir(), Mobile.file_name(path)):
@@ -222,8 +266,8 @@ func _import(path: String) -> void:
 		_hint.add_theme_color_override("font_color", Ui.BAD)
 
 
-func _choose(i: int) -> void:
-	var w := _workouts[i]
+func _choose() -> void:
+	var w := _chosen()
 	if game.is_riding():
 		game.start_workout_now(w, _ftp)
 		return

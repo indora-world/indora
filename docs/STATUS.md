@@ -28,6 +28,7 @@ work. Plans are in [ROADMAP.md](ROADMAP.md).
 
 **Training**
 - 18 workouts, 5 plans, a ramp test, and import of `.zwo`, `.erg` and `.mrc` files.
+  Every workout can be ridden shorter or longer; the page shows its steps in watts and minutes.
 - Power and heart-rate zones, records, a power curve, fitness, fatigue and form, a weekly
   goal, 22 achievements. Every saved ride is also a FIT file.
 

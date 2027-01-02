@@ -11,6 +11,9 @@ extends RefCounted
 ## workout format) in Documents/Indora/Workouts.
 
 const BUILTIN_DIR := "res://workouts/"
+const EASY := 0.75            # up to this share of FTP a step is easy riding
+const STRETCH := 2.0          # easy riding gets at most this much longer or shorter
+const MOST_IN_ROUND := 40     # steps
 
 var id := ""
 var name := ""
@@ -18,6 +21,7 @@ var description := ""
 var steps: Array[Dictionary] = []
 var figures: Array[int] = []  # empty = available to all RiderProfile.FIGURES
 var is_ramp_test := false     # open-ended: rides until failure, then sets FTP
+var minutes := 0              # the length the rider chose (see resized), 0 = as written
 
 
 func total_duration() -> float:
@@ -48,6 +52,150 @@ func peak_frac() -> float:
 	for s in steps:
 		m = maxf(m, maxf(float(s.lo), float(s.hi)))
 	return m
+
+
+# --- Another length ----------------------------------------------------------------
+
+## The same workout for about `to` minutes. Intervals keep their length and power, or it
+## would be another training: there are more or fewer rounds of them, and the easy riding
+## before, between and after makes up the rest. Comes as near to `to` as that allows.
+func resized(to: int) -> Workout:
+	var own := roundi(total_duration() / 60.0)
+	if is_ramp_test or to <= 0 or to == own:
+		return self
+	var r := rounds_in(steps)
+	if r.is_empty():
+		r = {from = steps.size(), size = 0, rounds = 0, more = 0, last_hard = false}
+	var tail: int = r.from + r.size * r.rounds
+	var before := steps.slice(0, r.from)
+	var after := steps.slice(tail + r.more)
+	var easy := _easy_time(before, r.size > 0) + _easy_time(after, r.size > 0)
+	var fixed := _time(before) + _time(after) + _time(steps.slice(tail, tail + r.more)) - easy
+	var per_round := _time(steps.slice(r.from, r.from + r.size))
+	var target := to * 60.0
+	var rounds: int = r.rounds
+	var stretch := 1.0
+	var least := INF
+	for n in range(0 if r.last_hard else mini(1, r.rounds), r.rounds * 2 + 2 if r.size > 0 else 1):
+		var k := clampf((target - fixed - n * per_round) / easy, 1.0 / STRETCH, STRETCH) if easy > 0.0 else 1.0
+		var off := absf(fixed + n * per_round + easy * k - target) + absf(log(k))      # the length first, then the gentlest change
+		if off < least:
+			least = off
+			rounds = n
+			stretch = k
+	var w := Workout.new()
+	w.id = id
+	w.description = description
+	w.figures = figures
+	w.minutes = to
+	_add_stretched(w, before, stretch, r.size > 0)
+	for n in rounds:
+		w.steps.append_array(steps.slice(r.from, r.from + r.size))
+	w.steps.append_array(steps.slice(tail, tail + r.more))
+	_add_stretched(w, after, stretch, r.size > 0)
+	w._even_out(fixed + rounds * per_round + easy * stretch)
+	w.name = _renamed(own, roundi(w.total_duration() / 60.0), r.rounds + int(r.last_hard), rounds + int(r.last_hard))
+	return w
+
+
+## The shortest and the longest that resized() can make of it, half to twice as long at most.
+func minutes_range() -> Vector2i:
+	var own := roundi(total_duration() / 60.0)
+	return Vector2i(mini(own, ceili(resized(ceili(own / 2.0)).total_duration() / 60.0 - 0.01)),
+		maxi(own, floori(resized(own * 2).total_duration() / 60.0 + 0.01)))
+
+
+## What repeats in a list of steps: `rounds` times `size` steps from `from` on, and then the
+## first `more` of them once again; `last_hard` = that rest has the round's hardest step.
+## Read from the steps, as imported files do not say it. {} = nothing repeats.
+static func rounds_in(list: Array[Dictionary]) -> Dictionary:
+	var best := {}
+	var longest := 0.0
+	for size in range(2, mini(MOST_IN_ROUND, list.size() - 1) + 1):
+		var run := 0
+		for k in range(size, list.size() + 1):
+			if k < list.size() and _same(list[k - size], list[k]):
+				run += 1
+				continue
+			var all := run + size
+			if run >= size or (run == 1 and size == 2):      # two whole rounds, or work, rest, work
+				var t := _time(list.slice(k - all, k))
+				if t > longest + 0.5:
+					longest = t
+					best = {from = k - all, size = size, rounds = all / size, more = all % size}
+			run = 0
+	if not best.is_empty():
+		var hardest := 0
+		for i: int in best.size:
+			if _effort(list[best.from + i]) > _effort(list[best.from + hardest]):
+				hardest = i
+		best.last_hard = hardest < best.more
+	return best
+
+
+static func _same(a: Dictionary, b: Dictionary) -> bool:
+	return a.kind == b.kind and absf(a.duration - b.duration) < 0.5 and absf(a.lo - b.lo) < 0.005 and absf(a.hi - b.hi) < 0.005 \
+		and int(a.get("cadence", 0)) == int(b.get("cadence", 0))
+
+
+## A short step without a target is a sprint.
+static func _effort(s: Dictionary) -> float:
+	return (2.0 if float(s.duration) < 120.0 else 0.0) if s.kind == "free" else maxf(float(s.lo), float(s.hi))
+
+
+static func _time(list: Array[Dictionary]) -> float:
+	var t := 0.0
+	for s in list:
+		t += float(s.duration)
+	return t
+
+
+## Easy riding, which may be longer or shorter. In a workout without rounds, a long
+## steady block below the threshold too: there is nothing else to change.
+static func _is_easy(s: Dictionary, has_rounds: bool) -> bool:
+	if float(s.duration) < 60.0:
+		return false
+	if s.kind == "ramp":
+		return _effort(s) <= EASY + 0.1      # warming up ends a little higher
+	return _effort(s) <= EASY or (not has_rounds and float(s.duration) >= 600.0 and _effort(s) <= 0.9)
+
+
+static func _easy_time(list: Array[Dictionary], has_rounds: bool) -> float:
+	var t := 0.0
+	for s in list:
+		if _is_easy(s, has_rounds):
+			t += float(s.duration)
+	return t
+
+
+static func _add_stretched(w: Workout, list: Array[Dictionary], by: float, has_rounds: bool) -> void:
+	for s in list:
+		var c := s.duplicate()
+		if _is_easy(s, has_rounds):
+			c.duration = maxf(30.0, snappedf(float(s.duration) * by, 30.0))
+			c.stretched = true
+		w.steps.append(c)
+
+
+## Half minutes are easier to read; what rounding to them lost goes to the longest easy step.
+func _even_out(total: float) -> void:
+	var most: Dictionary = {}
+	for s in steps:
+		if s.has("stretched"):
+			s.erase("stretched")
+			if most.is_empty() or float(s.duration) > float(most.duration):
+				most = s
+	if not most.is_empty():
+		most.duration = maxf(30.0, float(most.duration) + total - total_duration())
+
+
+## "Sweet spot 3 × 10" with four rounds is "Sweet spot 4 × 10", "Foundation 45" for an
+## hour "Foundation 60".
+func _renamed(own: int, now: int, rounds: int, new_rounds: int) -> String:
+	var count := RegEx.create_from_string("\\b%d(\\s*[x×]\\s*\\d)" % rounds)
+	if count.search(name) != null:
+		return count.sub(name, "%d$1" % new_rounds)
+	return RegEx.create_from_string("\\b%d$" % own).sub(name, str(now))
 
 
 static func _step(kind: String, duration: float, lo: float, hi := -1.0, cadence := 0, text := "") -> Dictionary:

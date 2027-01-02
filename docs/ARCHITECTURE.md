@@ -221,7 +221,9 @@ debug view (`--cam=secret --look=<id>`) for screenshots.
 
 - `Workout`: steps with power targets as FTP fractions (`steady`, `ramp`,
   `free`, optional cadence and cue text). Loaded from `game/workouts/*.json`
-  and from `Documents/Indora/Workouts` (`.zwo`, `.erg`, `.mrc`).
+  and from `Documents/Indora/Workouts` (`.zwo`, `.erg`, `.mrc`). `resized(minutes)`
+  gives the same workout in another length: intervals stay as they are, the number of
+  rounds (`rounds_in`, read from the steps) and the easy riding change.
 - Plans: `game/plans/*.json`, weeks of workout ids; `RideHistory.active_plan`
   remembers progress and the home screen offers the next workout.
 - `WorkoutPlayer`: target watts, skip, intensity bias, ERG release when the

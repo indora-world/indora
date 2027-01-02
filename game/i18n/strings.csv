@@ -170,6 +170,8 @@ PLAN_PICK_NEW,Pick your next plan.,Wähle deinen nächsten Plan.,Choisissez votr
 WO_TAB_LIBRARY,Library,Bibliothek,Bibliothèque,Libreria,Biblioteca
 WO_TAB_PLANS,Plans,Pläne,Plans,Piani,Planes
 WO_DURATION,Duration,Dauer,Durée,Durata,Duración
+WO_LENGTH_HINT,Written for %d min. Intervals keep their length; their number and the easy riding change.,Geschrieben für %d min. Intervalle bleiben gleich lang; ihre Anzahl und das lockere Fahren ändern sich.,Prévu pour %d min. Les intervalles gardent leur durée ; leur nombre et les parties faciles changent.,Pensato per %d min. Gli intervalli mantengono la durata; cambiano il loro numero e le parti facili.,Pensado para %d min. Los intervalos mantienen su duración; cambian su número y las partes suaves.
+WO_LENGTH_HINT_TOUCH,Written for %d min,Geschrieben für %d min,Prévu pour %d min,Pensato per %d min,Pensado para %d min
 WO_PEAK,Peak,Spitze,Pic,Picco,Pico
 WO_DONE_COUNT,Ridden,Gefahren,Effectués,Completati,Realizados
 WO_YOUR_FTP,Your FTP,Deine FTP,Votre FTP,La tua FTP,Tu FTP
