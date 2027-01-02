@@ -65,7 +65,7 @@ const SAVED := ["t", "bias", "done", "_in_target", "_counted", "_sum60", "_sec_t
 
 
 func snapshot() -> Dictionary:
-	var out := {id = workout.id, ftp = ftp, window = Array(_window)}
+	var out := {id = workout.id, minutes = workout.minutes, ftp = ftp, window = Array(_window)}
 	for k: String in SAVED:
 		out[k] = get(k)
 	return out

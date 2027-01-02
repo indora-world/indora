@@ -24,6 +24,7 @@ func _init() -> void:
 	_test_work_equivalents()
 	_test_setting_persistence()
 	_test_library()
+	_test_length()
 	_test_zwo()
 	_test_player()
 	_test_ramp()
@@ -258,6 +259,59 @@ func _test_library() -> void:
 			check("library: German name", w.name == "Sweet Spot 3 × 10")
 
 
+## The steps that make the workout what it is: everything above easy riding, and sprints.
+func _hard_steps(w: Workout) -> Array:
+	var out := []
+	for s in w.steps:
+		var what := "%s %.0f %.2f %.2f" % [s.kind, s.duration, s.lo, s.hi]
+		if Workout._effort(s) > 0.86 and not out.has(what):
+			out.append(what)
+	out.sort()
+	return out
+
+
+func _test_length() -> void:
+	var lib := {}
+	for w in Workout.library("en"):
+		if w.id.begins_with("file:"):
+			continue
+		lib[w.id] = w
+		var own := roundi(w.total_duration() / 60.0)
+		var r := w.minutes_range()
+		if w.is_ramp_test:
+			check("length: the ramp test has only one", r == Vector2i(own, own) and w.resized(50) == w)
+			continue
+		var as_written := str(w.steps)
+		var missed := []
+		var changed := []
+		for m in range(r.x, r.y + 1):
+			var c := w.resized(m)
+			if absf(c.total_duration() - m * 60.0) > 1.0:
+				missed.append(m)
+			if _hard_steps(c) != _hard_steps(w):
+				changed.append(m)
+		check("length: %s from %d to %d min" % [w.id, r.x, r.y], r.x <= own * 0.7 and r.y >= own * 1.6, "written for %d" % own)
+		check("length: %s is as long as asked" % w.id, missed.is_empty(), str(missed))
+		check("length: %s keeps its intervals" % w.id, changed.is_empty(), str(changed))
+		check("length: %s itself stays as written" % w.id, str(w.steps) == as_written and w.resized(own) == w and w.resized(0) == w)
+
+	var sweet: Workout = lib.sweet_spot_3x10
+	var longer := sweet.resized(72)
+	check("length: a round more in 72 min", longer.steps.filter(func(s: Dictionary) -> bool: return is_equal_approx(s.lo, 0.9)).size() == 4 and longer.name == "Sweet spot 4 × 10", longer.name)
+	check("length: still the same workout in the history", longer.id == sweet.id)
+	check("length: two blocks without a rest after the second", (lib.threshold_2x15 as Workout).resized(29).name == "Threshold 1 × 15")
+	check("length: minutes in the name", (lib.foundation_45 as Workout).resized(60).name == "Foundation 60")
+	var over := Workout.rounds_in((lib.over_unders as Workout).steps)
+	check("length: rounds within rounds: the outer ones count", over.size == 7 and over.rounds == 3, str(over))
+
+	var block := Workout.new()
+	block.steps.append(Workout._step("steady", 1200.0, 0.95))
+	check("length: a block at the threshold alone cannot change", block.minutes_range() == Vector2i(20, 20), str(block.minutes_range()))
+	block.steps[0].lo = 0.7
+	block.steps[0].hi = 0.7
+	check("length: an easy one can", block.minutes_range() == Vector2i(10, 40), str(block.minutes_range()))
+
+
 func _test_zwo() -> void:
 	var path := OS.get_cache_dir().path_join("indora_test.zwo")
 	var f := FileAccess.open(path, FileAccess.WRITE)
@@ -280,6 +334,8 @@ func _test_zwo() -> void:
 	check("zwo: name/description", w.name == "Test intervals" and w.description == "Short test", w.name)
 	check("zwo: 10 steps", w.steps.size() == 10, str(w.steps.size()))
 	check("zwo: total 1710 s", is_equal_approx(w.total_duration(), 1710.0), str(w.total_duration()))
+	var long := w.resized(40)
+	check("zwo: 40 min of it", absf(long.total_duration() - 2400.0) < 1.0 and _hard_steps(long) == _hard_steps(w), str(long.total_duration()))
 	var st := w.state_at(150.0)
 	check("zwo: warm-up ramps", absf(float(st.frac) - 0.575) < 0.001, str(st.frac))
 	st = w.state_at(330.0)
